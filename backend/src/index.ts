@@ -23,11 +23,16 @@ const allowedOrigins = (process.env.CLIENT_URL ?? 'http://localhost:5173')
   .map((origin) => origin.trim().replace(/\/$/, ''))
   .filter(Boolean)
 
+const localhostPattern = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i
 const vercelPortfolioPreviewPattern = /^https:\/\/portfolio-[a-z0-9-]+\.vercel\.app$/i
 
 function isAllowedOrigin(origin: string): boolean {
   const normalizedOrigin = origin.replace(/\/$/, '')
-  return allowedOrigins.includes(normalizedOrigin) || vercelPortfolioPreviewPattern.test(normalizedOrigin)
+  return (
+    allowedOrigins.includes(normalizedOrigin) ||
+    localhostPattern.test(normalizedOrigin) ||
+    vercelPortfolioPreviewPattern.test(normalizedOrigin)
+  )
 }
 
 app.use(

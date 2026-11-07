@@ -14,6 +14,7 @@ import { STATIC_PROJECTS } from './data/projects'
 import type { Project } from './types'
 
 const Home = lazy(() => import('./pages/Home').then((module) => ({ default: module.Home })))
+const AIHome = lazy(() => import('./pages/AIHome').then((module) => ({ default: module.AIHome })))
 const Blog = lazy(() => import('./pages/Blog').then((module) => ({ default: module.Blog })))
 const BlogPost = lazy(() =>
   import('./pages/BlogPost').then((module) => ({ default: module.BlogPost })),
@@ -139,26 +140,31 @@ function App() {
       <ScrollProgressBar />
 
       <div className="min-h-svh bg-bg text-foreground">
-        <Toaster
-          position="bottom-right"
-          toastOptions={{
-            style: {
-              background: 'var(--surface)',
-              color: 'var(--foreground)',
-              border: '1px solid var(--border)',
-              fontFamily: 'var(--font-body)',
-              fontSize: '0.875rem',
-            },
-            success: {
-              iconTheme: { primary: 'var(--accent)', secondary: 'var(--bg)' },
-            },
-          }}
-        />
+        <div data-swarm-ignore="">
+          <Toaster
+            position="bottom-right"
+            toastOptions={{
+              style: {
+                background: 'var(--surface)',
+                color: 'var(--foreground)',
+                border: '1px solid var(--border)',
+                fontFamily: 'var(--font-body)',
+                fontSize: '0.875rem',
+              },
+              success: {
+                iconTheme: { primary: 'var(--accent)', secondary: 'var(--bg)' },
+              },
+            }}
+          />
+        </div>
         <Navbar />
         <AnimatePresence mode="wait" initial={false}>
           <Suspense fallback={<RouteFallback />}>
             <Routes location={location} key={location.pathname}>
               <Route path="/" element={<Home />} />
+              <Route path="/ai" element={<AIHome />} />
+              <Route path="/AI" element={<AIHome />} />
+              <Route path="/Ai" element={<AIHome />} />
               <Route path="/blog" element={<Blog />} />
               <Route path="/blogs" element={<Blog />} />
               <Route path="/blog/:slug" element={<BlogPost />} />
@@ -171,15 +177,17 @@ function App() {
           </Suspense>
         </AnimatePresence>
         <Footer />
-        <CommandPalette
-          isOpen={isCommandOpen}
-          onClose={() => setIsCommandOpen(false)}
-        />
-        <ProjectCaseStudyModal
-          project={caseStudyProject}
-          isOpen={Boolean(caseStudyProject)}
-          onClose={() => setCaseStudyProject(null)}
-        />
+        <div data-swarm-ignore="">
+          <CommandPalette
+            isOpen={isCommandOpen}
+            onClose={() => setIsCommandOpen(false)}
+          />
+          <ProjectCaseStudyModal
+            project={caseStudyProject}
+            isOpen={Boolean(caseStudyProject)}
+            onClose={() => setCaseStudyProject(null)}
+          />
+        </div>
       </div>
     </>
   )

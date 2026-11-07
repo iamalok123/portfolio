@@ -6,6 +6,7 @@ export function ScrollProgressBar() {
 
   return (
     <motion.div
+      data-swarm-ignore=""
       className="pointer-events-none fixed left-0 top-0 z-9997 h-0.75 w-screen origin-left"
       style={{
         scaleX,

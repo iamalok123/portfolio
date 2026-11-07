@@ -8,6 +8,9 @@ const DISPLAY_TIME_MS = 1200
 export function LoadingScreen() {
   const [show, setShow] = useState(() => {
     try {
+      if (typeof window !== 'undefined' && /^\/ai(\/.*)?$/i.test(window.location.pathname)) {
+        return false
+      }
       return sessionStorage.getItem(STORAGE_KEY) !== '1'
     } catch {
       return true
@@ -35,6 +38,7 @@ export function LoadingScreen() {
       {show && (
         <motion.div
           key="loading-screen"
+          data-swarm-ignore=""
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}

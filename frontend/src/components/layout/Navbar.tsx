@@ -77,7 +77,7 @@ export function Navbar() {
   // Store a pending scroll target when we navigate to '/' from another page
   const pendingScroll = useRef<string | null>(null)
 
-  const isOnHome = location.pathname === '/'
+  const isOnHome = location.pathname === '/' || location.pathname.toLowerCase() === '/ai'
 
   // Derive active section for non-home pages
   const displayActiveSection = location.pathname.startsWith('/blog')
