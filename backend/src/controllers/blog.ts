@@ -2,6 +2,12 @@ import type { Request, Response, NextFunction } from 'express'
 import { Blog } from '../models/Blog.js'
 import { ensureDBConnected } from '../config/db.js'
 
+// Posts kept in the database but not published. Remove a slug to publish it again.
+const UNPUBLISHED = ['ai-cant-save-bad-engineering']
+
+/** Lets visitors search for any text without it being read as a pattern. */
+const escapeRegex = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+
 // ─── GET /api/blogs ───────────────────────────────────────────────────────────
 export async function getBlogs(req: Request, res: Response, next: NextFunction): Promise<void> {
   if (!(await ensureDBConnected())) {
@@ -10,14 +16,18 @@ export async function getBlogs(req: Request, res: Response, next: NextFunction):
   }
 
   try {
-    const { tag, q, sort } = req.query as Record<string, string | undefined>
+    const text = (value: unknown) => (typeof value === 'string' ? value.slice(0, 100) : undefined)
+    const tag = text(req.query.tag)
+    const q = text(req.query.q)
+    const sort = text(req.query.sort)
 
-    const filter: Record<string, unknown> = {}
+    const filter: Record<string, unknown> = { slug: { $nin: UNPUBLISHED } }
     if (tag) filter['tags'] = { $in: [tag] }
     if (q) {
+      const pattern = new RegExp(escapeRegex(q), 'i')
       filter['$or'] = [
-        { title: { $regex: new RegExp(q, 'i') } },
-        { tags: { $in: [new RegExp(q, 'i')] } },
+        { title: { $regex: pattern } },
+        { tags: { $in: [pattern] } },
       ]
     }
 
@@ -41,7 +51,7 @@ export async function getBlog(req: Request, res: Response, next: NextFunction): 
 
   try {
     const { slug } = req.params
-    const blog = await Blog.findOne({ slug }).lean()
+    const blog = UNPUBLISHED.includes(String(slug)) ? null : await Blog.findOne({ slug }).lean()
 
     if (!blog) {
       res.status(404).json({ success: false, message: 'Blog post not found' })

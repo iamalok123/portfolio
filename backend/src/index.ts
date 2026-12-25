@@ -4,7 +4,7 @@ import cors from 'cors'
 import helmet from 'helmet'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { connectDB, getDBState, isDBConnected } from './config/db.js'
+import { connectDB, isDBConnected } from './config/db.js'
 import blogRoutes from './routes/blog.js'
 import projectRoutes from './routes/project.js'
 import contactRoutes from './routes/contact.js'
@@ -82,22 +82,7 @@ app.get('/', (_req, res) => {
 })
 
 app.get(['/health', '/api/health'], (_req, res) => {
-  const memory = process.memoryUsage()
-  res.json({
-    status: 'ok',
-    uptime: Math.floor(process.uptime()),
-    timestamp: new Date().toISOString(),
-    environment: process.env.NODE_ENV ?? 'development',
-    database: {
-      connected: isDBConnected(),
-      state: getDBState(),
-    },
-    memory: {
-      rssMb: Math.round(memory.rss / (1024 * 1024)),
-      heapUsedMb: Math.round(memory.heapUsed / (1024 * 1024)),
-      heapTotalMb: Math.round(memory.heapTotal / (1024 * 1024)),
-    },
-  })
+  res.json({ status: 'ok', database: isDBConnected() ? 'connected' : 'disconnected' })
 })
 
 app.get(['/favicon.ico', '/favicon.png'], (_req, res) => {

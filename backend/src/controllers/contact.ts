@@ -56,7 +56,7 @@ export async function sendMessage(
       const savedMessage = await Message.create({
         name: trimmedName,
         email: trimmedEmail,
-        subject,
+        subject: trimmedSubject,
         message: trimmedMessage,
       })
       messageId = savedMessage._id
@@ -64,11 +64,11 @@ export async function sendMessage(
       console.warn('⚠️  DB unavailable — message not persisted, email only')
     }
 
-    // Send email notification (non-blocking)
-    sendEmailNotification({
+    // Wait for the email: a serverless function can be frozen once it has replied.
+    await sendEmailNotification({
       name: trimmedName,
       email: trimmedEmail,
-      subject,
+      subject: trimmedSubject,
       message: trimmedMessage,
     }).catch((err) => {
       console.error('Email send failed (non-fatal):', err)
@@ -88,6 +88,12 @@ export async function sendMessage(
     next(err)
   }
 }
+
+// ─── Escaping ─────────────────────────────────────────────────────────────────
+const HTML: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }
+const escapeHtml = (text: string) => text.replace(/[&<>"']/g, (c) => HTML[c] ?? c)
+/** Email headers must stay on one line. */
+const oneLine = (text: string) => text.replace(/[\r\n\t]+/g, ' ').trim()
 
 // ─── Email Helper ─────────────────────────────────────────────────────────────
 async function sendEmailNotification(data: {
@@ -114,11 +120,18 @@ async function sendEmailNotification(data: {
     auth: { user: smtpUser, pass: smtpPass },
   })
 
+  const safe = {
+    name: escapeHtml(data.name),
+    email: escapeHtml(data.email),
+    subject: escapeHtml(data.subject),
+    message: escapeHtml(data.message),
+  }
+
   await transporter.sendMail({
     from: `"Portfolio Contact" <${smtpUser}>`,
     to: adminEmail,
     replyTo: data.email,
-    subject: `[Portfolio] New message: ${data.subject} from ${data.name}`,
+    subject: `[Portfolio] New message: ${oneLine(data.subject)} from ${oneLine(data.name)}`,
     html: `
       <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; border: 1px solid #e5e7eb; border-radius: 12px;">
         <h2 style="color: #0d0d0d; margin-bottom: 8px;">New Portfolio Message</h2>
@@ -127,25 +140,25 @@ async function sendEmailNotification(data: {
         <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
           <tr>
             <td style="padding: 10px 0; border-bottom: 1px solid #f3f4f6; color: #6b7280; font-size: 13px; width: 100px;">Name</td>
-            <td style="padding: 10px 0; border-bottom: 1px solid #f3f4f6; font-weight: 600;">${data.name}</td>
+            <td style="padding: 10px 0; border-bottom: 1px solid #f3f4f6; font-weight: 600;">${safe.name}</td>
           </tr>
           <tr>
             <td style="padding: 10px 0; border-bottom: 1px solid #f3f4f6; color: #6b7280; font-size: 13px;">Email</td>
-            <td style="padding: 10px 0; border-bottom: 1px solid #f3f4f6;"><a href="mailto:${data.email}">${data.email}</a></td>
+            <td style="padding: 10px 0; border-bottom: 1px solid #f3f4f6;"><a href="mailto:${safe.email}">${safe.email}</a></td>
           </tr>
           <tr>
             <td style="padding: 10px 0; border-bottom: 1px solid #f3f4f6; color: #6b7280; font-size: 13px;">Subject</td>
-            <td style="padding: 10px 0; border-bottom: 1px solid #f3f4f6;">${data.subject}</td>
+            <td style="padding: 10px 0; border-bottom: 1px solid #f3f4f6;">${safe.subject}</td>
           </tr>
         </table>
 
         <div style="background: #f9fafb; border-radius: 8px; padding: 16px;">
           <p style="color: #6b7280; font-size: 13px; margin: 0 0 8px;">Message</p>
-          <p style="margin: 0; white-space: pre-line;">${data.message}</p>
+          <p style="margin: 0; white-space: pre-line;">${safe.message}</p>
         </div>
 
         <p style="margin-top: 24px; font-size: 12px; color: #9ca3af;">
-          Reply directly to this email to respond to ${data.name}.
+          Reply directly to this email to respond to ${safe.name}.
         </p>
       </div>
     `,
