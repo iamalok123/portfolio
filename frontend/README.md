@@ -1,73 +1,45 @@
-# React + TypeScript + Vite
+# alokhotta.site
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The portfolio, built with Next.js 16. Every page is static; only the contact form and post views use a server.
 
-Currently, two official plugins are available:
+## Run it
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev      # http://localhost:3000
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Before pushing: `npm run lint && npm run typecheck && npm test && npm run build`.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Change the content
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+| To change | Edit |
+| --- | --- |
+| Email, headline, links, "open to work" line | `content/profile.ts` |
+| Jobs, hackathons, education | `content/work.ts` |
+| Projects and case studies | `content/projects.ts` |
+| Tools you use | `content/stack.ts` |
+| A blog post | add a `.md` file to `content/posts/` (copy the top of an existing one), then give it a cover |
+| Cover pictures | words in `content/covers.ts`, drawing in `modules/covers/art.tsx` |
+| Books | `content/books.ts` |
+| Quotes (a new random one every 10 hours, by itself) | `content/quotes.ts` |
+| Lab demos | `content/lab.ts` lists them, `modules/demos/` holds them |
+| Explained solutions | `content/solutions.ts`, then `npm run test:solutions` (needs `g++`) |
+| Résumé PDF | it is made from `/resume`: with the site running, `npm run resume:pdf` |
+| Hero picture | `scripts/make-art.mjs` |
+
+The build stops with a message if something is missing or misspelled.
+
+LeetCode, GitHub and GeeksforGeeks numbers refresh daily. If a site is down, the last saved numbers in `content/stats.json` are used; `npm run stats` updates that file.
+
+## Where things live
+
+`app/` pages · `modules/` one folder per feature, which never import each other · `ui/` shared pieces · `lib/` logic · `content/` words and data
+
+## Deployment
+
+Vercel builds this folder on every push to `main`. The project's Root Directory is `frontend`; `vercel.json` sets the framework.
+
+The contact form and view counts need the variables in `.env.example`, set in the Vercel project. Without them the form asks people to email instead, and view counts stay hidden.
+
+The previous Vite site is kept in git under the tag `old-site`.
