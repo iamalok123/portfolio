@@ -40,6 +40,12 @@ LeetCode, GitHub and GeeksforGeeks numbers refresh daily. If a site is down, the
 
 `app/` pages · `modules/` one folder per feature, which never import each other · `ui/` shared pieces · `lib/` logic · `content/` words and data
 
+## Security
+
+- `lib/guard.ts` protects the two addresses that write: only this site's pages may post, bodies are capped, and visits are limited per connection and per day, even when the database is down.
+- `next.config.ts` holds the content policy. A new outside service (video, analytics, fonts) must be added there or the browser blocks it.
+- `.npmrc` uses the official npm registry. Run `npm audit` and `npm audit signatures` now and then.
+
 ## Deployment
 
 Vercel builds this folder on every push to `main`. The project's Root Directory is `frontend`; `vercel.json` sets the framework.
