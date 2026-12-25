@@ -3,6 +3,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { careScore } from '../lib/care-score.ts'
 import { contactSchema, escapeHtml, fieldErrors, oneLine } from '../lib/contact.ts'
+import { countUp, DAY, fromThisSite, HOUR, readJson, visitor, type Counter } from '../lib/guard.ts'
 import { githubSchema, leetcodeSchema, parseContributions } from '../lib/fetch-stats.ts'
 import { combine, keywordScore } from '../lib/rank.ts'
 import { repairJson } from '../lib/repair-json.ts'
@@ -175,4 +176,47 @@ test('pets: pictures and credits exist, and the same one never comes twice in a 
 
 test('the résumé PDF links to the live site, not to a local one', () => {
   assert.doesNotMatch(readFileSync('public/alok-hotta-resume.pdf', 'latin1'), /localhost/)
+})
+const ask = (headers: Record<string, string>, body?: BodyInit) => new Request('https://www.alokhotta.site/api/contact', { method: 'POST', headers, body, duplex: 'half' } as RequestInit)
+test('guard: only this site’s own pages may post', () => {
+  assert.equal(fromThisSite(ask({ 'sec-fetch-site': 'same-origin' })), true)
+  for (const site of ['cross-site', 'same-site', 'none']) assert.equal(fromThisSite(ask({ 'sec-fetch-site': site, origin: 'https://www.alokhotta.site', host: 'www.alokhotta.site' })), false, site)
+  assert.equal(fromThisSite(ask({ origin: 'https://www.alokhotta.site', host: 'www.alokhotta.site' })), true)
+  for (const origin of ['https://evil.example', 'null', 'https://www.alokhotta.site.evil.example']) assert.equal(fromThisSite(ask({ origin, host: 'www.alokhotta.site' })), false, origin)
+  assert.equal(fromThisSite(ask({})), false)
+})
+test('guard: bodies must be JSON and are cut off at the limit, whatever the header says', async () => {
+  const json = { 'content-type': 'application/json' }
+  assert.deepEqual(await readJson(ask(json, '{"a":1}'), 50), { status: 200, data: { a: 1 } })
+  assert.equal((await readJson(ask({ 'content-type': 'text/plain' }, '{"a":1}'), 50)).status, 415)
+  assert.equal((await readJson(ask(json, '{oops'), 50)).status, 400)
+  let sent = 0
+  const endless = new ReadableStream({ pull(c) { sent++; c.enqueue(new Uint8Array(1000)) } })
+  assert.equal((await readJson(ask({ ...json, 'content-length': '10' }, endless), 5000)).status, 413)
+  assert.ok(sent < 12, `${sent} parts read`)
+})
+test('guard: one connection is one visitor, IPv6 blocks included', () => {
+  const key = (ip: string) => visitor(ask({ 'x-forwarded-for': ip }))
+  assert.equal(key('203.0.113.9, 10.0.0.1'), '203.0.113.9')
+  assert.equal(key('2001:db8:1:2:aaaa::1'), key('2001:0DB8:0001:0002:ffff:1:2:3'))
+  assert.notEqual(key('2001:db8:1:2::1'), key('2001:db8:1:3::1'))
+  assert.equal(key('2001:db8::1'), '2001:db8:0:0')
+})
+test('guard: limits hold with the database, and still hold when it fails', async () => {
+  const rows = new Map<string, number>()
+  const store: Counter = { createIndex: async () => {}, findOneAndUpdate: async ({ _id }) => { rows.set(_id, (rows.get(_id) ?? 0) + 1); return { _id, count: rows.get(_id)!, expires: new Date() } } }
+  const broken: Counter = { createIndex: async () => {}, findOneAndUpdate: async () => { throw new Error('down') } }
+  const quiet = console.error
+  console.error = () => {}
+  try {
+    for (const s of [store, broken, null]) {
+      const name = `t${s === store ? 1 : s ? 2 : 3}`
+      const seen = []
+      for (let i = 0; i < 7; i++) seen.push(await countUp(s, name, HOUR, 10 * DAY))
+      assert.deepEqual(seen, [1, 2, 3, 4, 5, 6, 7])
+      assert.equal(await countUp(s, name, HOUR, 10 * DAY + HOUR), 1, 'a new hour starts again')
+      assert.equal(await countUp(s, `${name}-other`, HOUR, 10 * DAY), 1, 'other visitors are not affected')
+    }
+  } finally { console.error = quiet }
+  assert.ok([...rows.keys()].every((k) => /^[0-9a-f]{64}$/.test(k)), 'no address is stored as it is')
 })
