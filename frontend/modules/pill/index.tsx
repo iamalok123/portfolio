@@ -21,6 +21,7 @@ export function ReadingPill({ title, headings, minutes }: { title: string; headi
   const ring = useRef<SVGCircleElement>(null)
   const list = useRef<HTMLOListElement>(null)
   const menuAt = useRef(0)
+  // The dock steps aside for as long as this is true: see .dock in globals.css.
   const on = !done && !menu
 
   useEffect(() => {
@@ -45,13 +46,6 @@ export function ReadingPill({ title, headings, minutes }: { title: string; headi
     addEventListener('resize', onScroll)
     return () => { removeEventListener('scroll', onScroll); removeEventListener('resize', onScroll); cancelAnimationFrame(frame) }
   }, [headings, minutes])
-
-  // The dock steps aside for as long as the pill is showing: see .dock in globals.css.
-  useEffect(() => {
-    if (!on) return
-    document.documentElement.dataset.reading = ''
-    return () => { delete document.documentElement.dataset.reading }
-  }, [on])
 
   const close = useCallback(() => setOpen(false), [])
   useEffect(() => {

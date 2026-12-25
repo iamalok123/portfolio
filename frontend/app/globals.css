@@ -390,8 +390,9 @@ body:has(.dock:hover, .dock :focus-visible, .reader:hover, .reader[data-open="tr
 
 /* ---- Dock ---- */
 .dock { display: flex; align-items: center; gap: 6px; padding: 6px; border-radius: 18px; transition: transform var(--slow) var(--out), opacity var(--base), visibility var(--slow); }
-/* In a post the bar shrinks into the reading pill, and grows back out of it at the end. */
-[data-reading] .dock { visibility: hidden; opacity: 0; transform: scale(0.66, 0.88); }
+/* In a post the bar shrinks into the reading pill, and grows back out of it at the end. Styles alone decide, so the two never overlap while the page loads. */
+@media not (scripting: none) { body:has(.reader[data-on="true"]) .dock { visibility: hidden; opacity: 0; transform: scale(0.66, 0.88); } }
+@media (scripting: none) { .reader { display: none; } }
 /* Room for an icon to grow under the pointer without reaching the ones beside it. */
 @media (min-width: 640px) { .dock { gap: 12px; padding: 7px 10px; } .dock .dock-rule { margin-inline: 0; } }
 .dock-item { --swell: 0; position: relative; display: block; width: 42px; height: 42px; border-radius: 12px; color: color-mix(in srgb, var(--ink) 78%, transparent); }
