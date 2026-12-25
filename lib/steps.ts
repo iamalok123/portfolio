@@ -50,3 +50,27 @@ export function sendAt(weather: Weather, minute: number): Send {
   if (tries >= times.length) return { minute, state: 'failed', tries, next: null }
   return { minute, state: 'waiting', tries, next: times[tries]! }
 }
+
+export type Inbox = 'works' | 'wrong' | 'login'
+export type Mail = 'waiting' | 'sending' | 'sent' | 'failed' | 'stopped'
+export const DAILY = 50
+export const GAP = 6
+/**
+ * What Gmail Studio's sender does with a batch at a given second. The whole batch is taken off the
+ * daily limit first, or refused. A wrong address fails alone; an expired login stops everything after it.
+ */
+export function batchAt(inboxes: Inbox[], usedToday: number, second: number, cancelledAt = Infinity): { refused: boolean; mail: Mail[] } {
+  if (usedToday + inboxes.length > DAILY) return { refused: true, mail: inboxes.map(() => 'waiting') }
+  const wall = inboxes.indexOf('login')
+  return {
+    refused: false,
+    mail: inboxes.map((inbox, i) => {
+      const start = i * GAP
+      if (start >= cancelledAt) return second >= cancelledAt ? 'stopped' : 'waiting'
+      if (wall >= 0 && i > wall) return second >= wall * GAP + 2 ? 'stopped' : 'waiting'
+      if (second < start) return 'waiting'
+      if (second < start + 2) return 'sending'
+      return inbox === 'works' ? 'sent' : 'failed'
+    }),
+  }
+}

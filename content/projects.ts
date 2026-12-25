@@ -213,13 +213,14 @@ const input: ProjectInput[] = [
       { title: 'Preview', body: 'Every email can be read exactly as it will arrive, after unsafe HTML is removed.' },
       { title: 'Attach', body: 'The PDF is held in memory, checked to be a real PDF, sent, then cleared even if sending fails.' },
       { title: 'Pace', body: 'Emails leave six seconds apart, up to 50 a day.' },
-      { title: 'Follow', body: 'Progress streams to the page as it happens, with pause, cancel and retry for the ones that failed.' },
+      { title: 'Follow', body: 'Progress streams to the page as it happens. You can cancel the rest, or retry the ones that failed.' },
     ],
     decisions: [
       { choice: 'Send through the user’s Gmail', instead: 'Use a bulk email service', why: 'Replies land in their inbox, and the address is really theirs', cost: 'Gmail’s own daily limits apply' },
       { choice: 'Keep attachments in memory', instead: 'Upload them to storage', why: 'Nothing to leak and nothing to clean up', cost: 'A restart in the middle means attaching again' },
     ],
     evidence: [{ text: 'How it is built, in the README', href: gh(G) }],
+    demo: 'queue',
   },
   {
     slug: 'kia-media',

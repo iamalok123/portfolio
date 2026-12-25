@@ -19,7 +19,7 @@ export const projectSchema = z.object({
   decisions: z.array(z.object({ choice: z.string(), instead: z.string(), why: z.string(), cost: z.string() })).default([]),
   evidence: z.array(z.object({ text: z.string(), href: url })).default([]),
   next: z.array(z.string()).default([]),
-  demo: z.enum(['parser', 'ranking', 'scoring', 'retry']).optional(),
+  demo: z.enum(['parser', 'ranking', 'scoring', 'retry', 'queue']).optional(),
 })
 export type Project = z.infer<typeof projectSchema>
 export type ProjectInput = z.input<typeof projectSchema>
