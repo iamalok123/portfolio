@@ -12,6 +12,7 @@ import { quotes } from '../content/quotes.ts'
 import { pickQuote, quoteSlot } from '../lib/quote-pick.ts'
 import { covers } from '../content/covers.ts'
 import { frames, H, W, COLOURS } from '../modules/pet/sprites.ts'
+import { pets, pickPet } from '../modules/pet/pets.ts'
 
 const REPLY = '{"files":[{"path":"a.jsx","code":"return \\"hi\\""},{"path":"b.jsx","code":"x [1] {"}]}'
 
@@ -127,4 +128,17 @@ test('quotes: a big collection, a new one every 10 hours, none repeated until al
   const cycle = Math.floor(quoteSlot(start) / n) * n
   assert.equal(new Set(Array.from({ length: n }, (_, i) => pickQuote(n, cycle + i))).size, n)
   assert.notDeepEqual([0, 1, 2, 3, 4].map((i) => pickQuote(n, cycle + i)), [0, 1, 2, 3, 4].map((i) => pickQuote(n, cycle + n + i)))
+})
+
+test('pets: pictures and credits exist, and the same one never comes twice in a row', () => {
+  assert.equal(pets.length, 11)
+  assert.equal(new Set(pets.map((p) => p.id)).size, pets.length)
+  const credits = readFileSync('public/pets/credits.txt', 'utf8').toLowerCase()
+  for (const { id, name, gif } of pets) {
+    assert.ok(credits.includes(name.toLowerCase()), `${name} has no credit`)
+    for (const file of gif ? ['idle', 'move', ...(gif.rest ? ['rest'] : [])] : []) assert.ok(existsSync(`public/pets/${id}/${file}.gif`), `${id}/${file}.gif`)
+  }
+  const seen = new Set<string>()
+  for (const { id } of pets) for (let i = 0; i <= 100; i++) { const next = pickPet(id, i / 100).id; assert.notEqual(next, id); seen.add(next) }
+  assert.equal(seen.size, pets.length)
 })
