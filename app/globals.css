@@ -503,3 +503,12 @@ body:has(.dock:hover, .dock :focus-visible, .reader:hover, .reader[data-open="tr
 .book-pages { position: absolute; inset: 3px 0 3px 4px; border-radius: 2px 5px 5px 2px; background: repeating-linear-gradient(90deg, #fff 0 2px, #e2ddd0 2px 3px); box-shadow: 0 16px 28px -14px rgb(0 0 0 / 0.55); }
 .book-front { position: absolute; inset: 0 5px 0 0; display: flex; flex-direction: column; padding: 13px 11px 11px 17px; border-radius: 3px 6px 6px 3px; background: linear-gradient(90deg, rgb(0 0 0 / 0.26) 0 2px, rgb(255 255 255 / 0.16) 5px, transparent 11px), var(--book); transform-origin: left center; transition: transform var(--slow) var(--out), box-shadow var(--slow); box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12), 2px 4px 10px -4px rgb(0 0 0 / 0.4); }
 @media (hover: hover) { .book-item:hover .book-front { transform: rotateY(-27deg); box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12), 14px 10px 22px -10px rgb(0 0 0 / 0.5); } }
+
+/* Film posters on /life. The picture leans in a little under the pointer. */
+.film { position: relative; aspect-ratio: 2 / 3; overflow: hidden; border-radius: 10px; background: #0b0b0e; color: #fff; }
+.film::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .12); }
+.film img { width: 100%; height: 100%; object-fit: cover; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .film img { transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+  .film:hover img { transform: scale(1.05); }
+}

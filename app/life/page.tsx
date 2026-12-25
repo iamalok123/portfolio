@@ -6,7 +6,7 @@ import { PageHead, Section } from '@/ui/section'
 
 export const metadata: Metadata = { title: 'Life', description: lifeNote, alternates: { canonical: '/life' } }
 
-const Rows = ({ items }: { items: [string, string][] }) => <dl className="border-b border-rule">{items.map(([k, v]) => <div key={k} className="flex flex-wrap justify-between gap-x-6 border-t border-rule py-4"><dt className="font-semibold">{k}</dt><dd className="text-soft">{v}</dd></div>)}</dl>
+const Chips = ({ items }: { items: string[] }) => <ul className="flex flex-wrap gap-2.5">{items.map((x) => <li key={x} className="rounded-full border border-rule px-4 py-2 text-15">{x}</li>)}</ul>
 
 export default function Life() {
   if (!hasLife) notFound()
@@ -14,8 +14,8 @@ export default function Life() {
     <div className="column">
       <PageHead title="Life">{lifeNote}</PageHead>
       {movies.length > 0 && <Section title="Films" className="!mt-0"><Posters movies={movies} /></Section>}
-      {outside.length > 0 && <Section title="Away from the keyboard"><Rows items={outside.map((o) => [o.name, o.text])} /></Section>}
-      {languages.length > 0 && <Section title="Languages"><Rows items={languages.map((l) => [l.name, l.level])} /></Section>}
+      {outside.length > 0 && <Section title="Away from the keyboard"><Chips items={outside} /></Section>}
+      {languages.length > 0 && <Section title="Languages"><Chips items={languages} /><p className="mt-4 text-soft">I speak all three well.</p></Section>}
     </div>
   )
 }
