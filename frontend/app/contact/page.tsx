@@ -1,23 +1,34 @@
-import { CalendarDays } from 'lucide-react'
+import { ArrowUpRight, CalendarDays } from 'lucide-react'
 import type { Metadata } from 'next'
 import { links, profile } from '@/content/profile'
-import { ContactForm, CopyEmail } from '@/modules/contact'
+import { ContactForm } from '@/modules/contact'
+import { GlassCard, GlassTile } from '@/modules/contact/glass'
 import { SocialIcon } from '@/ui/brand'
 import { PageHead } from '@/ui/section'
+import { SureImg } from '@/ui/sure-img'
 
 export const metadata: Metadata = { title: 'Contact', description: `Write to ${profile.name}, or book a call.`, alternates: { canonical: '/contact' } }
+
+const art = { width: 1440, height: 560, alt: '', 'aria-hidden': true } as const
 
 export default function Contact() {
   return (
     <div className="column" data-own-closing>
-      <PageHead title="Contact">{profile.status}. A few lines about what you’re building is plenty.</PageHead>
-      <div className="grid gap-12 sm:grid-cols-[1fr_200px]">
-        <ContactForm email={profile.email} />
-        <aside className="space-y-7 text-15">
-          <div><h2 className="font-semibold">Email</h2><p className="mt-1 [overflow-wrap:anywhere]"><a className="link" href={`mailto:${profile.email}`}>{profile.email}</a></p><CopyEmail email={profile.email} className="btn btn-line mt-3" /></div>
-          <div><h2 className="font-semibold">Talk</h2><p className="mt-1 text-soft">Pick a time that suits you.</p><a className="btn btn-line mt-3" href={profile.booking}><CalendarDays size={16} aria-hidden="true" />Book a call</a></div>
-          <div><h2 className="font-semibold">Elsewhere</h2><ul className="mt-1">{links.map((l) => <li key={l.id}><a href={l.href} rel="me" className="flex min-h-9 items-center gap-2.5 text-soft hover:text-ink"><SocialIcon id={l.id} size={15} />{l.label}</a></li>)}</ul></div>
-        </aside>
+      <PageHead title="Contact">Have something in mind? Let’s talk.</PageHead>
+      <hr className="mb-8 border-rule" />
+      {/* The print is black and white, and turns to colour behind the glass, as on the home page. */}
+      <div className="contact-stage">
+        <SureImg src="/art/konark-print.webp" {...art} className="contact-art" />
+        <GlassCard art={<SureImg src="/art/konark-colour.webp" {...art} className="contact-art" />}>
+          <p className="flex items-center gap-2.5 text-13 font-medium tracking-[0.18em] text-soft uppercase"><span className="size-2 rounded-full bg-live" aria-hidden="true" />{profile.statusShort}</p>
+          <h2 className="display mt-3 text-28 sm:text-[2.1rem]">Send me a message</h2>
+          <p className="mt-2 max-w-[52ch] text-15 text-soft">Have a project or a role in mind, or just want to say hello? A few lines about it is plenty.</p>
+          <ContactForm email={profile.email} />
+        </GlassCard>
+        <ul className="relative mt-3 flex flex-wrap gap-2 sm:mt-4 sm:gap-2.5" aria-label="Other ways to reach me">
+          <li className="min-w-full flex-1 sm:min-w-0"><GlassTile><a href={profile.booking} className="contact-tile group justify-between px-4 text-15 font-medium"><span className="flex items-center gap-2.5"><CalendarDays size={17} aria-hidden="true" />Book a call</span><ArrowUpRight size={16} aria-hidden="true" className="contact-arrow" /></a></GlassTile></li>
+          {links.map((l) => <li key={l.id} className="flex-1 sm:flex-none"><GlassTile><a href={l.href} rel="me" aria-label={l.label} title={l.label} className="contact-tile justify-center sm:w-12"><SocialIcon id={l.id} size={18} /></a></GlassTile></li>)}
+        </ul>
       </div>
     </div>
   )

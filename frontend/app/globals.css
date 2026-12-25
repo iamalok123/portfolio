@@ -150,6 +150,53 @@ main:has([data-own-closing]) ~ footer [data-closing] { display: none; }
   .glass, .dark .glass { background: var(--page); -webkit-backdrop-filter: none; backdrop-filter: none; outline: 1px solid var(--ink); }
 }
 
+/* ---- Contact: liquid glass over the Konark print. modules/contact/glass.tsx adds the bending. ---- */
+.contact-stage { --pad: 10px; --below: 126px; --contact-tint: rgb(255 255 255 / 0.62); --contact-field: rgb(255 255 255 / 0.62); --contact-line: rgb(10 10 10 / 0.2); position: relative; padding: var(--pad); overflow: hidden; border-radius: 34px; background: var(--wash); box-shadow: inset 0 0 0 1px var(--rule); }
+.dark .contact-stage { --contact-tint: rgb(8 8 10 / 0.58); --contact-field: rgb(0 0 0 / 0.34); --contact-line: rgb(255 255 255 / 0.2); }
+.contact-stage :is(.text-soft) { color: color-mix(in srgb, var(--ink) 78%, transparent); }
+.contact-art { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 71% 50%; }
+.contact-stage > .contact-art { opacity: 0.72; }
+/* The same box as the stage, so the colours line up with the print. --below is the row of links under the card. */
+.contact-colour { position: absolute; inset: calc(var(--pad) * -1) calc(var(--pad) * -1) calc(var(--below) * -1); }
+.contact-card { position: relative; border-radius: 24px; background: var(--contact-tint); -webkit-backdrop-filter: blur(22px) saturate(170%); backdrop-filter: blur(22px) saturate(170%); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.22); }
+.contact-card[data-glass] { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+.contact-field { position: relative; margin-top: 0.4rem; border-radius: 14px; background: var(--contact-field); box-shadow: inset 0 0 0 1px var(--contact-line); transition: box-shadow var(--base), background-color var(--base); }
+.contact-field > svg { position: absolute; top: 16px; left: 15px; opacity: 0.66; pointer-events: none; transition: opacity var(--base), transform var(--base) var(--out); }
+.contact-field > :is(input, textarea) { display: block; width: 100%; min-height: 49px; padding: 0.65rem 1rem 0.65rem 2.75rem; border-radius: inherit; background: none; font-size: 1.0625rem; line-height: 1.65; outline: none; }
+.contact-field > textarea { min-height: 150px; resize: vertical; }
+.contact-field ::placeholder, .contact-field > ::placeholder { color: color-mix(in srgb, var(--ink) 68%, transparent); opacity: 1; }
+.contact-field:focus-within, .contact-field:has([aria-invalid]) { box-shadow: inset 0 0 0 2px var(--ink); }
+.contact-field:focus-within > svg { opacity: 1; transform: scale(1.1); }
+.contact-send { display: flex; flex: 1; align-items: center; justify-content: space-between; min-height: 52px; padding: 0 1.25rem; border-radius: 14px; background: var(--ink); color: var(--page); font-weight: 500; transition: padding var(--slow) var(--out), transform var(--fast) var(--out), opacity var(--fast); }
+.contact-send:active, .contact-copy:active { transform: scale(0.98); }
+.contact-send[disabled] { opacity: 0.6; cursor: progress; }
+.contact-send { white-space: nowrap; }
+@media (max-width: 359px) { .contact-send { padding-inline: 0.9rem !important; } }
+.contact-arrow { transition: transform var(--base) var(--out); }
+.contact-copy { position: relative; display: grid; flex: none; place-items: center; width: 52px; height: 52px; border-radius: 14px; background: var(--contact-field); box-shadow: inset 0 0 0 1px var(--contact-line); transition: background-color var(--base), color var(--base), transform var(--fast) var(--out); }
+.contact-tip { position: absolute; right: 0; bottom: calc(100% + 8px); padding: 3px 10px; border-radius: 999px; background: var(--ink); color: var(--page); font-size: 0.8125rem; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity var(--fast); }
+.contact-tip[data-on] { opacity: 1; }
+.contact-done { background: var(--contact-field); box-shadow: inset 0 0 0 1px var(--contact-line); }
+.contact-piece { position: relative; border-radius: 14px; background: var(--contact-solid); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.25), 0 1px 0 rgb(0 0 0 / 0.12); transition: transform var(--base) var(--out); }
+.contact-stage { --contact-solid: rgb(255 255 255 / 0.74); }
+.dark .contact-stage { --contact-solid: rgb(12 12 14 / 0.66); }
+.contact-piece[data-glass] { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+.contact-lens { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; }
+.contact-lens::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--contact-solid); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.18), inset 0 1px 0 rgb(255 255 255 / 0.4); }
+.contact-copyart { position: absolute; background: url(/art/konark-soft.webp) 71% 50% / cover; }
+.contact-tile { position: relative; display: flex; align-items: center; height: 48px; border-radius: inherit; transition: background-color var(--base), color var(--base); }
+@media (hover: hover) {
+  .contact-field:hover:not(:focus-within, :has([aria-invalid])) { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 55%, transparent); }
+  .contact-field:hover > svg { opacity: 1; }
+  .contact-send:hover:not([disabled]) { padding-inline: 1.6rem; }
+  :is(.contact-send:not([disabled]), .contact-tile):hover .contact-arrow { transform: translate(3px, -3px); }
+  .contact-copy:hover, .contact-tile:hover { background: var(--ink); color: var(--page); }
+  .contact-piece:hover { transform: translateY(-2px); }
+}
+@media (min-width: 640px) { .contact-stage { --below: 74px; } }
+@media (min-width: 840px) { .contact-stage { --pad: 28px; --below: 92px; margin-inline: -28px; border-radius: 40px; } }
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) { .contact-card, .contact-piece { background: var(--page); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+
 /* ---- Covers: ink on paper, one pop colour. Paper in both themes. ---- */
 .cover {
   --cover-ink: #111;
