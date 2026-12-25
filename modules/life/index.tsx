@@ -1,11 +1,13 @@
 import type { Movie } from '@/content/life'
-import { getPosters } from '@/lib/posters'
+import saved from '@/content/posters.json'
+import { posterUrl } from '@/lib/posters'
 import { A } from '@/ui/a'
 import { SureImg } from '@/ui/sure-img'
 
 /** The films' own posters from TMDB. A film without one shows a drawing by scripts/films.mjs, with its title on top. */
-export async function Posters({ movies }: { movies: Movie[] }) {
-  const posters = await getPosters(movies)
+export function Posters({ movies }: { movies: Movie[] }) {
+  const names: Record<string, string | undefined> = saved.posters
+  const posters = movies.map((m) => names[m.art] && posterUrl(names[m.art]!))
   return (
     <>
       <ul className="grid grid-cols-2 gap-x-5 gap-y-8 sm:grid-cols-3">

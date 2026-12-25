@@ -17,7 +17,7 @@ import { layout } from '../lib/diagram.ts'
 import { checkPost, parsePost } from '../lib/post-format.ts'
 import { frames, H, W, COLOURS } from '../modules/pet/sprites.ts'
 import { pets, pickPet } from '../modules/pet/pets.ts'
-import { posterFrom } from '../lib/posters.ts'
+import { posterFrom, posterUrl } from '../lib/posters.ts'
 import { pickWorld, worlds } from '../modules/world/worlds.ts'
 
 const REPLY = '{"files":[{"path":"a.jsx","code":"return \\"hi\\""},{"path":"b.jsx","code":"x [1] {"}]}'
@@ -243,6 +243,6 @@ test('months: days add up, in order, at most twelve', () => {
 test('a poster is used only when it belongs to the right film', () => {
   const film = { title: 'Inception', year: 2010, tmdb: 27205 }
   const answer = { title: 'Inception', release_date: '2010-07-15', poster_path: '/abc123.jpg' }
-  assert.equal(posterFrom(film, answer), 'https://image.tmdb.org/t/p/w780/abc123.jpg')
+  assert.equal(posterUrl(posterFrom(film, answer)!), 'https://image.tmdb.org/t/p/w780/abc123.jpg')
   for (const wrong of [{ ...answer, title: 'Another film' }, { ...answer, release_date: '1999-01-01' }, { ...answer, poster_path: null }, { ...answer, poster_path: '/../x.jpg' }, {}, null]) assert.equal(posterFrom(film, wrong), undefined)
 })

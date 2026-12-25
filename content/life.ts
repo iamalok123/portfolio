@@ -1,6 +1,6 @@
 // What fills /life. Leave a list empty and its part is hidden; leave all empty and so is the page.
 // A film's poster comes from TMDB: `tmdb` is the number in its address there (themoviedb.org/movie/155).
-// Without TMDB_TOKEN it is public/films/<art>.webp, drawn by scripts/films.mjs.
+// After adding a film, run `npm run posters`. Until then it shows public/films/<art>.webp, drawn by scripts/films.mjs.
 export type Movie = { title: string; year: number; why: string; art: string; tmdb: number }
 export const movies: Movie[] = [
   { title: 'The Dark Knight', year: 2008, why: 'Christopher Nolan. A superhero film shot like a crime film.', art: 'dark-knight', tmdb: 155 },
