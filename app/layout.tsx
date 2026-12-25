@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from 'next'
 import { Caveat, Geist, Geist_Mono, Newsreader } from 'next/font/google'
 import Script from 'next/script'
 import type { ReactNode } from 'react'
+import { more } from '@/content/nav'
+import { projects } from '@/content/projects'
 import { links, profile, SITE } from '@/content/profile'
 import { Dock } from '@/modules/dock'
 import { PaletteHost } from '@/modules/palette'
@@ -36,6 +38,9 @@ const person = {
   description: profile.description, sameAs: links.map((l) => l.href), address: { '@type': 'PostalAddress', addressLocality: 'Bhubaneswar', addressCountry: 'IN' },
 }
 
+// Most likely to be opened next, first.
+const soon = [...projects.map((p) => `/projects/${p.slug}`), ...more.map((m) => m.href)]
+
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={`${geist.variable} ${newsreader.variable} ${mono.variable} ${hand.variable}`} suppressHydrationWarning>
@@ -50,7 +55,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <Dock />
         <Pet />
         <PaletteHost />
-        <Warm />
+        <Warm pages={soon} />
         {process.env.VERCEL_ENV === 'production' && (
           <>
             <Script src={`https://www.googletagmanager.com/gtag/js?id=${profile.analytics}`} strategy="lazyOnload" />

@@ -2,7 +2,7 @@ import { ArrowRight, ArrowUpRight, Undo2 } from 'lucide-react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { ViewTransition, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { profile, SITE } from '@/content/profile'
 import { getProject, projects } from '@/content/projects'
 import { Cover } from '@/modules/covers'
@@ -56,7 +56,7 @@ export default async function CaseStudy({ params }: Props) {
         </div>
       </header>
       <div className="column is-live mt-8">
-        <ViewTransition name={`cover-${p.slug}`} share={{ cover: 'morph', default: 'none' }} default="none"><Sheet slug={p.slug} /></ViewTransition>
+        <Sheet slug={p.slug} />
       </div>
 
       <div className="column" data-article>

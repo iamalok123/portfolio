@@ -316,8 +316,7 @@ dialog.palette[open] { animation: arrive var(--base) var(--out); }
 .shiki, .shiki span { color: var(--shiki-light); background: transparent; }
 .dark .shiki, .dark .shiki span { color: var(--shiki-dark); }
 
-/* ---- Moving between pages ---- */
-::view-transition-group(.morph) { animation-duration: var(--slow); animation-timing-function: var(--out); }
+/* ---- Switching between light and dark ---- */
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 80ms; }
 
 @media (prefers-reduced-motion: reduce) {
