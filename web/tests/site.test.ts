@@ -1,0 +1,130 @@
+import assert from 'node:assert/strict'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { test } from 'node:test'
+import { careScore } from '../lib/care-score.ts'
+import { contactSchema, escapeHtml, fieldErrors, oneLine } from '../lib/contact.ts'
+import { githubSchema, leetcodeSchema, parseContributions } from '../lib/fetch-stats.ts'
+import { combine, keywordScore } from '../lib/rank.ts'
+import { repairJson } from '../lib/repair-json.ts'
+import { searchItems, type SearchItem } from '../lib/search-match.ts'
+import { queenSteps, sendAt, windowSteps } from '../lib/steps.ts'
+import { quotes } from '../content/quotes.ts'
+import { pickQuote, quoteSlot } from '../lib/quote-pick.ts'
+import { covers } from '../content/covers.ts'
+import { frames, H, W, COLOURS } from '../modules/pet/sprites.ts'
+
+const REPLY = '{"files":[{"path":"a.jsx","code":"return \\"hi\\""},{"path":"b.jsx","code":"x [1] {"}]}'
+
+test('repair: every possible cut gives readable JSON or nothing, never a crash', () => {
+  for (let i = 0; i <= REPLY.length; i++) {
+    const r = repairJson(REPLY.slice(0, i))
+    if (r.ok) assert.doesNotThrow(() => JSON.parse(r.text + r.closed), `cut at ${i}`)
+    if (i >= 1) assert.equal(r.ok, true, `cut at ${i}: ${REPLY.slice(0, i)}`)
+  }
+})
+test('repair: finished files are never lost and never called partial', () => {
+  const afterFirst = REPLY.indexOf('},') + 1
+  for (let i = afterFirst; i <= REPLY.length; i++) assert.deepEqual(repairJson(REPLY.slice(0, i)).files[0], { path: 'a.jsx', complete: true }, `cut at ${i}`)
+  assert.equal(repairJson(REPLY).closed, '')
+  assert.deepEqual(repairJson(REPLY).files.map((f) => f.complete), [true, true])
+})
+test('ranking: exact names beat vague matches, scores stay between 0 and 1', () => {
+  const sm2 = 'SM-2 sets the next review from an ease factor.'
+  assert.ok(keywordScore('How does SM-2 work?', sm2) > keywordScore('How does SM-2 work?', 'Memory fades with time.'))
+  assert.equal(keywordScore('', sm2), 0)
+  for (const q of ['SM-2', 'ease factor', 'zzz']) assert.ok(keywordScore(q, sm2) >= 0 && keywordScore(q, sm2) <= 1)
+  assert.equal(combine(1, 0), 0.65)
+})
+test('care score: adds up to 100, and unknown is not zero', () => {
+  const total = (n: 'cashless' | 'unknown' | 'outside') => careScore({ network: n, roomFits: true, costFits: true, departments: true, critical: true }).reduce((a, p) => a + p.points, 0)
+  assert.deepEqual([total('cashless'), total('unknown'), total('outside')], [100, 75, 60])
+})
+test('contact: validates, escapes and keeps headers on one line', () => {
+  const ok = contactSchema.parse({ name: ' Asha ', email: ' A@B.co ', message: 'Hello there, I have a project.' })
+  assert.deepEqual([ok.name, ok.email], ['Asha', 'a@b.co'])
+  const bad = contactSchema.safeParse({ name: '', email: 'nope', message: 'short' })
+  assert.equal(bad.success, false)
+  assert.deepEqual(Object.keys(fieldErrors(bad.error!)).sort(), ['email', 'message', 'name'])
+  assert.equal(escapeHtml('<img src=x onerror="a">&\''), '&lt;img src=x onerror=&quot;a&quot;&gt;&amp;&#39;')
+  assert.equal(oneLine('Asha\r\nBcc: all@x.co'), 'Asha Bcc: all@x.co')
+})
+test('search: needs every word and puts title matches first', () => {
+  const items: SearchItem[] = [
+    { group: 'Blog', title: 'Notes', href: '/a', words: 'Notes about zephyr parser' },
+    { group: 'Projects', title: 'Zephyr', href: '/b', words: 'Zephyr parser' },
+  ]
+  assert.deepEqual(searchItems(items, 'zephyr parser').map((i) => i.href), ['/b', '/a'])
+  assert.equal(searchItems(items, 'zephyr banana').length, 0)
+})
+test('GitHub: reads counts and streaks from the calendar markup', () => {
+  const day = (i: number) => new Date(Date.UTC(2026, 0, 1 + i)).toISOString().slice(0, 10)
+  const html = Array.from({ length: 320 }, (_, i) => `<td id="d${i}" data-date="${day(i)}" data-level="${i % 4 ? 1 : 0}"></td><tool-tip for="d${i}">${i % 4 ? '1,002 contributions' : 'No contributions'} on x</tool-tip>`).join('')
+  const g = parseContributions(html)
+  assert.deepEqual([g.activeDays, g.longestStreak, g.total], [240, 3, 240 * 1002])
+  assert.throws(() => parseContributions('<html>changed</html>'))
+})
+test('saved numbers are complete, so the site survives an outage', () => {
+  const saved = JSON.parse(readFileSync('content/stats.json', 'utf8'))
+  leetcodeSchema.parse(saved.leetcode)
+  githubSchema.parse(saved.github)
+  assert.ok(saved.gfg.solved > 0 && saved.gfg.checked)
+})
+test('posts: valid front matter, one language per code block, unpublished post stays out', () => {
+  const files = readdirSync('content/posts')
+  assert.ok(!files.includes('ai-cant-save-bad-engineering.md'))
+  for (const f of files) {
+    const raw = readFileSync(`content/posts/${f}`, 'utf8')
+    const meta = JSON.parse(raw.match(/^---\r?\n([\s\S]+?)\r?\n---/)![1]!)
+    assert.match(meta.date, /^\d{4}-\d\d-\d\d$/, f)
+    assert.ok(meta.summary.length <= 170, f)
+    assert.equal((raw.match(/^```/gm) ?? []).length % 2, 0, `${f}: unclosed code block`)
+    assert.doesNotMatch(raw.replace(/```[\s\S]*?```/g, ''), /^# /m, `${f}: the title is already the page heading`)
+  }
+})
+test('files the pages depend on exist', () => {
+  for (const f of ['public/art/konark-print.png', 'public/art/konark-print.webp', 'public/art/konark-print-phone.webp', 'public/art/konark-colour.webp', 'public/alok.webp', 'public/alok-hotta-resume.pdf', 'app/apple-icon.png']) assert.ok(existsSync(f), f)
+})
+test('demos: every step list ends in the right answer', () => {
+  for (const n of [4, 5, 6, 8]) {
+    const end = queenSteps(n).at(-1)!
+    assert.equal(end.kind, 'done')
+    end.queens.forEach((c, r) => end.queens.slice(0, r).forEach((d, q) => assert.ok(c !== d && Math.abs(c - d) !== r - q)))
+  }
+  for (let round = 0; round < 500; round++) {
+    const a = Array.from({ length: 10 }, () => 1 + Math.floor(Math.random() * 9))
+    for (const k of [2, 3, 4, 5]) assert.deepEqual(windowSteps(a, k).at(-1)!.best, a.slice(k - 1).map((_, i) => Math.max(...a.slice(i, i + k))))
+  }
+})
+test('retry demo: waits 2, 4 and 8 minutes, and never retries a login', () => {
+  const at = (m: number) => { const s = sendAt('down', m); return [s.state, s.tries, s.next] }
+  assert.deepEqual([at(0), at(2), at(6), at(13), at(14)], [['waiting', 1, 2], ['waiting', 2, 6], ['waiting', 3, 14], ['waiting', 3, 14], ['failed', 4, null]])
+  assert.equal(sendAt('login', 15).tries, 1)
+  assert.equal(sendAt('slow', 6).state, 'sent')
+})
+test('every post and project has a cover', () => {
+  const art = readFileSync('modules/covers/art.tsx', 'utf8')
+  const projects = [...readFileSync('content/projects.ts', 'utf8').matchAll(/slug: '([a-z0-9-]+)'/g)].map((m) => m[1]!)
+  for (const s of [...readdirSync('content/posts').map((f) => f.slice(0, -3)), ...projects]) {
+    assert.ok(covers[s], `${s}: add its words to content/covers.ts`)
+    assert.ok(art.includes(`'${s}': (`) || art.includes(`  ${s}: (`), `${s}: add a drawing to modules/covers/art.tsx`)
+  }
+})
+test('dog: every frame is the right size and uses known colours', () => {
+  for (const [name, rows] of Object.entries(frames)) {
+    assert.equal(rows.length, H, name)
+    for (const r of rows) { assert.equal(r.length, W, name); assert.match(r, new RegExp(`^[.${Object.keys(COLOURS).join('')}]+$`)) }
+  }
+})
+test('quotes: a big collection, a new one every 10 hours, none repeated until all are shown', () => {
+  assert.ok(quotes.length >= 400 && quotes.length <= 500, `${quotes.length} quotes`)
+  assert.equal(new Set(quotes.map((q) => q.text.toLowerCase())).size, quotes.length, 'duplicate quote')
+  for (const q of quotes) assert.ok(q.by && q.text.length > 5 && q.text.length <= 170, `${q.text.length}: ${q.text}`)
+  const hour = 36e5
+  const start = quoteSlot(Date.now()) * 10 * hour
+  assert.equal(quoteSlot(start + 10 * hour - 1), quoteSlot(start))
+  assert.equal(quoteSlot(start + 10 * hour), quoteSlot(start) + 1)
+  const n = quotes.length
+  const cycle = Math.floor(quoteSlot(start) / n) * n
+  assert.equal(new Set(Array.from({ length: n }, (_, i) => pickQuote(n, cycle + i))).size, n)
+  assert.notDeepEqual([0, 1, 2, 3, 4].map((i) => pickQuote(n, cycle + i)), [0, 1, 2, 3, 4].map((i) => pickQuote(n, cycle + n + i)))
+})
