@@ -27,6 +27,7 @@ Before pushing: `npm run lint && npm run typecheck && npm test && npm run build`
 | Explained solutions | `content/solutions.ts`, then `npm run test:solutions` (needs `g++`) |
 | Résumé PDF | it is made from `/resume`: with the site running, `npm run resume:pdf` |
 | Pets (a random one each visit) | `modules/pet/pets.ts`, pictures and credits in `public/pets/` |
+| Contact page | `app/contact/page.tsx`; the form is in `modules/contact`, its liquid glass in `modules/contact/glass.tsx`, tints in `app/globals.css` (`--contact-tint`) |
 | Hero picture | `scripts/make-art.mjs` |
 
 The build stops with a message if something is missing or misspelled.
