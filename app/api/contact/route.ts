@@ -14,7 +14,7 @@ const reply = (status: number, body: object) => Response.json(body, { status })
 async function sendEmail({ name, email, message }: ContactInput) {
   const { ADMIN_EMAIL, SMTP_HOST, SMTP_PORT = '587', SMTP_USER, SMTP_PASS } = process.env
   if (!ADMIN_EMAIL || !SMTP_HOST || !SMTP_USER || !SMTP_PASS) return false
-  const transport = nodemailer.createTransport({ host: SMTP_HOST, port: Number(SMTP_PORT), secure: SMTP_PORT === '465', auth: { user: SMTP_USER, pass: SMTP_PASS }, connectionTimeout: 8_000 })
+  const transport = nodemailer.createTransport({ host: SMTP_HOST, port: Number(SMTP_PORT), secure: SMTP_PORT === '465', requireTLS: true, auth: { user: SMTP_USER, pass: SMTP_PASS }, connectionTimeout: 8_000 })
   await transport.sendMail({
     from: { name: 'alokhotta.site', address: SMTP_USER },
     to: ADMIN_EMAIL,

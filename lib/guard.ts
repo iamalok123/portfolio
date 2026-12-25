@@ -71,9 +71,13 @@ export async function countUp(store: Counter | null, name: string, window: numbe
     } catch (error) { console.error('Counting in memory instead:', error instanceof Error ? error.message : error) }
   }
   for (const [k, row] of memory) if (row.expires <= now) memory.delete(k)
-  if (memory.size > 5_000) memory.clear()
+  // Full: forget the oldest, never everyone, or a flood could wipe its own limit.
+  if (memory.size >= 5_000) memory.delete(memory.keys().next().value!)
   const row = memory.get(key) ?? { count: 0, expires }
   row.count++
   memory.set(key, row)
   return row.count
 }
+
+/** Lets the network answer repeat readers for a minute, so a flood of reads never reaches the database. */
+export const SHARED = { headers: { 'cache-control': 'public, max-age=0, s-maxage=60' } }

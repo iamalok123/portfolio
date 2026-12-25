@@ -1,5 +1,6 @@
+import { oldReads, reads } from '@/lib/counts'
 import { getDb } from '@/lib/db'
-import { countUp, DAY, fromThisSite, visitor, type Counter } from '@/lib/guard'
+import { countUp, DAY, fromThisSite, SHARED, visitor, type Counter } from '@/lib/guard'
 import { getPost } from '@/lib/posts'
 
 type Context = { params: Promise<{ slug: string }> }
@@ -12,15 +13,15 @@ async function views(slug: string, reader?: Request) {
   const db = await getDb()
   if (!db) return Response.json({ views: 0 })
   try {
-    const counts = db.collection<{ _id: string; count: number }>('postviews')
+    const counts = reads(db)
     if (reader && fromThisSite(reader) && await countUp(db.collection('contactlimits') as unknown as Counter, `read:${slug}:${visitor(reader)}`, DAY) <= EACH) {
       await counts.updateOne({ _id: slug }, { $inc: { count: 1 } }, { upsert: true })
     }
     const [now, before] = await Promise.all([
       counts.findOne({ _id: slug }),
-      db.collection('blogs').findOne({ slug }, { projection: { views: 1 } }), // reads counted by the old site
+      oldReads(db).findOne({ slug }, { projection: { views: 1 } }), // reads counted by the old site
     ])
-    return Response.json({ views: (now?.count ?? 0) + (Number(before?.views) || 0) })
+    return Response.json({ views: (now?.count ?? 0) + (Number(before?.views) || 0) }, reader ? undefined : SHARED)
   } catch (error) {
     console.error('Views unavailable:', error)
     return Response.json({ views: 0 })

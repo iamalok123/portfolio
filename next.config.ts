@@ -31,6 +31,8 @@ const security = [
 
 const config: NextConfig = {
   poweredByHeader: false,
+  // Pictures are already the right size. This closes the resizing address, which anyone could use up.
+  images: { unoptimized: true },
   turbopack: { root: path.resolve(import.meta.dirname) },
   // Posts are read from disk by pages that refresh daily, so ship the files with them.
   outputFileTracingIncludes: { '/**': ['./content/posts/**', './assets/fonts/**'] },
