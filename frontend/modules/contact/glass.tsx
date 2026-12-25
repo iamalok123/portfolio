@@ -1,15 +1,7 @@
 'use client'
 import type { Glass as SmallGlass } from '@samasante/liquid-glass'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-
-/** People who ask for less transparency keep the plain panels from globals.css. */
-const wanted = () => !matchMedia('(prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active)').matches
-/** Waits until the page is idle, so the form can be used first. */
-const later = (run: () => void) => {
-  if ('requestIdleCallback' in window) { const id = requestIdleCallback(run, { timeout: 1500 }); return () => cancelIdleCallback(id) }
-  const id = setTimeout(run, 300)
-  return () => clearTimeout(id)
-}
+import { glassWanted, hasGraphics, later } from '@/lib/glass'
 
 /** Times one second of real scrolling, once, and calls back if this device can't keep up (under 25 frames a second). */
 function watchSpeed(tooSlow: () => void) {
@@ -36,14 +28,14 @@ export function GlassCard({ art, children }: { art: ReactNode; children: ReactNo
   const card = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const el = card.current
-    if (!el || !wanted()) return
+    if (!el || !glassWanted()) return
     let gone = false
     let piece: { remove(): void } | undefined
     let unwatch = () => {}
     const plain = () => { unwatch(); piece?.remove(); piece = undefined; delete el.dataset.glass }
     const cancel = later(async () => {
       try {
-        if (!document.createElement('canvas').getContext('webgl2', { failIfMajorPerformanceCaveat: true })) return // no graphics chip
+        if (!hasGraphics()) return
         const { glass, glassDrawn } = await import('@glass-hq/liquid-glass')
         if (gone) return
         // Glass redraws whatever is behind it, so it is shown the artwork alone. Looking at the whole page made scrolling slow.
@@ -82,7 +74,7 @@ export function GlassTile({ children }: { children: ReactNode }) {
   useEffect(() => {
     const el = tile.current
     const stage = el?.closest<HTMLElement>('.contact-stage')
-    if (!el || !stage || !wanted()) return
+    if (!el || !stage || !glassWanted()) return
     let gone = false
     const measure = () => {
       const s = stage.getBoundingClientRect()
