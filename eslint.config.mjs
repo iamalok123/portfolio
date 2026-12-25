@@ -4,7 +4,7 @@ import ts from 'eslint-config-next/typescript'
 // Each folder in modules/ is a self-contained section of the site. Modules may
 // use ui/, lib/ and content/, never each other. Pages in app/ put them together.
 const config = [
-  { ignores: ['.next/**', 'node_modules/**', 'next-env.d.ts'] },
+  { ignores: ['.next/**', 'node_modules/**', 'next-env.d.ts', 'docs/**', '.*/**'] },
   ...next,
   ...ts,
   {
