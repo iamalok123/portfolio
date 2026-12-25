@@ -14,7 +14,16 @@ export interface ExperienceItem {
 
 export const EXPERIENCE_ITEMS: ExperienceItem[] = [
   {
-    date: "2024 - Present",
+    date: "Dec 2026 - Present",
+    title: "Software Engineer Intern, RSPL",
+    detail: "Started in December 2026.",
+    tags: ["Internship", "Software Engineering"],
+    present: true,
+    category: "work",
+    Icon: Briefcase,
+  },
+  {
+    date: "2026 - Present",
     title: "Zephyr — AI Website Builder",
     detail: "Engineered prompt-driven React web generator with Inngest durable event orchestration, multi-LLM routing, and AST sandboxed rendering.",
     tags: ["AI", "React", "TypeScript", "Inngest", "PostgreSQL"],
@@ -51,9 +60,9 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
   },
   {
     date: "2024 - Present",
-    title: "Knight at LeetCode (Rating 1850+)",
-    detail: "Top 4% Globally | Solved 700+ Data Structures & Algorithms challenges with a focus on advanced graphs, dynamic programming, and C++.",
-    tags: ["C++", "DSA", "Top 4% Global", "Algorithms"],
+    title: "Knight at LeetCode (Rating 1900)",
+    detail: "Top 5% globally | Solved 1,000+ Data Structures & Algorithms challenges with a focus on advanced graphs, dynamic programming, and C++.",
+    tags: ["C++", "DSA", "Top 5% Global", "Algorithms"],
     present: true,
     category: "honors",
     Icon: Medal,
@@ -70,8 +79,8 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
   {
     date: "2024 - Present",
     title: "Open Source Contributor & Dev Community",
-    detail: "Contributing to developer tooling, open-source repositories, and participating in global mentorship ecosystems (LFX & GSoC candidate).",
-    tags: ["Open Source", "Git", "Community", "GSoC"],
+    detail: "Contributing to developer tooling, open-source repositories, with pull requests merged into other people's projects.",
+    tags: ["Open Source", "Git", "Community"],
     present: true,
     category: "work",
     Icon: GitPullRequest,

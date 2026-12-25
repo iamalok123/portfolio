@@ -16,7 +16,6 @@ import {
   Moon,
   Search,
   Sun,
-  Sparkles,
   User,
   X,
   type LucideIcon,
@@ -213,17 +212,6 @@ export function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
       })),
 
       // ── Quick Navigation ───────────────────────────────────────────────────
-      {
-        id: 'nav-ai-swarm',
-        title: 'AI Swarm Experience',
-        subtitle: 'Watch multiplayer AI cursors build the portfolio live (/AI)',
-        Icon: Sparkles,
-        keywords: ['ai', 'swarm', 'cursor', 'cursors', 'animation', 'reveal', 'rebuild', 'figma'],
-        action: () => {
-          onClose()
-          navigate('/ai')
-        },
-      },
       {
         id: 'nav-home',
         title: 'Home',

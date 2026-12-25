@@ -2,66 +2,6 @@ import type { Blog } from '../types'
 
 export const STATIC_BLOGS: Blog[] = [
   {
-    _id: "blog-1",
-    title: "AI Can't Save Bad Engineering",
-    slug: "ai-cant-save-bad-engineering",
-    tags: ["AI", "Engineering", "Systems", "Fundamentals"],
-    readTime: 12,
-    publishedAt: "2026-05-25T00:00:00.000Z",
-    coverImage: "/assets/blog/AI_Cant_Save_Bad Engineering.webp",
-    content: `# AI Can't Save Bad Engineering
- 
-There's a version of this conversation happening in every engineering team right now.
- 
-Someone ships a feature. The feature works. The tests pass. The demo looks great. But three weeks later, the feature breaks something unexpected, the fix introduces another bug, and nobody can explain why the original code made the decisions it did. Not even the person who wrote it.
- 
-This is the shallow engineer problem. And AI didn't create it — but it has made it significantly easier to be shallow while looking productive.
- 
-## The Shallow Engineer Problem
- 
-Let me describe a pattern I've been watching, especially among developers who entered the field after AI coding tools became mainstream.
- 
-They can ship features. They can write thousands of lines of code. They build projects that look impressive from a distance.
- 
-But they don't know what their code actually does. Not the business logic, not the failure modes, not the data flow. They know what it produces when things go right. That's a completely different thing from understanding it.
- 
-> The test of real understanding isn't whether you can make code work. It's whether you can explain exactly why it fails when it does.
- 
-### The AI Amplification Effect
- 
-AI tools amplify whatever you bring to them.
- 
-If you bring engineering judgment, they help you move faster with better decisions. If you bring confusion, they help you produce confused code faster — with better variable names.
- 
-The problem isn't using AI. The problem is using AI as a **replacement** for understanding rather than as a complement to it.
- 
----
- 
-## Understanding Before Code
- 
-Good engineering starts before the first line of code. It starts with questions.
- 
-- What data enters this system?
-- What data leaves it, and in what shape?
-- What are the failure cases the user will actually encounter?
-- Which part of the codebase is responsible for this behavior today?
-- What will break if I change the thing I'm about to change?
- 
-Without those answers, any code you write — AI-generated or hand-typed — is a guess dressed up as an implementation.
- 
----
- 
-## Fundamentals That Actually Matter
- 
-The fundamentals aren't about memorizing syntax. They're about building mental models that let you use any tool effectively:
- 
-- **Data flow.** Learn how data moves through your application — from database to API to component state to rendered UI.
-- **HTTP and networking.** Learn request lifecycles, headers, caching, and browser execution.
-- **Databases.** Understand indexing, transactions, and connection pools.
- 
-The tool is powerful. The responsibility is still yours.`
-  },
-  {
     _id: "blog-2",
     title: "How I Approach LeetCode Without Burning Out",
     slug: "leetcode-without-burning-out",

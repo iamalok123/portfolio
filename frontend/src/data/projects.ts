@@ -31,8 +31,8 @@ export const STATIC_PROJECTS: Project[] = [
         "Preventing CSS layout collisions between user components and generator controls using isolated shadow-DOM and custom scoped styles."
       ],
       outcomes: [
-        "Reduced end-to-end full landing page generation latency from 35s to under 8s with asynchronous worker pipelines.",
-        "Zero-drop generation reliability through Inngest automatic step retries."
+        "Generation runs in background workers, so a slow model no longer times out the request.",
+        "Failed steps are retried by Inngest instead of starting the whole page again."
       ]
     }
   },
@@ -65,8 +65,8 @@ export const STATIC_PROJECTS: Project[] = [
         "Preventing duplicate flashcards across large textbooks through semantic similarity deduplication."
       ],
       outcomes: [
-        "Generates 20-question active recall quizzes and concept mindmaps in under 4 seconds.",
-        "Achieved 95%+ citation grounding accuracy with zero hallucinated source pages."
+        "Turns one document into quizzes, flashcards and concept mindmaps.",
+        "Answers include the page they came from. Vector and keyword scoring are both covered by tests."
       ]
     }
   },
@@ -98,12 +98,12 @@ export const STATIC_PROJECTS: Project[] = [
         "Role-Based Collaboration: Granular workspace permissions for draft approvals, review comments, and scheduled publish locks."
       ],
       challenges: [
-        "Managing diverse rate limits across platform endpoints using token-bucket rate limiting algorithms.",
-        "Real-time post status updates across connected clients using lightweight WebSockets."
+        "Telling temporary failures apart from expired logins, so only the first kind is retried.",
+        "Making sure two servers can never send the same scheduled post."
       ],
       outcomes: [
-        "Automated content repurposing workflow reducing marketing distribution time by 70%.",
-        "Zero scheduling delivery failures during high-traffic campaign windows."
+        "Publishes to five networks and records the result for each one.",
+        "Retries temporary failures after 2, 4 and 8 minutes."
       ]
     }
   },
@@ -135,8 +135,7 @@ export const STATIC_PROJECTS: Project[] = [
         "High-contrast dark/light mode token architecture with zero layout shift on hydration."
       ],
       outcomes: [
-        "100/100 Lighthouse Best Practices and SEO scores.",
-        "Zero-downtime message delivery with dual MongoDB + Nodemailer failover."
+        "Contact messages are saved to MongoDB and also sent by email."
       ]
     }
   },
@@ -174,16 +173,15 @@ export const STATIC_PROJECTS: Project[] = [
       tagline: "Coverage-aware hospital navigator matching patient insurance with specialist care",
       problem: "Patients navigate complex hospital networks blindly, often facing surprise out-of-pocket bills and delayed care due to mismatched insurance policies.",
       architecture: [
-        "Supabase PostgreSQL + pgvector: Fast semantic search across hospital departments, specialists, and insurer policy tiers.",
+        "Scoring Engine: Fixed rules rank hospitals by network, room limit, cost, departments and critical care, with a reason for every point.",
         "Gemini Policy Analysis Engine: Parses dense insurance documents to extract exact co-pay rules, pre-authorization criteria, and network tiers."
       ],
       challenges: [
-        "Complex multi-tier insurance policy parsing with high accuracy and strict privacy adherence.",
-        "Real-time geographic search and bed-availability filters across health networks."
+        "Reading limits out of dense policy documents, then asking a person to confirm them.",
+        "Showing missing information as unknown instead of guessing."
       ],
       outcomes: [
-        "Built and submitted for the GE HealthCare Precision Care Hackathon 2026.",
-        "Reduced insurance ambiguity with instant eligibility checks in under 2 seconds."
+        "Built and submitted for the GE HealthCare Precision Care Hackathon 2026."
       ]
     }
   },

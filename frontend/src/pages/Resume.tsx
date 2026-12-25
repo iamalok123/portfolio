@@ -27,7 +27,7 @@ export function Resume() {
   useSEO({
     title: 'Resume | Alok Hotta — Full-Stack AI Developer',
     description:
-      "View and download Alok Hotta's resume. Full-Stack AI Developer skilled in Next.js, React, Node.js, TypeScript, MongoDB. LeetCode Knight (1900+). SIH 2025 College Winner. Open to internships & freelance roles.",
+      "View and download Alok Hotta's resume. Full-Stack AI Developer skilled in Next.js, React, Node.js, TypeScript, MongoDB. LeetCode Knight (rating 1900). SIH 2025 College Winner. Open to internships & freelance roles.",
     canonical: '/resume',
   })
 
