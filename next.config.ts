@@ -9,7 +9,7 @@ const policy = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline' https://www.googletagmanager.com${dev ? " 'unsafe-eval'" : ''}`,
   "style-src 'self' 'unsafe-inline'",
-  `img-src 'self' data: blob: ${google}`,
+  `img-src 'self' data: blob: https://image.tmdb.org ${google}`,
   "font-src 'self' data:",
   `connect-src 'self' ${google}${dev ? ' ws:' : ''}`,
   "frame-src https://www.youtube-nocookie.com",
