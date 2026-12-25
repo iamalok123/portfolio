@@ -1,6 +1,10 @@
+import dns from 'node:dns'
 import { MongoClient, type Db } from 'mongodb'
 
 const store = globalThis as typeof globalThis & { __mongo?: Promise<MongoClient> }
+
+// Some computers run a DNS relay that refuses the lookup Atlas addresses need. Never applies on Vercel.
+if (!process.env.VERCEL && dns.getServers().every((s) => /^(127\.|\[?::1)/.test(s))) dns.setServers(['1.1.1.1', '8.8.8.8'])
 
 /** The shared database, or null when it isn't configured or can't be reached. */
 export async function getDb(): Promise<Db | null> {
