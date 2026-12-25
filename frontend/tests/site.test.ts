@@ -13,6 +13,7 @@ import { pickQuote, quoteSlot } from '../lib/quote-pick.ts'
 import { covers } from '../content/covers.ts'
 import { frames, H, W, COLOURS } from '../modules/pet/sprites.ts'
 import { pets, pickPet } from '../modules/pet/pets.ts'
+import { pickWorld, worlds } from '../modules/world/worlds.ts'
 
 const REPLY = '{"files":[{"path":"a.jsx","code":"return \\"hi\\""},{"path":"b.jsx","code":"x [1] {"}]}'
 
@@ -56,6 +57,14 @@ test('search: needs every word and puts title matches first', () => {
   ]
   assert.deepEqual(searchItems(items, 'zephyr parser').map((i) => i.href), ['/b', '/a'])
   assert.equal(searchItems(items, 'zephyr banana').length, 0)
+})
+test('footer: a refresh always brings a different world, and each has its map', () => {
+  for (const w of worlds) {
+    assert.ok(existsSync(`public/worlds/${w.id}.webp`), w.id)
+    const next = new Set(Array.from({ length: 40 }, (_, i) => pickWorld(w.id, i / 40).id))
+    assert.ok(!next.has(w.id) && next.size === worlds.length - 1, w.id)
+  }
+  assert.ok(pickWorld(null, 0.9999) && pickWorld('unknown', 1))
 })
 test('GitHub: reads counts and streaks from the calendar markup', () => {
   const day = (i: number) => new Date(Date.UTC(2026, 0, 1 + i)).toISOString().slice(0, 10)

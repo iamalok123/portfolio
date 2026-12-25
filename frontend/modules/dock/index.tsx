@@ -4,14 +4,11 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useRef, type PointerEvent, type ReactNode } from 'react'
 import { nav } from '@/content/nav'
-import { links } from '@/content/profile'
 import { calm, openSearch, toggleTheme } from '@/lib/client'
-import { SocialIcon } from '@/ui/brand'
 
 const icons: Record<string, ReactNode> = {
   '/': <House />, '/projects': <LayoutGrid />, '/blog': <PenLine />, '/work': <BriefcaseBusiness />, '/contact': <Mail />,
 }
-const social = links.filter((l) => l.id === 'github' || l.id === 'linkedin' || l.id === 'x')
 const Tip = ({ children }: { children: string }) => <span className="dock-tip" aria-hidden="true">{children}</span>
 
 export function Dock() {
@@ -40,13 +37,6 @@ export function Dock() {
             </Link>
           )
         })}
-        {/* Phones leave these out so every tile stays easy to tap. They are in the footer too. */}
-        <span className="dock-rule dock-wide" aria-hidden="true" />
-        {social.map(({ id, label, href }) => (
-          <a key={id} href={href} rel="me" aria-label={label} className="dock-item dock-wide">
-            <span className="dock-icon"><SocialIcon id={id} size={18} /></span><Tip>{label}</Tip>
-          </a>
-        ))}
         <span className="dock-rule" aria-hidden="true" />
         <button type="button" className="dock-item" aria-label="Search" aria-keyshortcuts="Control+K Meta+K" onClick={openSearch}>
           <span className="dock-icon"><Search /></span><Tip>Search</Tip>

@@ -302,11 +302,20 @@ dialog.palette[open] { animation: arrive var(--base) var(--out); }
   .resume section { break-inside: avoid; }
 }
 
+/* ---- What rises at the bottom of the page: modules/world ---- */
+.world { position: relative; display: flex; justify-content: center; height: 236px; margin-top: 1.75rem; overflow: hidden; pointer-events: none; }
+.world-rise { position: relative; flex: none; align-self: flex-start; opacity: 0; transform: translateY(62%); }
+.world[data-ready][data-seen] .world-rise { opacity: 1; transform: none; transition: transform 1400ms var(--out), opacity 500ms ease-out; }
+.world canvas { display: block; image-rendering: pixelated; }
+/* One canvas pixel is one dot. These lines, in the page colour, leave the gaps between them. */
+.world-rise::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to left, var(--page) 1px, transparent 1px) 0 0 / var(--dot, 4px) var(--dot, 4px), linear-gradient(to top, var(--page) 1px, transparent 1px) 0 0 / var(--dot, 4px) var(--dot, 4px); }
+@media (min-width: 700px) { .world { height: 304px; margin-top: 2.25rem; } }
+
 /* ---- Dock ---- */
 .dock { display: flex; align-items: center; gap: 6px; padding: 6px; border-radius: 18px; }
 .dock-item { --swell: 0; position: relative; display: block; width: 42px; height: 42px; border-radius: 12px; color: color-mix(in srgb, var(--ink) 78%, transparent); }
 .dock-item:hover, .dock-item:focus-visible { color: var(--ink); }
-.dock-icon { display: grid; place-items: center; width: 100%; height: 100%; border-radius: inherit; background: color-mix(in srgb, var(--ink) 8%, transparent); transform-origin: 50% 100%; transform: translateY(calc(var(--swell) * -4px)) scale(calc(1 + var(--swell) * 0.14)); transition: transform 160ms var(--out), background-color var(--fast), color var(--fast); }
+.dock-icon { display: grid; place-items: center; width: 100%; height: 100%; border-radius: inherit; background: color-mix(in srgb, var(--ink) 8%, transparent); transform-origin: 50% 100%; transform: translateY(calc(var(--swell) * -4px)) scale(calc(1 + var(--swell) * 0.2)); transition: transform 300ms cubic-bezier(0.34, 1.5, 0.64, 1), background-color var(--fast), color var(--fast); }
 .dock-icon svg { width: 19px; height: 19px; stroke-width: 1.7; }
 .dock-item:hover .dock-icon { background: color-mix(in srgb, var(--ink) 16%, transparent); }
 .dock-item[aria-current="page"] .dock-icon { background: var(--ink); color: var(--page); }
@@ -314,7 +323,24 @@ dialog.palette[open] { animation: arrive var(--base) var(--out); }
 .dock-tip { position: absolute; bottom: calc(100% + 14px); left: 50%; padding: 3px 10px; border-radius: 999px; background: var(--ink); color: var(--page); font-size: 0.8125rem; line-height: 1.5; opacity: 0; transform: translate(-50%, 4px); transition: opacity var(--fast), transform var(--fast) var(--out); pointer-events: none; }
 @media (hover: hover) { .dock-item:hover .dock-tip { opacity: 1; transform: translate(-50%, 0); } }
 .dock-item:focus-visible .dock-tip { opacity: 1; transform: translate(-50%, 0); }
-@media (max-width: 639px) { .dock-wide { display: none; } }
+/* Each icon makes one small move of its own when pointed at. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .dock-item:hover svg { animation: 620ms var(--out) both; transform-box: fill-box; transform-origin: 50% 60%; }
+  .dock-item:hover .lucide-house { animation-name: dock-hop; }
+  .dock-item:hover .lucide-layout-grid { animation-name: dock-quarter; }
+  .dock-item:hover .lucide-pen-line { animation-name: dock-write; animation-duration: 800ms; }
+  .dock-item:hover .lucide-briefcase-business { animation-name: dock-sway; }
+  .dock-item:hover .lucide-mail { animation-name: dock-tilt; }
+  .dock-item:hover .lucide-search { animation-name: dock-look; animation-duration: 760ms; }
+  .dock-item:hover .lucide-sun { animation-name: dock-quarter; }
+  .dock-item:hover .lucide-moon { animation-name: dock-sway; }
+}
+@keyframes dock-hop { 35% { transform: translateY(-3px); } 65% { transform: translateY(0.5px) scaleY(0.94); } }
+@keyframes dock-quarter { to { transform: rotate(90deg); } }
+@keyframes dock-write { 20% { transform: translate(-1.5px, 1px) rotate(-7deg); } 40% { transform: translate(1px, -0.5px) rotate(4deg); } 60% { transform: translate(-1px, 1px) rotate(-5deg); } 80% { transform: translate(1.5px, 0) rotate(3deg); } }
+@keyframes dock-sway { 25% { transform: rotate(-11deg); } 55% { transform: rotate(8deg); } 80% { transform: rotate(-3deg); } }
+@keyframes dock-tilt { 30% { transform: translateY(-2.5px) rotate(-8deg); } 65% { transform: translateY(0.5px) rotate(4deg); } }
+@keyframes dock-look { 25% { transform: translate(2px, -2px); } 50% { transform: translate(-2px, -1px); } 75% { transform: translate(-1px, 1.5px); } }
 @media (max-width: 379px) { .dock { gap: 4px; padding: 5px; } .dock-item { width: 38px; } .dock-rule { margin-inline: 1px; } }
 
 /* ---- Sliders ---- */
