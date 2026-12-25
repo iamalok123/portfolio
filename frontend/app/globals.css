@@ -248,18 +248,19 @@ dialog.palette[open] { animation: arrive var(--base) var(--out); }
 }
 
 /* ---- Dock ---- */
-.dock { display: flex; align-items: center; padding: 5px; border-radius: 999px; }
-.dock-item { --swell: 0; position: relative; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 999px; color: var(--ink); }
-.dock-item:focus-visible { outline-offset: -3px; border-radius: 999px; }
-.dock-icon { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 999px; transform: translateY(calc(var(--swell) * -7px)) scale(calc(1 + var(--swell) * 0.34)); transition: transform 160ms var(--out), background-color var(--fast); }
-.dock-icon svg { width: 19px; height: 19px; stroke-width: 1.8; }
-.dock-item:hover .dock-icon { background: color-mix(in srgb, var(--ink) 8%, transparent); }
+.dock { display: flex; align-items: center; gap: 6px; padding: 6px; border-radius: 18px; }
+.dock-item { --swell: 0; position: relative; display: block; width: 42px; height: 42px; border-radius: 12px; color: color-mix(in srgb, var(--ink) 78%, transparent); }
+.dock-item:hover, .dock-item:focus-visible { color: var(--ink); }
+.dock-icon { display: grid; place-items: center; width: 100%; height: 100%; border-radius: inherit; background: color-mix(in srgb, var(--ink) 8%, transparent); transform-origin: 50% 100%; transform: translateY(calc(var(--swell) * -4px)) scale(calc(1 + var(--swell) * 0.14)); transition: transform 160ms var(--out), background-color var(--fast), color var(--fast); }
+.dock-icon svg { width: 19px; height: 19px; stroke-width: 1.7; }
+.dock-item:hover .dock-icon { background: color-mix(in srgb, var(--ink) 16%, transparent); }
 .dock-item[aria-current="page"] .dock-icon { background: var(--ink); color: var(--page); }
-.dock-rule { width: 1px; height: 22px; margin-inline: 5px; background: var(--rule); }
+.dock-rule { width: 1px; height: 20px; margin-inline: 3px; background: color-mix(in srgb, var(--ink) 18%, transparent); }
 .dock-tip { position: absolute; bottom: calc(100% + 14px); left: 50%; padding: 3px 10px; border-radius: 999px; background: var(--ink); color: var(--page); font-size: 0.8125rem; line-height: 1.5; opacity: 0; transform: translate(-50%, 4px); transition: opacity var(--fast), transform var(--fast) var(--out); pointer-events: none; }
 @media (hover: hover) { .dock-item:hover .dock-tip { opacity: 1; transform: translate(-50%, 0); } }
 .dock-item:focus-visible .dock-tip { opacity: 1; transform: translate(-50%, 0); }
-@media (max-width: 359px) { .dock-item { width: 40px; } .dock-rule { margin-inline: 1px; } }
+@media (max-width: 639px) { .dock-wide { display: none; } }
+@media (max-width: 379px) { .dock { gap: 4px; padding: 5px; } .dock-item { width: 38px; } .dock-rule { margin-inline: 1px; } }
 
 /* ---- Sliders ---- */
 .range { appearance: none; height: 28px; background: transparent; cursor: grab; }
