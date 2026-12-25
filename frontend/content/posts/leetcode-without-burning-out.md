@@ -3,12 +3,8 @@
   "title": "How I Approach LeetCode Without Burning Out",
   "summary": "A lighter weekly system: fewer new problems, more review, and re-solving from scratch.",
   "date": "2026-04-18",
-  "tags": [
-    "DSA",
-    "C++",
-    "LeetCode",
-    "Habits"
-  ]
+  "tags": ["DSA", "C++", "LeetCode", "Habits"],
+  "cover": { "lead": "LeetCode without", "name": "Burning Out", "accent": "Burning", "pop": "#E06C00" }
 }
 ---
 
@@ -101,7 +97,7 @@ For every problem I fail to solve cleanly, I write a short note:
 
 These notes are a personal database of where my thinking breaks down.
 
-```
+```text
 // Example note (abbreviated)
 Problem: Longest Subarray with Sum <= K
 Missed: negative numbers mean shrinking the window doesn't reduce sum.

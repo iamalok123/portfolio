@@ -10,6 +10,7 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "node --test tests/*.test.ts",
+    "post:check": "node scripts/check-posts.ts",
     "stats": "node scripts/refresh-stats.ts",
     "resume:pdf": "node scripts/resume-pdf.mjs",
     "test:solutions": "node scripts/check-solutions.mjs"

@@ -3,7 +3,8 @@
   "title": "Nobody Is Watching at 2 AM",
   "summary": "What a post scheduler taught me about the failures no one is awake to see.",
   "date": "2026-12-25",
-  "tags": ["Engineering", "Backend", "Social AI"]
+  "tags": ["Engineering", "Backend", "Social AI"],
+  "cover": { "lead": "Nobody is watching at", "name": "2 AM", "pop": "#5B4BE0" }
 }
 ---
 A button is easy.
@@ -40,6 +41,12 @@ So the scheduler asks one question first. Can time fix this?
 | Rate limit | Yes | Try again, later |
 | Expired login | No | Disconnect, ask for a new sign-in |
 | Already sent | Nothing to fix | Leave it alone |
+
+```diagram Sort the failure first, then handle it
+A network fails -> Can time fix this?
+Can time fix this? -> Wait 2, 4, 8 minutes: yes
+Can time fix this? -> Ask for a new sign-in: no
+```
 
 Retries wait 2 minutes, then 4, then 8. If a network is struggling, hammering it every second makes you part of the problem.
 

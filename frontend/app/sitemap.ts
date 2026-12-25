@@ -8,6 +8,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...[...nav, ...more].map((p) => ({ url: `${SITE}${p.href === '/' ? '' : p.href}` })),
     ...projects.map((p) => ({ url: `${SITE}/projects/${p.slug}` })),
-    ...getPosts().map((p) => ({ url: `${SITE}/blog/${p.slug}`, lastModified: p.date })),
+    ...getPosts().map((p) => ({ url: `${SITE}/blog/${p.slug}`, lastModified: p.updated ?? p.date })),
   ]
 }

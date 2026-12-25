@@ -3,7 +3,8 @@
   "title": "Searching a PDF Two Ways at Once",
   "summary": "Searching by meaning is clever. It also can't find the exact word you typed.",
   "date": "2026-12-25",
-  "tags": ["AI", "RAG", "StudyFlow"]
+  "tags": ["AI", "RAG", "StudyFlow"],
+  "cover": { "lead": "Searching a PDF", "name": "Two Ways at Once", "accent": "Two Ways", "pop": "#3D5AFE" }
 }
 ---
 Everyone building RAG starts the same way.
@@ -46,6 +47,14 @@ So StudyFlow scores every piece twice.
 2. Each one gets a keyword score, based on BM25
 3. Exact phrases and names like `JWT` get a bonus
 4. The two are added: 65% meaning, 35% words
+
+```diagram One question, scored twice
+Your question -> The closest 30 pieces -> Meaning score
+The closest 30 pieces -> Word score
+Meaning score -> One score: 65%
+Word score -> One score: 35%
+One score -> The best six, with pages
+```
 
 ```ts
 const score = 0.65 * meaning + 0.35 * words

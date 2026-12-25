@@ -3,12 +3,8 @@
   "title": "AI 2027: When Fiction Starts Becoming Reality",
   "summary": "A walk through the AI 2027 scenario: what it says, and what it does not claim.",
   "date": "2026-07-01",
-  "tags": [
-    "AI",
-    "Future",
-    "Safety",
-    "AGI"
-  ]
+  "tags": ["AI", "Future", "Safety", "AGI"],
+  "cover": { "lead": "When fiction becomes reality", "name": "AI 2027", "accent": "2027", "pop": "#D93025" }
 }
 ---
 

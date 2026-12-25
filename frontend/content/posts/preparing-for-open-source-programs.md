@@ -3,12 +3,8 @@
   "title": "Preparing for Open Source Programs as a Student",
   "summary": "GSoC, LFX and similar programs reward work that starts long before applications open.",
   "date": "2026-02-12",
-  "tags": [
-    "Open Source",
-    "GSoC",
-    "LFX",
-    "Community"
-  ]
+  "tags": ["Open Source", "GSoC", "LFX", "Community"],
+  "cover": { "lead": "Getting ready for", "name": "Open Source Programs", "accent": "Open Source", "pop": "#0A9A62" }
 }
 ---
 

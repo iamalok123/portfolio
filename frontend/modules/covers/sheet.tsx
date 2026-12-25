@@ -1,13 +1,25 @@
 import { useId } from 'react'
 import { art, type Fills } from './art'
 import { covers } from '@/content/covers'
+import { getPost } from '@/lib/posts'
+
+/** For a post that has no drawing of its own yet. */
+const Blank = ({ hatch, mesh }: Fills) => (
+  <>
+    <path d="M236 136h134l34 34v136a6 6 0 0 1-6 6H236a6 6 0 0 1-6-6V142a6 6 0 0 1 6-6z" fill="#fff" /><path d="M370 136v34h34" fill="none" /><rect x="248" y="156" width="98" height="44" rx="4" fill={hatch} />
+    <path className="faded" d="M248 220h136M248 238h118M248 256h136M248 274h84" /><path className="bold" d="M424 178l24 14-50 88-26 16 2-30z" fill={mesh} /><path d="M412 199l24 14" fill="none" />
+  </>
+)
 
 /** A sheet of grid paper: what it is, its name, and a line drawing. White in both themes. */
 export function Sheet({ slug, className = '' }: { slug: string; className?: string }) {
   const id = useId().replace(/[^a-zA-Z0-9]/g, '')
-  const c = covers[slug]
-  const Art = art[slug]
-  if (!c || !Art) return null
+  const post = covers[slug] ? undefined : getPost(slug)
+  const c = covers[slug] ?? post?.cover
+  if (!c) return null
+  // eslint-disable-next-line @next/next/no-img-element -- already the right size
+  if (post?.cover.image) return <span className={`sheet ${className}`}><img src={post.cover.image} alt="" className="block aspect-video w-full object-cover" /></span>
+  const Art = art[slug] ?? Blank
   const k: Fills = { hatch: `url(#h${id})`, mesh: `url(#m${id})` }
   const long = c.name.length > 26
   return (

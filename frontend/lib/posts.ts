@@ -1,38 +1,29 @@
-import { readdirSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { cache } from 'react'
-import { z } from 'zod'
+import { checkPost, parsePost, type Post } from './post-format.ts'
+
+export type { Heading, Post } from './post-format.ts'
 
 const DIR = path.join(process.cwd(), 'content/posts')
-
-const frontmatter = z.object({
-  title: z.string().min(5).max(90),
-  summary: z.string().min(20).max(170),
-  date: z.iso.date(),
-  tags: z.array(z.string()).min(1),
-})
-export type Heading = { id: string; text: string }
-export type Post = z.infer<typeof frontmatter> & { slug: string; body: string; minutes: number; headings: Heading[] }
-
-/** Matches the ids that rehype-slug (github-slugger) gives headings. */
-export const slugify = (text: string) =>
-  text.toLowerCase().trim().replace(/[^\p{L}\p{N}\s_-]/gu, '').replace(/\s/g, '-')
-
-const plain = (md: string) => md.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/[*`]/g, '').trim()
-
-export function parsePost(slug: string, raw: string): Post {
-  const [, head, body] = raw.replace(/\r/g, '').match(/^---\n([\s\S]+?)\n---\n([\s\S]*)$/) ?? []
-  if (!head || !body) throw new Error(`${slug}.md: missing the --- block at the top`)
-  const meta = frontmatter.parse(JSON.parse(head))
-  const prose = body.replace(/```[\s\S]*?```/g, '')
-  const headings = [...prose.matchAll(/^## (.+)$/gm)].map(([, t]) => ({ id: slugify(plain(t ?? '')), text: plain(t ?? '') }))
-  return { ...meta, slug, body, headings, minutes: Math.max(1, Math.round(prose.split(/\s+/).length / 220)) }
-}
+/** Drafts show while developing, never on the live site. */
+const drafts = process.env.NODE_ENV === 'development' || process.env.SHOW_DRAFTS === '1'
+const hasFile = (file: string) => existsSync(path.join(process.cwd(), 'public', file))
 
 export const getPosts = cache((): Post[] =>
   readdirSync(DIR)
     .filter((f) => f.endsWith('.md'))
-    .map((f) => parsePost(f.slice(0, -3), readFileSync(path.join(DIR, f), 'utf8')))
+    .map((f) => {
+      const raw = readFileSync(path.join(DIR, f), 'utf8')
+      const slug = f.slice(0, -3)
+      // Pictures are only on disk while building, which is also when a mistake should stop everything.
+      if (process.env.NEXT_PHASE === 'phase-production-build' || process.env.NODE_ENV === 'development') {
+        const wrong = checkPost(slug, raw, hasFile)
+        if (wrong.length) throw new Error(`Fix this post (see WRITING.md):\n${wrong.join('\n')}`)
+      }
+      return parsePost(slug, raw)
+    })
+    .filter((p) => drafts || !p.draft)
     .sort((a, b) => b.date.localeCompare(a.date)),
 )
 export const getPost = (slug: string) => getPosts().find((p) => p.slug === slug)

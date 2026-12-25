@@ -143,7 +143,7 @@ export function Pet() {
     }
     const follow = (e: PointerEvent) => {
       if (e.pointerType !== 'mouse' && e.type !== 'pointerdown') return
-      if (e.target instanceof Element && e.target.closest('.dock')) return // it would sit on the labels
+      if (e.target instanceof Element && e.target.closest('.dock, .reader')) return // it would sit on the labels
       goal.x = Math.max(24, Math.min(innerWidth - 24, e.clientX))
       goal.y = Math.max(20, Math.min(innerHeight - 20, e.clientY))
       if (still || home || raf || !look || Math.hypot(goal.x - me.x, goal.y - me.y) < NEAR + 26) return

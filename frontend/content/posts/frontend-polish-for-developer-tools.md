@@ -3,12 +3,8 @@
   "title": "Frontend Polish That Makes Developer Tools Feel Professional",
   "summary": "Polish in developer tools is about confidence more than looks.",
   "date": "2025-09-14",
-  "tags": [
-    "Frontend",
-    "Design",
-    "React",
-    "UX"
-  ]
+  "tags": ["Frontend", "Design", "React", "UX"],
+  "cover": { "lead": "Developer tools deserve", "name": "Frontend Polish", "accent": "Polish", "pop": "#D93025" }
 }
 ---
 

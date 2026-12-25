@@ -3,12 +3,8 @@
   "title": "Building Realtime Features Without Making the UI Chaotic",
   "summary": "Deciding which live updates deserve attention, and which should stay silent.",
   "date": "2025-10-02",
-  "tags": [
-    "Realtime",
-    "Frontend",
-    "Socket.io",
-    "UX"
-  ]
+  "tags": ["Realtime", "Frontend", "Socket.io", "UX"],
+  "cover": { "lead": "Realtime features", "name": "Without the Chaos", "accent": "Chaos", "pop": "#0B84D8" }
 }
 ---
 

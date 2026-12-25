@@ -3,12 +3,8 @@
   "title": "Attention Is All You Need: The Paper That Built Modern AI",
   "summary": "The 2017 paper behind every large language model, explained piece by piece in plain words.",
   "date": "2026-07-02",
-  "tags": [
-    "AI",
-    "Transformers",
-    "Deep Learning",
-    "Paper Explained"
-  ]
+  "tags": ["AI", "Transformers", "Deep Learning", "Paper Explained"],
+  "cover": { "lead": "The paper that built modern AI", "name": "Attention Is All You Need", "accent": "Attention", "pop": "#7A3FF2" }
 }
 ---
 

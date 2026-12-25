@@ -3,12 +3,8 @@
   "title": "Designing RAG Notes That Actually Help Students",
   "summary": "The question is not how to build retrieval. It is whether a student can trust the answer.",
   "date": "2025-12-18",
-  "tags": [
-    "AI",
-    "RAG",
-    "Product",
-    "StudyFlow"
-  ]
+  "tags": ["AI", "RAG", "Product", "StudyFlow"],
+  "cover": { "lead": "Notes students can trust", "name": "Designing RAG", "accent": "RAG", "pop": "#D6197E" }
 }
 ---
 

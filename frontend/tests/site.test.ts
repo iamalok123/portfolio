@@ -11,6 +11,8 @@ import { queenSteps, sendAt, windowSteps } from '../lib/steps.ts'
 import { quotes } from '../content/quotes.ts'
 import { pickQuote, quoteSlot } from '../lib/quote-pick.ts'
 import { covers } from '../content/covers.ts'
+import { layout } from '../lib/diagram.ts'
+import { checkPost, parsePost } from '../lib/post-format.ts'
 import { frames, H, W, COLOURS } from '../modules/pet/sprites.ts'
 import { pets, pickPet } from '../modules/pet/pets.ts'
 import { pickWorld, worlds } from '../modules/world/worlds.ts'
@@ -79,17 +81,35 @@ test('saved numbers are complete, so the site survives an outage', () => {
   githubSchema.parse(saved.github)
   assert.ok(saved.gfg.solved > 0 && saved.gfg.checked)
 })
-test('posts: valid front matter, one language per code block, unpublished post stays out', () => {
+test('posts: all follow the written format, unpublished post stays out', () => {
   const files = readdirSync('content/posts')
   assert.ok(!files.includes('ai-cant-save-bad-engineering.md'))
   for (const f of files) {
-    const raw = readFileSync(`content/posts/${f}`, 'utf8')
-    const meta = JSON.parse(raw.match(/^---\r?\n([\s\S]+?)\r?\n---/)![1]!)
-    assert.match(meta.date, /^\d{4}-\d\d-\d\d$/, f)
-    assert.ok(meta.summary.length <= 170, f)
-    assert.equal((raw.match(/^```/gm) ?? []).length % 2, 0, `${f}: unclosed code block`)
-    assert.doesNotMatch(raw.replace(/```[\s\S]*?```/g, ''), /^# /m, `${f}: the title is already the page heading`)
+    assert.deepEqual(checkPost(f.slice(0, -3), readFileSync(`content/posts/${f}`, 'utf8'), (p) => existsSync(`public${p}`)), [])
   }
+  assert.equal(parsePost('post-template', readFileSync('content/posts/post-template.md', 'utf8')).draft, true)
+})
+test('post checker: every kind of mistake is named with its line', () => {
+  const good = readFileSync('content/posts/post-template.md', 'utf8').replace(/\r/g, '')
+  const [, head] = good.match(/^(---\n[\s\S]+?\n---\n)/)!
+  const line = head!.split('\n').length
+  const found = (body: string) => checkPost('a-post', head + body, () => false)
+  assert.deepEqual(found('Hello.\n\n## One\n\nText with `<div>` in code.\n\n```tsx\n<div># not a heading</div>\n```\n'), [])
+  const mistakes: [string, RegExp][] = [
+    ['# Title', /title is already/], ['## Early', /open with a paragraph/], ['Hi\n#### Deep', /only ## and ###/], ['Hi\n### Lost', /needs a ##/],
+    ['Hi\n## A\n## A', /used twice/], ['Hi <b>there</b>', /no HTML/], ['```\nx\n```', /language/], ['```ts\nx', /never closed/],
+    ['![](/blog/a.webp "c")', /describe the image/], ['![a](/blog/a.webp)', /caption/], ['![a](/blog/a.webp "c")', /does not exist/], ['![a](https://x.com/a.png "c")', /images are/],
+    ['see ![a](/blog/a.webp "c")', /alone on its line/], ['> [!OOPS]\n> hi', /notes are/], ['```diagram\nA -> B\n```', /caption on the same line/], ['```diagram x\nA -> B -> A\n```', /loop back/],
+  ]
+  for (const [body, why] of mistakes) assert.ok(found(body).some((m) => why.test(m) && Number(m.match(/:(\d+)/)![1]) >= line), `${body}: ${found(body)}`)
+  assert.match(checkPost('a-post', good.replace('"tags"', '"tagz"'), () => true).join(), /tagz/)
+  assert.deepEqual(found('![a](https://youtu.be/dQw4w9WgXcQ "c")'), [])
+})
+test('diagrams: boxes never overlap, and arrows point down', () => {
+  const plan = layout('A -> B -> D\nA -> C -> D\nA -> D: straight there')
+  assert.equal(plan.boxes.length, 4)
+  plan.boxes.forEach((a, i) => plan.boxes.slice(0, i).forEach((b) => assert.ok(Math.abs(a.x - b.x) > 150 || Math.abs(a.y - b.y) > 64)))
+  for (const a of plan.arrows) assert.ok(a.points.at(-1)![1] > a.points[0]![1])
 })
 test('files the pages depend on exist', () => {
   for (const f of ['public/art/konark-print.png', 'public/art/konark-print.webp', 'public/art/konark-print-phone.webp', 'public/art/konark-colour.webp', 'public/art/konark-soft.webp', 'public/alok.webp', 'public/alok-hotta-resume.pdf', 'app/apple-icon.png']) assert.ok(existsSync(f), f)
@@ -114,8 +134,9 @@ test('retry demo: waits 2, 4 and 8 minutes, and never retries a login', () => {
 test('every post and project has a cover', () => {
   const art = readFileSync('modules/covers/art.tsx', 'utf8')
   const projects = [...readFileSync('content/projects.ts', 'utf8').matchAll(/slug: '([a-z0-9-]+)'/g)].map((m) => m[1]!)
-  for (const s of [...readdirSync('content/posts').map((f) => f.slice(0, -3)), ...projects]) {
-    assert.ok(covers[s], `${s}: add its words to content/covers.ts`)
+  for (const s of projects) assert.ok(covers[s], `${s}: add its words to content/covers.ts`)
+  // A new post may start with the standard drawing, so only projects need their own.
+  for (const s of projects) {
     assert.ok(art.includes(`'${s}': (`) || art.includes(`  ${s}: (`), `${s}: add a drawing to modules/covers/art.tsx`)
   }
 })

@@ -3,7 +3,8 @@
   "title": "When the Model Stops Mid-Sentence",
   "summary": "The model wrote eleven files and died on the twelfth. Here is how to keep the eleven.",
   "date": "2026-12-25",
-  "tags": ["AI", "Engineering", "Zephyr"]
+  "tags": ["AI", "Engineering", "Zephyr"],
+  "cover": { "lead": "When the model stops", "name": "Mid-Sentence", "accent": "Mid-", "pop": "#F2461B" }
 }
 ---
 Zephyr builds websites from a sentence.
@@ -79,6 +80,12 @@ So after the repair, Zephyr asks two questions:
 - Does it import a file that never arrived?
 
 If either answer is bad, the build is refused and the credit goes back.
+
+```diagram A cut-off reply, from repair to answer
+Reply cut in half -> Close what was left open -> Ask two questions
+Ask two questions -> Build the site: both good
+Ask two questions -> Refuse, return the credit: either bad
+```
 
 Models also invent packages that do not exist. Every package name is checked against npm before anything runs.
 

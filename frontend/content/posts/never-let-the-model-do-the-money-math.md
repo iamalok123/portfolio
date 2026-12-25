@@ -3,7 +3,8 @@
   "title": "Never Let the Model Do the Money Math",
   "summary": "The model reads the policy. Plain rules decide the number. Here is why.",
   "date": "2026-12-25",
-  "tags": ["AI", "Engineering", "CareIQ"]
+  "tags": ["AI", "Engineering", "CareIQ"],
+  "cover": { "lead": "Never let the model do", "name": "The Money Math", "accent": "Money", "pop": "#0A9A62" }
 }
 ---
 For the GE HealthCare hackathon I built CareIQ.
@@ -55,6 +56,10 @@ So the score is plain code:
 | It has critical care | 10 |
 
 Same policy, same hospital, same number. Every time. And every point comes with a reason you can read.
+
+```diagram The model reads, code decides
+Your policy -> The model finds the limits -> You confirm them -> Plain code adds points -> Hospitals, ranked
+```
 
 ## "I don't know" is an answer
 

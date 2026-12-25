@@ -3,12 +3,8 @@
   "title": "Designing a MERN Portfolio That Feels Like a Product",
   "summary": "What changes when you design a portfolio the way you would design a product.",
   "date": "2026-03-24",
-  "tags": [
-    "MERN",
-    "Design",
-    "Portfolio",
-    "TypeScript"
-  ]
+  "tags": ["MERN", "Design", "Portfolio", "TypeScript"],
+  "cover": { "lead": "A portfolio that feels like", "name": "A Product", "accent": "Product", "pop": "#0B84D8" }
 }
 ---
 

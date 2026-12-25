@@ -3,12 +3,8 @@
   "title": "Backend-First Content Architecture for a Portfolio",
   "summary": "Why content should have one owner, and what happens when it has two.",
   "date": "2026-01-28",
-  "tags": [
-    "Backend",
-    "MongoDB",
-    "API",
-    "Architecture"
-  ]
+  "tags": ["Backend", "MongoDB", "API", "Architecture"],
+  "cover": { "lead": "Content needs one owner", "name": "Backend First", "accent": "First", "pop": "#3D5AFE" }
 }
 ---
 

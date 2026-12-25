@@ -3,7 +3,8 @@
   "title": "1,000 Problems Later",
   "summary": "Most of them I have forgotten. These five ideas I still use.",
   "date": "2026-12-25",
-  "tags": ["DSA", "C++", "LeetCode"]
+  "tags": ["DSA", "C++", "LeetCode"],
+  "cover": { "lead": "What stayed with me", "name": "1,000 Problems Later", "accent": "1,000", "pop": "#C77700" }
 }
 ---
 I have solved a little over 1,000 problems on LeetCode.
