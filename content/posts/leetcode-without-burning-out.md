@@ -4,6 +4,7 @@
   "summary": "A lighter weekly system: fewer new problems, more review, and re-solving from scratch.",
   "date": "2026-04-18",
   "tags": ["DSA", "C++", "LeetCode", "Habits"],
+  "series": { "name": "Learning by solving", "part": 1 },
   "cover": { "lead": "LeetCode without", "name": "Burning Out", "accent": "Burning", "pop": "#E06C00" }
 }
 ---

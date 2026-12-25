@@ -4,6 +4,7 @@
   "summary": "Searching by meaning is clever. It also can't find the exact word you typed.",
   "date": "2026-12-25",
   "tags": ["AI", "RAG", "StudyFlow"],
+  "series": { "name": "Inside my projects", "part": 3 },
   "cover": { "lead": "Searching a PDF", "name": "Two Ways at Once", "accent": "Two Ways", "pop": "#3D5AFE" }
 }
 ---

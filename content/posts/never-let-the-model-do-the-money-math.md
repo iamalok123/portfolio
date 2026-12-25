@@ -4,6 +4,7 @@
   "summary": "The model reads the policy. Plain rules decide the number. Here is why.",
   "date": "2026-12-25",
   "tags": ["AI", "Engineering", "CareIQ"],
+  "series": { "name": "Inside my projects", "part": 4 },
   "cover": { "lead": "Never let the model do", "name": "The Money Math", "accent": "Money", "pop": "#0A9A62" }
 }
 ---

@@ -28,6 +28,15 @@ export const getPosts = cache((): Post[] =>
 )
 export const getPost = (slug: string) => getPosts().find((p) => p.slug === slug)
 
+/** Every part of the series a post is in, in order. Two posts can't be the same part. */
+export const seriesOf = (post: Post): Post[] => {
+  if (!post.series) return []
+  const { name } = post.series
+  const parts = getPosts().filter((p) => p.series?.name === name).sort((a, b) => a.series!.part - b.series!.part)
+  if (new Set(parts.map((p) => p.series!.part)).size !== parts.length) throw new Error(`Two posts are the same part of "${name}"`)
+  return parts
+}
+
 /** Posts that share the most tags, newest first when tied. */
 export const related = (post: Post, count = 2) =>
   getPosts()

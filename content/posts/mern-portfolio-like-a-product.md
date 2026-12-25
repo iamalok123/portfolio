@@ -4,6 +4,7 @@
   "summary": "What changes when you design a portfolio the way you would design a product.",
   "date": "2026-03-24",
   "tags": ["MERN", "Design", "Portfolio", "TypeScript"],
+  "series": { "name": "How this site was built", "part": 2 },
   "cover": { "lead": "A portfolio that feels like", "name": "A Product", "accent": "Product", "pop": "#0B84D8" }
 }
 ---

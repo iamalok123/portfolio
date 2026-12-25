@@ -4,6 +4,7 @@
   "summary": "The model wrote eleven files and died on the twelfth. Here is how to keep the eleven.",
   "date": "2026-12-25",
   "tags": ["AI", "Engineering", "Zephyr"],
+  "series": { "name": "Inside my projects", "part": 2 },
   "cover": { "lead": "When the model stops", "name": "Mid-Sentence", "accent": "Mid-", "pop": "#F2461B" }
 }
 ---

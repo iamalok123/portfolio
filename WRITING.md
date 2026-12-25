@@ -24,6 +24,7 @@ JSON between two `---` lines. Nothing outside this table is accepted.
 | `updated` | no | The same form, when you change it in a way that matters |
 | `tags` | yes | 1 to 6. Use ones that exist where you can: they are the filters on `/blog` |
 | `cover` | yes | The picture at the top, in lists and on hover. See below |
+| `series` | no | `{ "name": "Inside my projects", "part": 2 }` for posts meant to be read in order. Use the exact name of an existing series |
 | `draft` | no | `true` keeps it off the live site |
 
 `cover` holds words, not a design:

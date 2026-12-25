@@ -4,6 +4,7 @@
   "summary": "The checklist I run through before giving a repository my time.",
   "date": "2025-11-07",
   "tags": ["Open Source", "GitHub", "Community", "Career"],
+  "series": { "name": "Getting into open source", "part": 1 },
   "cover": { "lead": "What I check before", "name": "Contributing", "pop": "#7A3FF2" }
 }
 ---

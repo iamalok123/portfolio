@@ -4,12 +4,14 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { profile, SITE } from '@/content/profile'
 import { formatDate } from '@/lib/format'
-import { getPost, getPosts, related } from '@/lib/posts'
+import { getPost, getPosts, related, seriesOf } from '@/lib/posts'
 import { Sheet } from '@/modules/covers/sheet'
 import { ReadingPill } from '@/modules/pill'
 import { Share } from '@/modules/posts'
+import { Useful } from '@/modules/useful'
 import { Views } from '@/modules/views'
 import { Prose } from '@/ui/prose'
+import { NextInSeries, SeriesList } from '@/ui/series'
 
 type Props = { params: Promise<{ slug: string }> }
 export const dynamicParams = false
@@ -24,6 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function PostPage({ params }: Props) {
   const post = getPost((await params).slug)
   if (!post) notFound()
+  const parts = seriesOf(post)
   const data = { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: post.title, description: post.summary, datePublished: post.date, dateModified: post.updated ?? post.date, url: `${SITE}/blog/${post.slug}`, author: { '@type': 'Person', name: profile.name, url: SITE } }
   return (
     <article className="column">
@@ -39,8 +42,11 @@ export default async function PostPage({ params }: Props) {
           <Share title={post.title} />
         </div>
       </header>
+      <SeriesList post={post} parts={parts} />
       <div data-article><Prose>{post.body}</Prose></div>
       <p className="mt-12 flex flex-wrap gap-2">{post.tags.map((t) => <Link key={t} className="chip" href={`/blog?tag=${encodeURIComponent(t)}`}>{t}</Link>)}</p>
+      <Useful slug={post.slug} />
+      <NextInSeries post={post} parts={parts} />
       <section className="mt-14">
         <h2 className="display mb-4 text-28">Read next</h2>
         <ul className="step-back grid gap-5 sm:grid-cols-2">

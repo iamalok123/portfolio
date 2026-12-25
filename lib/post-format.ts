@@ -23,6 +23,8 @@ const frontmatter = z.strictObject({
   updated: z.iso.date().optional(),
   tags: z.array(z.string().min(2)).min(1).max(6),
   cover,
+  /** Posts that belong together, read in order. */
+  series: z.strictObject({ name: z.string().min(3).max(40), part: z.number().int().positive() }).optional(),
   draft: z.boolean().optional(),
 })
 export type Heading = { id: string; text: string; level: 2 | 3 }

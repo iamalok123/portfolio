@@ -4,6 +4,7 @@
   "summary": "GSoC, LFX and similar programs reward work that starts long before applications open.",
   "date": "2026-02-12",
   "tags": ["Open Source", "GSoC", "LFX", "Community"],
+  "series": { "name": "Getting into open source", "part": 2 },
   "cover": { "lead": "Getting ready for", "name": "Open Source Programs", "accent": "Open Source", "pop": "#0A9A62" }
 }
 ---

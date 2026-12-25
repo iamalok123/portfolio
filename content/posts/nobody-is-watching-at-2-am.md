@@ -4,6 +4,7 @@
   "summary": "What a post scheduler taught me about the failures no one is awake to see.",
   "date": "2026-12-25",
   "tags": ["Engineering", "Backend", "Social AI"],
+  "series": { "name": "Inside my projects", "part": 1 },
   "cover": { "lead": "Nobody is watching at", "name": "2 AM", "pop": "#5B4BE0" }
 }
 ---
