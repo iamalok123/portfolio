@@ -7,14 +7,14 @@ Compared on 25 December 2026 with [ramx.in](https://ramx.in), [mohanx.in](https:
 | Item | State |
 | --- | --- |
 | Status line | Was already on the home page; the words are in `content/profile.ts` |
-| Project links | Five of six open. KIA Media's site is offline, so its page links to the source |
-| Kind words | Built, hidden until `content/words.ts` has a real one |
+| Project links | Zephyr now opens the current version. KIA Media's site is offline, so its page links to the source |
+| Kind words | Removed on Alok's decision |
 | `/uses` | Built, from the settings on Alok's laptop |
-| `/life` | Built with nine films. Languages and hobbies appear once added to `content/life.ts` |
+| `/life` | Built: ten films with drawn posters, languages, hobbies |
 | Two lab demos | Built: "Send fifty, slowly" and "Watch an app arrive" |
 | `/numbers` | Built. Read counts appear after 500 reads; until then only the order shows |
 | Useful button | Built |
-| Series | Built, four series over ten posts |
+| Series | Built, four series over nine posts |
 
 ## What they have and we don't
 
@@ -69,7 +69,6 @@ Done when: each number names its source and date.
 | For | What |
 | --- | --- |
 | Status line | One sentence, and whether I'm open to work |
-| Project links | A working KIA Media address, or permission to remove the link |
-| Kind words | 3 real messages, with permission to publish them |
+| Project links | Zephyr now opens the current version. KIA Media's site is offline, so its page links to the source |
 | `/uses` | Laptop, phone, editor, theme, extensions, terminal |
 | `/life` | 6 to 10 movies, any sport or hobby, languages |

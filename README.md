@@ -26,7 +26,6 @@ Before pushing: `npm run lint && npm run typecheck && npm test && npm run build`
 | Books | `content/books.ts` |
 | Laptop, editor, terminal (`/uses`) | `content/uses.ts` |
 | Films, languages, hobbies (`/life`) | `content/life.ts`. Each part is hidden until something is there |
-| Kind words on the home page | `content/words.ts`. Hidden until there is one |
 | Quotes (a new random one every 10 hours, by itself) | `content/quotes.ts` |
 | Lab demos | `content/lab.ts` lists them, `modules/demos/` holds them |
 | Explained solutions | `content/solutions.ts`, then `npm run test:solutions` (needs `g++`) |
