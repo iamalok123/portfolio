@@ -293,11 +293,14 @@ dialog.palette[open] { animation: arrive var(--base) var(--out); }
   .step-back:has(> :hover) > :not(:hover) { opacity: 0.42; filter: blur(2.5px); }
 }
 
-/* ---- The dog ---- */
+/* ---- The pet ---- */
 .pet { position: fixed; top: 0; left: 0; z-index: 45; cursor: pointer; will-change: transform; }
 .pet[hidden] { display: none; }
+/* Their outlines are black, so the black page needs a faint edge. */
+.dark .pet-body { filter: drop-shadow(0 0 0.7px rgb(255 255 255 / 0.75)); }
 .pet-mark { position: absolute; top: -8px; right: -6px; font: 600 13px/1 var(--font-mono); color: var(--ink-soft); pointer-events: none; }
 .pet-z { animation: float-z 2.4s ease-in-out infinite; }
+.pet-name { left: 50%; right: auto; top: -26px; transform: translateX(-50%); padding: 3px 9px; border-radius: 999px; background: var(--ink); color: var(--page); font: 500 12px/1.4 var(--font-sans); white-space: nowrap; }
 .pet-heart { color: #e5383b; font-size: 17px; animation: heart 900ms var(--out) both; }
 @keyframes float-z { 0% { opacity: 0; transform: translate(0, 4px); } 50% { opacity: 1; } 100% { opacity: 0; transform: translate(6px, -10px); } }
 @keyframes heart { from { opacity: 0; transform: translateY(8px) scale(0.4); } 30% { opacity: 1; transform: translateY(0) scale(1.2); } to { opacity: 0; transform: translateY(-20px) scale(1); } }

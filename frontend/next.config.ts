@@ -16,7 +16,7 @@ const config: NextConfig = {
   outputFileTracingIncludes: { '/**': ['./content/posts/**', './assets/fonts/**'] },
   headers: async () => [
     { source: '/(.*)', headers: security },
-    { source: '/art/(.*)', headers: [{ key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=86400' }] },
+    { source: '/:folder(art|pets)/(.*)', headers: [{ key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=86400' }] },
   ],
   // Old addresses keep working.
   redirects: async () => [

@@ -1,5 +1,5 @@
 'use client'
-import { BookOpen, CalendarDays, Copy, CornerDownLeft, Dog, FlaskConical, FileDown, FileText, LayoutGrid, PenLine, Search, SunMoon } from 'lucide-react'
+import { BookOpen, CalendarDays, Copy, CornerDownLeft, FlaskConical, FileDown, FileText, LayoutGrid, PawPrint, PenLine, Search, SunMoon } from 'lucide-react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
@@ -35,7 +35,8 @@ export default function Palette({ signal }: { signal: number }) {
       } },
       { id: 'resume', group: 'Actions', title: 'Download résumé', note: 'PDF', icon: <FileDown />, run: () => { openFile('/alok-hotta-resume.pdf') } },
       { id: 'book', group: 'Actions', title: 'Book a call', note: 'Opens Cal.com', icon: <CalendarDays />, run: () => { window.open(profile.booking, '_blank', 'noopener') } },
-      { id: 'dog', group: 'Actions', title: 'Send the dog home, or call it back', icon: <Dog />, run: () => { window.dispatchEvent(new Event('dog:toggle')) } },
+      { id: 'pet', group: 'Actions', title: 'Change the pet', icon: <PawPrint />, run: () => { window.dispatchEvent(new Event('pet:change')) } },
+      { id: 'pet-home', group: 'Actions', title: 'Send the pet home, or call it back', icon: <PawPrint />, run: () => { window.dispatchEvent(new Event('pet:toggle')) } },
       { id: 'theme', group: 'Actions', title: 'Switch between light and dark', icon: <SunMoon />, keep: true, run: () => toggleTheme() },
     ]
     const words = query.toLowerCase().split(/\s+/).filter(Boolean)
