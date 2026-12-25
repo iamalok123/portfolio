@@ -4,6 +4,7 @@ import { calm } from '@/lib/client'
 import { pickPet, type Gif, type PetInfo } from './pets'
 import { COLOURS, frames, H, W, type FrameName } from './sprites'
 
+const SIZE = 0.86 // every pet at once: 1 is the size in pets.ts
 const NEAR = 46 // how close it comes before sitting down
 const SLEEPY = 9000 // milliseconds without a reason to move
 type Mood = 'idle' | 'move' | 'rest'
@@ -21,10 +22,10 @@ const files = ({ id, gif }: PetInfo) => gif ? ['idle', 'move', ...(gif.rest ? ['
 function biscuit(canvas: HTMLCanvasElement, img: HTMLImageElement): Look {
   const ctx = canvas.getContext('2d')
   canvas.width = W; canvas.height = H
-  canvas.style.cssText = `width:${W * 2}px;height:${H * 2}px;image-rendering:pixelated`
+  canvas.style.cssText = `width:${W * 2 * SIZE}px;height:${H * 2 * SIZE}px;image-rendering:pixelated`
   canvas.hidden = false; img.hidden = true
   let shown: FrameName | '' = ''
-  return { w: W * 2, h: H * 2, draw: (mood, now) => {
+  return { w: W * 2 * SIZE, h: H * 2 * SIZE, draw: (mood, now) => {
     const beat = Math.floor(now / 110) % 2
     const name: FrameName = mood === 'move' ? (beat ? 'run1' : 'run2') : mood === 'rest' ? 'sleep' : Math.floor(now / 260) % 2 ? 'wag' : 'sit'
     if (name === shown || !ctx) return
@@ -39,10 +40,10 @@ function cat(canvas: HTMLCanvasElement, img: HTMLImageElement, [sheet]: HTMLImag
   const ctx = canvas.getContext('2d')
   const cells = { move: [[3, 0], [3, 1]], idle: [[3, 3], [3, 3]], rest: [[2, 0], [2, 0]] } as const
   canvas.width = canvas.height = 32
-  canvas.style.cssText = 'width:36px;height:36px;image-rendering:pixelated'
+  canvas.style.cssText = `width:${36 * SIZE}px;height:${36 * SIZE}px;image-rendering:pixelated`
   canvas.hidden = false; img.hidden = true
   let shown = ''
-  return { w: 36, h: 36, draw: (mood, now) => {
+  return { w: 36 * SIZE, h: 36 * SIZE, draw: (mood, now) => {
     const [x, y] = cells[mood][Math.floor(now / 110) % 2 ? 1 : 0]
     if (shown === `${x}${y}`) return
     shown = `${x}${y}`
@@ -52,7 +53,9 @@ function cat(canvas: HTMLCanvasElement, img: HTMLImageElement, [sheet]: HTMLImag
 }
 
 /** Every other pet: an animated picture for each mood, and a still one while it sleeps. */
-function animated({ w, h, scale, middle }: Gif, canvas: HTMLCanvasElement, img: HTMLImageElement, [idle, move, rest]: HTMLImageElement[]): Look {
+function animated(gif: Gif, canvas: HTMLCanvasElement, img: HTMLImageElement, [idle, move, rest]: HTMLImageElement[]): Look {
+  const { middle } = gif
+  const [w, h, scale] = [gif.w * SIZE, gif.h * SIZE, gif.scale * SIZE]
   let shown: Mood | '' = ''
   return { w, h, draw: (mood) => {
     if (mood === shown) return
