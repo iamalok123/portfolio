@@ -142,3 +142,7 @@ test('pets: pictures and credits exist, and the same one never comes twice in a 
   for (const { id } of pets) for (let i = 0; i <= 100; i++) { const next = pickPet(id, i / 100).id; assert.notEqual(next, id); seen.add(next) }
   assert.equal(seen.size, pets.length)
 })
+
+test('the résumé PDF links to the live site, not to a local one', () => {
+  assert.doesNotMatch(readFileSync('public/alok-hotta-resume.pdf', 'latin1'), /localhost/)
+})
