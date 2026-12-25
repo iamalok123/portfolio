@@ -114,7 +114,7 @@ main:has([data-own-closing]) ~ footer [data-closing] { display: none; }
 .btn-ink { background: var(--ink); color: var(--page); }
 .btn-ink:hover { background: color-mix(in srgb, var(--ink) 84%, var(--page)); }
 .btn-line { box-shadow: inset 0 0 0 1px var(--rule); }
-.btn-line:hover { background: var(--wash); }
+.btn-line:hover:not(:has(:checked)) { background: var(--wash); }
 .btn[disabled] { opacity: 0.55; cursor: progress; }
 
 /* ---- Glass: floating controls only ---- */
