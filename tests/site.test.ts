@@ -3,12 +3,13 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { careScore } from '../lib/care-score.ts'
 import { contactSchema, escapeHtml, fieldErrors, oneLine } from '../lib/contact.ts'
+import { byMonth } from '../lib/months.ts'
 import { countUp, DAY, fromThisSite, HOUR, readJson, visitor, type Counter } from '../lib/guard.ts'
 import { githubSchema, leetcodeSchema, parseContributions } from '../lib/fetch-stats.ts'
 import { combine, keywordScore } from '../lib/rank.ts'
 import { repairJson } from '../lib/repair-json.ts'
 import { searchItems, type SearchItem } from '../lib/search-match.ts'
-import { queenSteps, sendAt, windowSteps } from '../lib/steps.ts'
+import { batchAt, queenSteps, sendAt, windowSteps } from '../lib/steps.ts'
 import { quotes } from '../content/quotes.ts'
 import { pickQuote, quoteSlot } from '../lib/quote-pick.ts'
 import { covers } from '../content/covers.ts'
@@ -219,4 +220,19 @@ test('guard: limits hold with the database, and still hold when it fails', async
     }
   } finally { console.error = quiet }
   assert.ok([...rows.keys()].every((k) => /^[0-9a-f]{64}$/.test(k)), 'no address is stored as it is')
+})
+test('sending a batch: the limit, a wrong address, an expired login and cancelling', () => {
+  const six = Array<'works'>(6).fill('works')
+  assert.equal(batchAt(six, 45, 0).refused, true)
+  assert.equal(batchAt(six, 44, 0).refused, false)
+  assert.deepEqual(batchAt(six, 0, 13).mail, ['sent', 'sent', 'sending', 'waiting', 'waiting', 'waiting'])
+  assert.deepEqual(batchAt(['works', 'wrong', 'works'], 0, 99).mail, ['sent', 'failed', 'sent'])
+  assert.deepEqual(batchAt(['works', 'login', 'works'], 0, 99).mail, ['sent', 'failed', 'stopped'])
+  assert.deepEqual(batchAt(six, 0, 99, 7).mail, ['sent', 'sent', 'stopped', 'stopped', 'stopped', 'stopped'])
+})
+test('months: days add up, in order, at most twelve', () => {
+  const days = Array.from({ length: 366 }, (_, i) => ({ date: new Date(Date.UTC(2025, 11, 25 + i)).toISOString().slice(0, 10), count: 1 }))
+  const months = byMonth(days)
+  assert.equal(months.length, 12)
+  assert.deepEqual([months[0]!.name, months[0]!.count, months.at(-1)!.name, months.at(-1)!.count], ['January 2026', 31, 'December 2026', 25])
 })

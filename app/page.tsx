@@ -1,10 +1,11 @@
-import { BookOpen, Briefcase, ChartNoAxesColumn, FlaskConical, FolderOpen, Layers, PenLine, Sparkles, Trophy, FileText } from 'lucide-react'
+import { BookOpen, Briefcase, ChartColumn, ChartNoAxesColumn, FileText, Film, FlaskConical, FolderOpen, Laptop, Layers, PenLine, Quote, Sparkles, Trophy } from 'lucide-react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { lab } from '@/content/lab'
 import { more } from '@/content/nav'
 import { links, profile } from '@/content/profile'
 import { projects } from '@/content/projects'
+import { words } from '@/content/words'
 import { jobs } from '@/content/work'
 import { getPosts } from '@/lib/posts'
 import { getStats } from '@/lib/stats'
@@ -18,6 +19,7 @@ import { LocalTime, Roles } from '@/modules/intro'
 import { Lens } from '@/modules/lens'
 import { Proof } from '@/modules/proof'
 import { Stack } from '@/modules/stack'
+import { KindWords } from '@/modules/words'
 import { SocialIcon } from '@/ui/brand'
 import { SureImg } from '@/ui/sure-img'
 import { Peek } from '@/ui/peek'
@@ -28,7 +30,7 @@ import { Section } from '@/ui/section'
 export const revalidate = 86400
 export const metadata: Metadata = { alternates: { canonical: '/' } }
 
-const icons = { '/lab': FlaskConical, '/dsa': Trophy, '/books': BookOpen, '/resume': FileText }
+const icons = { '/lab': FlaskConical, '/dsa': Trophy, '/numbers': ChartColumn, '/books': BookOpen, '/uses': Laptop, '/life': Film, '/resume': FileText }
 
 function LabCard({ item }: { item: (typeof lab)[number] }) {
   const Mini = item.kind in minis ? minis[item.kind as keyof typeof minis] : null
@@ -91,6 +93,7 @@ export default async function Home() {
       <Section title="Projects" icon={FolderOpen} more={{ href: '/projects', label: 'All projects' }}>
         <ul className="grid gap-4 sm:grid-cols-2">{projects.slice(0, 4).map((p) => <ProjectCard key={p.slug} project={p} />)}</ul>
       </Section>
+      {words.length > 0 && <Section title="Kind words" icon={Quote}><KindWords items={words} /></Section>}
       <Section title="Lab" icon={FlaskConical}>
         <p className="-mt-2 mb-5 text-soft">Small working pieces of my projects. These are really running.</p>
         <Carousel label="Lab demos" foot={<Link href="/lab" className="btn btn-line">Open the lab</Link>}>{lab.map((x) => <LabCard key={x.id} item={x} />)}</Carousel>
