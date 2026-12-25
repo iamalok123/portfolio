@@ -19,8 +19,8 @@ Before pushing: `npm run lint && npm run typecheck && npm test && npm run build`
 | Jobs, hackathons, education | `content/work.ts` |
 | Projects and case studies | `content/projects.ts` |
 | Tools you use | `content/stack.ts` |
-| A blog post | add a `.md` file to `content/posts/` (copy the top of an existing one), then give it a cover |
-| Cover pictures | words in `content/covers.ts`, drawing in `modules/covers/art.tsx` |
+| A blog post | copy `content/posts/post-template.md`, then `npm run post:check`. `WRITING.md` explains every block, for people and AI agents |
+| Cover pictures | words in `content/covers.ts` for projects and at the top of the `.md` file for posts, drawing in `modules/covers/art.tsx` |
 | Books | `content/books.ts` |
 | Quotes (a new random one every 10 hours, by itself) | `content/quotes.ts` |
 | Lab demos | `content/lab.ts` lists them, `modules/demos/` holds them |
