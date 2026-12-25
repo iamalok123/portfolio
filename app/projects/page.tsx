@@ -6,6 +6,7 @@ import { Sheet } from '@/modules/covers/sheet'
 import { ToolRow } from '@/ui/brand'
 import { Peek } from '@/ui/peek'
 import { PageHead, Section } from '@/ui/section'
+import { A } from '@/ui/a'
 
 export const metadata: Metadata = { title: 'Projects', description: 'Six projects with the problem, the design decisions and what each one cost, plus smaller builds.', alternates: { canonical: '/projects' } }
 
@@ -23,8 +24,8 @@ export default function Projects() {
                 <li key={p.name} data-peek={p.slug} className="grid items-center gap-x-6 gap-y-2 py-4 sm:grid-cols-[1fr_auto]">
                   <div><h3 className="font-semibold">{p.name}</h3><p className="mb-2 text-15 text-soft">{p.line}</p><ToolRow names={p.tools} size={16} /></div>
                   <p className="flex gap-2 text-15">
-                    {'live' in p && p.live && <a className="btn btn-line !px-4" href={p.live} aria-label={`Open ${p.name}`}>Open<ArrowUpRight size={14} aria-hidden="true" /></a>}
-                    <a className="btn btn-line !px-4" href={p.code} aria-label={`Source of ${p.name}`}>Source<ArrowUpRight size={14} aria-hidden="true" /></a>
+                    {'live' in p && p.live && <A className="btn btn-line !px-4" href={p.live} aria-label={`Open ${p.name}`}>Open<ArrowUpRight size={14} aria-hidden="true" /></A>}
+                    <A className="btn btn-line !px-4" href={p.code} aria-label={`Source of ${p.name}`}>Source<ArrowUpRight size={14} aria-hidden="true" /></A>
                   </p>
                 </li>
               ))}

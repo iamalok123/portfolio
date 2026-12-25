@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { Download, Globe, Mail, SquareArrowOutUpRight } from 'lucide-react'
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
@@ -9,6 +10,7 @@ import { formatNumber } from '@/lib/format'
 import { getStats } from '@/lib/stats'
 import { SocialIcon } from '@/ui/brand'
 import { PageHead } from '@/ui/section'
+import { A } from '@/ui/a'
 
 export const revalidate = 86400
 export const metadata: Metadata = { title: 'Résumé', description: `${profile.name}: skills, experience, projects and education on one page.`, alternates: { canonical: '/resume' } }
@@ -59,7 +61,7 @@ export default async function Resume() {
             <p className="display text-40 print:text-[24pt]">{profile.name}</p>
             <p className="mt-1.5 print:mt-0.5">{profile.place}</p>
             <ul className="mt-1.5 flex flex-wrap justify-center gap-x-4 print:mt-0.5 print:gap-x-3">
-              {contact.map((c) => <li key={c.href}><a className="inline-flex min-h-8 items-center gap-1.5 print:min-h-0" href={c.href}><span aria-hidden="true">{c.icon}</span><span className="underline underline-offset-4">{c.label}</span></a></li>)}
+              {contact.map((c) => <li key={c.href}><A className="inline-flex min-h-8 items-center gap-1.5 print:min-h-0" href={c.href}><span aria-hidden="true">{c.icon}</span><span className="underline underline-offset-4">{c.label}</span></A></li>)}
             </ul>
           </header>
           <Block title="Technical skills">
@@ -70,7 +72,7 @@ export default async function Resume() {
           <Block title="Projects">
             {projects.filter((p) => lines[p.slug]).map((p) => (
               <div key={p.slug} className="not-first:mt-3.5 print:not-first:mt-2">
-                <p className="flex items-baseline justify-between gap-4"><span><a className="resume-link" href={`${SITE}/projects/${p.slug}`}>{p.name}</a><span aria-hidden="true"> | </span>{p.tools.slice(0, 6).join(', ')}</span><span className="nums shrink-0 font-semibold">{p.year}</span></p>
+                <p className="flex items-baseline justify-between gap-4"><span><Link className="resume-link" href={`${SITE}/projects/${p.slug}`}>{p.name}</Link><span aria-hidden="true"> | </span>{p.tools.slice(0, 6).join(', ')}</span><span className="nums shrink-0 font-semibold">{p.year}</span></p>
                 <Points items={lines[p.slug] ?? []} />
               </div>
             ))}

@@ -2,6 +2,7 @@ import { ArrowUpRight } from 'lucide-react'
 import Link from 'next/link'
 import type { CSSProperties } from 'react'
 import type { Book } from '@/content/books'
+import { A } from '@/ui/a'
 
 const marks: Record<Book['cover']['mark'], string> = {
   waves: 'M0 60q15-16 30 0t30 0 30 0 30 0M0 74q15-16 30 0t30 0 30 0 30 0M0 88q15-16 30 0t30 0 30 0 30 0',
@@ -31,7 +32,7 @@ export function BookItem({ book }: { book: Book }) {
       <p className="mt-1 text-13 text-soft">{book.why}</p>
       <p className="mt-1.5 flex flex-wrap gap-x-3 text-13">
         {book.for && <Link className="link inline-block py-1" href={book.for.href}>{book.for.label}</Link>}
-        {book.href && <a className="link inline-flex items-center gap-0.5 py-1" href={book.href} aria-label={`Read it: ${book.title}`}>Read it<ArrowUpRight size={12} aria-hidden="true" /></a>}
+        {book.href && <A className="link inline-flex items-center gap-0.5 py-1" href={book.href} aria-label={`Read it: ${book.title}`}>Read it<ArrowUpRight size={12} aria-hidden="true" /></A>}
       </p>
     </li>
   )

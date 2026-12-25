@@ -5,6 +5,7 @@ import Markdown, { MarkdownAsync } from 'react-markdown'
 import rehypeSlug from 'rehype-slug'
 import remarkGfm from 'remark-gfm'
 import { CALLOUTS, LANGS, type Callout } from '@/lib/post-format'
+import { A } from './a'
 import { CopyCode } from './copy-code'
 import { Diagram } from './diagram'
 import { Caption, Figure } from './figure'
@@ -40,6 +41,7 @@ const extra = (props: object, key: string) => (props as Record<string, string | 
 
 type Components = NonNullable<Parameters<typeof Markdown>[0]['components']>
 const components: Components = {
+  a: ({ node, href, ...props }) => (void node, <A {...props} href={href ?? ''} />),
   h2: ({ node, children, ...props }) => (void node, <h2 {...props}>{children}<Anchor id={props.id} /></h2>),
   h3: ({ node, children, ...props }) => (void node, <h3 {...props}>{children}<Anchor id={props.id} /></h3>),
   p: ({ node, children, ...props }) => {

@@ -24,6 +24,7 @@ import { Peek } from '@/ui/peek'
 import { PostRow } from '@/ui/post-row'
 import { RoleRow } from '@/ui/role-row'
 import { Section } from '@/ui/section'
+import { A } from '@/ui/a'
 
 export const revalidate = 86400
 export const metadata: Metadata = { alternates: { canonical: '/' } }
@@ -78,7 +79,7 @@ export default async function Home() {
           <a href={`mailto:${profile.email}`} className="btn btn-ink">Email me</a>
           <Link href="/resume" className="btn btn-line">Résumé</Link>
           <ul className="-mx-[13px] flex sm:ml-auto">
-            {links.map((l) => <li key={l.id}><a href={l.href} aria-label={l.label} title={l.label} rel="me" className="grid size-11 place-items-center rounded-full text-soft transition-colors hover:bg-wash hover:text-ink"><SocialIcon id={l.id} /></a></li>)}
+            {links.map((l) => <li key={l.id}><A href={l.href} aria-label={l.label} title={l.label} rel="me" className="grid size-11 place-items-center rounded-full text-soft transition-colors hover:bg-wash hover:text-ink"><SocialIcon id={l.id} /></A></li>)}
           </ul>
         </div>
       </header>
@@ -91,14 +92,14 @@ export default async function Home() {
       <Section title="Projects" icon={FolderOpen} more={{ href: '/projects', label: 'All projects' }}>
         <ul className="grid gap-4 sm:grid-cols-2">{projects.slice(0, 4).map((p) => <ProjectCard key={p.slug} project={p} />)}</ul>
       </Section>
-      <Section title="Lab" icon={FlaskConical}>
-        <p className="-mt-2 mb-5 text-soft">Small working pieces of my projects. These are really running.</p>
-        <Carousel label="Lab demos" foot={<Link href="/lab" className="btn btn-line">Open the lab</Link>}>{lab.map((x) => <LabCard key={x.id} item={x} />)}</Carousel>
-      </Section>
       <Section title="Stack" icon={Layers}><Stack /></Section>
       <Section title="Activity" icon={ChartNoAxesColumn}><Activity data={stats.github} /></Section>
       <Section title="Blog" icon={PenLine} more={{ href: '/blog', label: 'All posts' }}>
         <Peek items={Object.fromEntries(posts.map((p) => [p.slug, <Sheet key={p.slug} slug={p.slug} />]))}><ul className="step-back -my-2">{posts.map((p) => <PostRow key={p.slug} post={p} tags={false} />)}</ul></Peek>
+      </Section>
+      <Section title="Lab" icon={FlaskConical}>
+        <p className="-mt-2 mb-5 text-soft">Small working pieces of my projects. These are really running.</p>
+        <Carousel label="Lab demos" foot={<Link href="/lab" className="btn btn-line">Open the lab</Link>}>{lab.map((x) => <LabCard key={x.id} item={x} />)}</Carousel>
       </Section>
       <Section title="More to explore" icon={Sparkles}>
         <ul className="grid gap-3 sm:grid-cols-2">

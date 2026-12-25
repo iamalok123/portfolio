@@ -6,6 +6,7 @@ import { GlassCard, GlassTile } from '@/modules/contact/glass'
 import { SocialIcon } from '@/ui/brand'
 import { PageHead } from '@/ui/section'
 import { SureImg } from '@/ui/sure-img'
+import { A } from '@/ui/a'
 
 export const metadata: Metadata = { title: 'Contact', description: `Write to ${profile.name}, or book a call.`, alternates: { canonical: '/contact' } }
 
@@ -26,8 +27,8 @@ export default function Contact() {
           <ContactForm email={profile.email} />
         </GlassCard>
         <ul className="relative mt-3 flex flex-wrap gap-2 sm:mt-4 sm:gap-2.5" aria-label="Other ways to reach me">
-          <li className="min-w-full flex-1 sm:min-w-0"><GlassTile><a href={profile.booking} className="contact-tile group justify-between px-4 text-15 font-medium"><span className="flex items-center gap-2.5"><CalendarDays size={17} aria-hidden="true" />Book a call</span><ArrowUpRight size={16} aria-hidden="true" className="contact-arrow" /></a></GlassTile></li>
-          {links.map((l) => <li key={l.id} className="flex-1 sm:flex-none"><GlassTile><a href={l.href} rel="me" aria-label={l.label} title={l.label} className="contact-tile justify-center sm:w-12"><SocialIcon id={l.id} size={18} /></a></GlassTile></li>)}
+          <li className="min-w-full flex-1 sm:min-w-0"><GlassTile><A href={profile.booking} className="contact-tile group justify-between px-4 text-15 font-medium"><span className="flex items-center gap-2.5"><CalendarDays size={17} aria-hidden="true" />Book a call</span><ArrowUpRight size={16} aria-hidden="true" className="contact-arrow" /></A></GlassTile></li>
+          {links.map((l) => <li key={l.id} className="flex-1 sm:flex-none"><GlassTile><A href={l.href} rel="me" aria-label={l.label} title={l.label} className="contact-tile justify-center sm:w-12"><SocialIcon id={l.id} size={18} /></A></GlassTile></li>)}
         </ul>
       </div>
     </div>

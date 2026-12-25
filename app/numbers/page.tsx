@@ -1,5 +1,6 @@
 import { BookOpenCheck, GitCommitHorizontal, Sigma } from 'lucide-react'
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { allReads } from '@/lib/counts'
 import { formatDate, formatNumber } from '@/lib/format'
 import { byMonth } from '@/lib/months'
@@ -28,7 +29,7 @@ export default async function Numbers() {
       <dl className={`grid grid-cols-2 gap-x-6 gap-y-5 border-y border-rule py-6 ${facts.length === 4 ? 'sm:grid-cols-4' : 'sm:grid-cols-3'}`}>{facts.map(([n, label]) => <div key={label} className="flex flex-col-reverse justify-end"><dt className="text-13 leading-snug text-soft">{label}</dt><dd className="nums text-28 font-semibold">{n}</dd></div>)}</dl>
       {top.length > 0 && <Section title="Most read" icon={BookOpenCheck}><MostRead posts={top} counts={total >= ENOUGH} /><p className="mt-4 text-13 text-faint">Counted on this site, one read a visit. Refreshed every hour.</p></Section>}
       <Section title="A year of code" icon={GitCommitHorizontal}><MonthBars months={byMonth(github.days)} unit="Contributions" /><p className="mt-4 text-13 text-faint">From GitHub, {formatDate(github.checked)}. The last month is still going.</p></Section>
-      <Section title="Problems" icon={Sigma}><p className="nums max-w-[62ch]">{formatNumber(leetcode.solved)} on LeetCode, {formatNumber(leetcode.hard)} of them hard, and {formatNumber(gfg.solved)} on GeeksforGeeks. {leetcode.contests} contests, with a rating of {formatNumber(leetcode.rating)}. <a className="link" href="/dsa">The charts are on their own page.</a></p><p className="mt-4 text-13 text-faint">From LeetCode, {formatDate(leetcode.checked)}, and GeeksforGeeks, {formatDate(gfg.checked)}.</p></Section>
+      <Section title="Problems" icon={Sigma}><p className="nums max-w-[62ch]">{formatNumber(leetcode.solved)} on LeetCode, {formatNumber(leetcode.hard)} of them hard, and {formatNumber(gfg.solved)} on GeeksforGeeks. {leetcode.contests} contests, with a rating of {formatNumber(leetcode.rating)}. <Link className="link" href="/dsa">The charts are on their own page.</Link></p><p className="mt-4 text-13 text-faint">From LeetCode, {formatDate(leetcode.checked)}, and GeeksforGeeks, {formatDate(gfg.checked)}.</p></Section>
     </div>
   )
 }

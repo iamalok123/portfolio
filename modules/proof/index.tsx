@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import type { GitHub, LeetCode } from '@/lib/fetch-stats'
 import { formatNumber } from '@/lib/format'
+import { A } from '@/ui/a'
 
 /** One quiet sentence of numbers. Each links to the profile it comes from. */
 export function Proof({ leetcode, github, gfg }: { leetcode: LeetCode; github: GitHub; gfg: { instituteRank: number } }) {
@@ -14,10 +15,10 @@ export function Proof({ leetcode, github, gfg }: { leetcode: LeetCode; github: G
     <ul className="grid grid-cols-2 gap-x-6 gap-y-4 border-y border-rule py-5 sm:grid-cols-4">
       {items.map((i): ReactNode => (
         <li key={i.text}>
-          <a href={i.href} className="group block text-13 leading-snug text-soft">
+          <A href={i.href} className="group block text-13 leading-snug text-soft">
             <span className="nums block text-17 font-semibold text-ink">{i.value}</span>
             <span className="underline decoration-transparent underline-offset-4 group-hover:decoration-current">{i.text}</span>
-          </a>
+          </A>
         </li>
       ))}
     </ul>

@@ -10,6 +10,7 @@ import { Sheet } from '@/modules/covers/sheet'
 import { Demo } from '@/modules/demos'
 import { ReadingPill } from '@/modules/pill'
 import { ToolRow } from '@/ui/brand'
+import { A } from '@/ui/a'
 
 type Props = { params: Promise<{ slug: string }> }
 export const dynamicParams = false
@@ -51,11 +52,11 @@ export default async function CaseStudy({ params }: Props) {
         <p className="mt-4 max-w-[40ch] text-20 text-balance">{p.line} <span className="text-soft">{p.summary}</span></p>
         <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-15 text-soft"><span>{p.year}. {p.role}. {p.team}.</span><ToolRow names={p.tools} /></div>
         <div className="mt-5 flex flex-wrap gap-3">
-          {p.links.map((l, i) => <a key={l.href} href={l.href} className={`btn ${i ? 'btn-line' : 'btn-ink'}`}>{l.label}<ArrowUpRight size={16} aria-hidden="true" /></a>)}
+          {p.links.map((l, i) => <A key={l.href} href={l.href} className={`btn ${i ? 'btn-line' : 'btn-ink'}`}>{l.label}<ArrowUpRight size={16} aria-hidden="true" /></A>)}
         </div>
       </header>
       <div className="column is-live mt-8">
-        <ViewTransition name={`cover-${p.slug}`} share="morph" default="none"><Sheet slug={p.slug} /></ViewTransition>
+        <ViewTransition name={`cover-${p.slug}`} share={{ cover: 'morph', default: 'none' }} default="none"><Sheet slug={p.slug} /></ViewTransition>
       </div>
 
       <div className="column" data-article>
@@ -88,7 +89,7 @@ export default async function CaseStudy({ params }: Props) {
         )}
         {p.evidence.length > 0 && (
           <Part id="evidence" title="See for yourself">
-            <ul className="space-y-1">{p.evidence.map((e) => <li key={e.href}><a className="link inline-flex items-center gap-1.5 py-1.5" href={e.href}>{e.text}<ArrowUpRight size={15} aria-hidden="true" className="shrink-0" /></a></li>)}</ul>
+            <ul className="space-y-1">{p.evidence.map((e) => <li key={e.href}><A className="link inline-flex items-center gap-1.5 py-1.5" href={e.href}>{e.text}<ArrowUpRight size={15} aria-hidden="true" className="shrink-0" /></A></li>)}</ul>
           </Part>
         )}
         {p.next.length > 0 && <Part id="next" title="What I’d change"><Text items={p.next} /></Part>}
