@@ -16,7 +16,7 @@ A scheduler has nobody. The post goes out at 2 AM, or it doesn't, and the person
 
 ## Three failures that look the same
 
-Social AI sends one post to five networks. On a bad night:
+Social AI sends one post to five networks, through a service called Zernio. On a bad night:
 
 - X accepts it
 - Instagram times out
@@ -43,15 +43,23 @@ So the scheduler asks one question first. Can time fix this?
 | Expired login | No | Disconnect, ask for a new sign-in |
 | Already sent | Nothing to fix | Leave it alone |
 
-```diagram Sort the failure first, then handle it
-A network fails -> Can time fix this?
+If nothing went out and time can fix it, the whole post is tried again. After 2 minutes, then 4, then 8. If a network is struggling, hammering it every second makes you part of the problem.
+
+## When only some of them worked
+
+Three out of five went out. Now what?
+
+Trying the whole post again would repeat the three. So the scheduler stops, and says exactly that: **partly published**. Each network keeps its own result and its own reason.
+
+Then a Retry button sends only the ones that failed. A person decides, because a person can see which ones matter.
+
+```diagram What happens after a send
+Send the post -> Did any network accept it?
+Did any network accept it? -> Partly published: some did
+Did any network accept it? -> Can time fix this?: none did
 Can time fix this? -> Wait 2, 4, 8 minutes: yes
 Can time fix this? -> Ask for a new sign-in: no
 ```
-
-Retries wait 2 minutes, then 4, then 8. If a network is struggling, hammering it every second makes you part of the problem.
-
-Each network's result is stored on its own. If three out of five worked, the post says so. It does not pretend.
 
 ## Two servers, one post
 
@@ -62,7 +70,7 @@ The fix is to claim it first, in a single database step:
 ```ts
 const post = await Post.findOneAndUpdate(
   { _id: id, status: 'scheduled' },
-  { status: 'publishing', startedAt: new Date() },
+  { $set: { status: 'publishing' } },
 )
 if (!post) return // the other server got it
 ```
@@ -81,12 +89,24 @@ Now anything that has been publishing for more than 15 minutes goes back in the 
 
 > Every "in progress" state needs an answer to one question: what if nobody comes back?
 
-## The hole that is still there
+## The hole in the rescue
 
-If the server dies *after* the network accepts the post but *before* I write that down, the rescue will send it again.
+The rescue had a hole of its own.
 
-To close that, every send needs a unique key the other side can recognise. Not all of them support it.
+Say the server dies *after* the post is accepted but *before* I write that down. Fifteen minutes later, the rescue sends it again.
 
-I would rather tell you that than call it bulletproof.
+The fix is a key. Make one, save it with the post, and only then send:
+
+```ts
+if (!post.publishKey) post.publishKey = randomUUID()
+await post.save() // saved before sending, on purpose
+await zernio.posts.createPost({ body, headers: { 'x-request-id': post.publishKey } })
+```
+
+The next attempt carries the same key. The other side recognises it and hands back the post it already has.
+
+One case is left. If a network never says what happened, the scheduler gives up after a day and asks you to check your profile before posting again.
+
+I would rather ask you to look than guess.
 
 You can [make each network fail yourself in the lab](/lab#retry) and watch what the scheduler does.

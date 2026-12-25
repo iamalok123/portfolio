@@ -84,7 +84,7 @@ function SocialAI() {
       })}
       <path d="m431 195 10 10m0-10-10 10" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" />
       <path className="pop-wire" d="M424 212C392 252 320 262 296 240" /><path className="pop-wire" d="m310 238-15 1 2 15" />
-      <text x="34" y="318" fontSize="22">Try again after</text><text x="34" y="348" fontSize="22" fontWeight="600" style={{ fill: 'var(--pop)' }}>2, 4, 8 minutes</text>
+      <text x="34" y="318" fontSize="22">Retry sends</text><text x="34" y="348" fontSize="22" fontWeight="600" style={{ fill: 'var(--pop)' }}>only the failed one</text>
       <Pulse d="M184 200H314C370 200 360 48 424 48" />
     </>
   )
@@ -173,7 +173,7 @@ function KiaMedia() {
 const covers: Record<string, { art: () => ReactNode; label: string }> = {
   zephyr: { art: Zephyr, label: 'Diagram: a prompt becomes a stream of code that stops early, the missing brackets are added, and a website preview appears.' },
   studyflow: { art: StudyFlow, label: 'Diagram: a document is searched by meaning and by words, and both feed one answer that cites page 12.' },
-  'social-ai': { art: SocialAI, label: 'Diagram: one draft goes through a scheduler to five networks. Instagram fails and is tried again after 2, 4 and 8 minutes.' },
+  'social-ai': { art: SocialAI, label: 'Diagram: one draft goes through a scheduler to five networks. Instagram fails, and Retry sends only that one.' },
   careiq: { art: CareIQ, label: 'Diagram: a room limit in an insurance policy leads to three hospitals scoring 100, 90 and 55.' },
   'gmail-studio': { art: GmailStudio, label: 'Diagram: rows of a table fill in a personal email, and emails leave six seconds apart.' },
   'kia-media': { art: KiaMedia, label: 'A contact sheet of twelve frames showing records, sound waves and play buttons, with one picked out in amber.' },

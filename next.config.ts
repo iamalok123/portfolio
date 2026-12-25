@@ -49,6 +49,7 @@ const config: NextConfig = {
     // Matching ignores case, so this also covers /AI and /Ai.
     { source: '/ai', destination: '/', permanent: true },
     { source: '/resume.pdf', destination: '/alok-hotta-resume.pdf', permanent: false },
+    { source: '/blog/never-let-the-model-do-the-money-math', destination: '/projects/careiq', permanent: false },
     // Unpublished until it is rewritten.
     { source: '/blog/ai-cant-save-bad-engineering', destination: '/blog', permanent: false },
   ],

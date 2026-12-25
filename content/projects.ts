@@ -20,14 +20,14 @@ const input: ProjectInput[] = [
     summary: 'An AI website builder. The hard part was what to do when the model stops mid-sentence.',
     pop: '#FF4D1C',
     proof: '26 tests on the stream parser',
-    tools: ['Next.js 16', 'TypeScript', 'Gemini', 'Prisma', 'PostgreSQL', 'E2B', 'Inngest', 'Arcjet', 'Clerk'],
+    tools: ['Next.js 16', 'TypeScript', 'Gemini', 'Prisma', 'PostgreSQL', 'E2B', 'Inngest', 'Arcjet', 'Better Auth', 'Stripe'],
     links: [
-      { label: 'Try the first version', href: 'https://zephyr-ai-dusky.vercel.app' },
-      { label: 'Source of the current version', href: gh(Z) },
+      { label: 'Open Zephyr', href: 'https://zephyre-q590.onrender.com' },
+      { label: 'Source', href: gh(Z) },
     ],
     problem: [
       'Zephyr asks a model for a whole React app and gets it back as one very long JSON reply. If that reply is cut short by a token limit or a dropped connection, it ends in the middle of a string and nothing can read it.',
-      'By then someone has waited a minute and spent a credit. Showing them “invalid JSON” is not an answer.',
+      'By then someone has waited a minute. Showing them “invalid JSON” is not an answer.',
     ],
     broke: {
       title: 'Strict parsing threw away work that was almost finished',
@@ -37,22 +37,22 @@ const input: ProjectInput[] = [
       ],
     },
     steps: [
-      { title: 'Check first', body: 'Sign-in, a per-person rate limit and a prompt-injection check all run before a credit is reserved.' },
+      { title: 'Check first', body: 'Sign-in, a per-person rate limit and a prompt-injection check all run before any credits are reserved.' },
       { title: 'Stream', body: 'The reply is sent to the browser as it is written, with a heartbeat every 2.5 seconds so mobile networks keep the connection open.' },
       { title: 'Recover', body: 'The parser takes each file as soon as it is complete. If the stream stops, it closes open strings and brackets in reverse order and keeps what is usable.' },
-      { title: 'Refuse bad results', body: 'A recovered app is rejected if its main file never returns any interface, or if it imports a file that never arrived.' },
-      { title: 'Check packages', body: 'Models invent package names. Each one is looked up on the npm registry, and any that don’t exist are removed.' },
+      { title: 'Refuse bad results', body: 'A recovered app is rejected if its main file never returns any interface, or if it imports a file that never arrived. Another model gets a turn, and if none finishes, the credits go back.' },
+      { title: 'Check packages', body: 'Models invent package names. Any that Zephyr doesn’t already know is looked up on the npm registry, and removed if it doesn’t exist.' },
       { title: 'Run it', body: 'The files go to an isolated cloud machine that runs a real dev server, and the preview appears beside the chat.' },
     ],
     decisions: [
       { choice: 'Repair the broken reply', instead: 'Ask the model again', why: 'A retry costs another full wait and can fail the same way', cost: 'A large parser to maintain' },
       { choice: 'Run apps on a cloud machine', instead: 'Run them inside the browser', why: 'Generated apps can have a real Express server', cost: 'Slow first start, and a cap on machines, so an hourly job clears old ones' },
-      { choice: 'Reserve the credit, refund on failure', instead: 'Charge when it finishes', why: 'Two tabs can’t spend the same credit', cost: 'A scheduled job has to find runs whose server died' },
+      { choice: 'Reserve credits first, return them on failure', instead: 'Charge when it finishes', why: 'Two tabs can’t spend the same credits', cost: 'A scheduled job has to find runs whose server died' },
     ],
     evidence: [
       { text: '26 parser tests, including truncated and badly quoted replies', href: gh(Z, 'tests/ai/ai-parser.test.ts') },
       { text: 'The parser itself', href: gh(Z, 'lib/ai-json-parser.ts') },
-      { text: 'The refund job, written so a credit can never be returned twice', href: gh(Z, 'lib/run-reconcile.ts') },
+      { text: 'Credit reservations, written so a run is never charged or refunded twice', href: gh(Z, 'lib/credits/reservations.ts') },
     ],
     next: [
       'The parser is one file of about 2,100 lines. Finding files, repairing them and judging them are three jobs, and should be three modules.',
@@ -132,8 +132,8 @@ const input: ProjectInput[] = [
       { title: 'Tick', body: 'Once a minute the scheduler looks for posts that are due. It skips a round if the last one is still running.' },
       { title: 'Claim', body: 'Each post is claimed with a single database update, so two servers can’t both send it.' },
       { title: 'Adapt', body: 'Every network has its own adapter for media limits, options and error messages.' },
-      { title: 'Record', body: 'Results are stored for each network. If only some succeed, the post is marked partly published.' },
-      { title: 'Recover', body: 'Timeouts and rate limits are tried again after 2, 4 and 8 minutes. An expired login disconnects that account and asks for a new sign-in.' },
+      { title: 'Record', body: 'A key is saved before sending, so a second attempt can’t post twice. Results are stored for each network. If only some succeed, the post is marked partly published.' },
+      { title: 'Recover', body: 'If nothing went out and time can fix it, the post is tried again after 2, 4 and 8 minutes. If some networks worked, Retry sends only the rest. An expired login disconnects that account and asks for a new sign-in.' },
     ],
     decisions: [
       { choice: 'One adapter per network', instead: 'One publisher full of conditions', why: 'A sixth network is one new file', cost: 'Some repeated code' },
@@ -146,7 +146,7 @@ const input: ProjectInput[] = [
       { text: 'Publishing and retries', href: gh(P, 'backend/services/social/publishing/socialPublishingService.ts') },
     ],
     next: [
-      'If the server stops just after a network accepts a post, the 15-minute rescue could send it again. Each send needs a unique key that the network side can recognise.',
+      'The scheduler runs inside the API server, so nothing goes out while that server is down. It should run on its own.',
     ],
     demo: 'retry',
   },

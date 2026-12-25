@@ -40,15 +40,22 @@ export function windowSteps(a: number[], k: number): WindowStep[] {
 
 export type Weather = 'fine' | 'slow' | 'down' | 'login'
 export type Send = { minute: number; state: 'sent' | 'waiting' | 'failed' | 'login'; tries: number; next: number | null }
-/** What the scheduler knows about one network at a given minute. Retries wait 2, 4, then 8 minutes. */
-export function sendAt(weather: Weather, minute: number): Send {
-  if (weather === 'fine') return { minute, state: 'sent', tries: 1, next: null }
-  if (weather === 'login') return { minute, state: 'login', tries: 1, next: null }
-  const times = [0, 2, 6, 14]
-  const tries = times.filter((t) => t <= minute).length
-  if (weather === 'slow' && tries >= 3) return { minute, state: 'sent', tries: 3, next: null }
-  if (tries >= times.length) return { minute, state: 'failed', tries, next: null }
-  return { minute, state: 'waiting', tries, next: times[tries]! }
+const TRIES = [0, 2, 6, 14]
+/**
+ * What Social AI's scheduler knows about each network at a given minute. The whole post is tried again
+ * after 2, 4, then 8 minutes, but only while no network has accepted it and the first error is one that
+ * time can fix. Once one accepts it, the rest wait for a person to press Retry.
+ */
+export function sendAt(weather: Weather[], minute: number): Send[] {
+  const works = (w: Weather, attempt: number) => w === 'fine' || (w === 'slow' && attempt >= 3)
+  let tries = 1
+  while (tries < TRIES.length && TRIES[tries]! <= minute && weather[0] !== 'login' && !weather.some((w) => works(w, tries))) tries++
+  const over = tries === TRIES.length || weather[0] === 'login' || weather.some((w) => works(w, tries))
+  return weather.map((w) => {
+    if (works(w, tries)) return { minute, state: 'sent', tries, next: null }
+    if (w === 'login') return { minute, state: 'login', tries, next: null }
+    return over ? { minute, state: 'failed', tries, next: null } : { minute, state: 'waiting', tries, next: TRIES[tries]! }
+  })
 }
 
 export type Inbox = 'works' | 'wrong' | 'login'

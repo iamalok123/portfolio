@@ -30,14 +30,14 @@ The reply ends like this:
 
 Even the files that were perfect.
 
-**The user waited a minute, spent a credit, and got "invalid JSON".**
+**The user waited a minute, and got "invalid JSON".**
 
 ## Asking again is not a fix
 
 The obvious answer is to retry.
 
 - It costs another full wait
-- It costs another credit
+- It pays for the same files twice
 - It can fail in exactly the same place
 
 A retry makes sense when the failure was bad luck. A reply that is too long will be too long again.
@@ -61,7 +61,7 @@ for (const c of text) {
 const repaired = text + (inString ? '"' : '') + open.reverse().join('')
 ```
 
-That is the core of it. The real one is longer, because real replies are worse:
+That is the idea. The real one is longer and leans on a library called jsonrepair, because real replies are worse:
 
 1. Models leave quotes unescaped inside the code they write
 2. The cut can land in the middle of an escape, like a lone backslash
@@ -75,20 +75,21 @@ This is the part that is easy to skip.
 
 Closing the brackets makes the reply readable. It does not make it right. Half a component is still half a component.
 
-So after the repair, Zephyr asks two questions:
+So for a new site, Zephyr asks two questions after the repair:
 
 - Does the main file actually return an interface?
 - Does it import a file that never arrived?
 
-If either answer is bad, the build is refused and the credit goes back.
+If either answer is bad, the reply is not used and another model gets a turn. If nobody finishes the main file, the build stops and the credits go back.
 
 ```diagram A cut-off reply, from repair to answer
 Reply cut in half -> Close what was left open -> Ask two questions
 Ask two questions -> Build the site: both good
-Ask two questions -> Refuse, return the credit: either bad
+Ask two questions -> Give another model a turn: either bad
+Give another model a turn -> Stop, return the credits: still no main file
 ```
 
-Models also invent packages that do not exist. Every package name is checked against npm before anything runs.
+Models also invent packages that do not exist. Every package Zephyr doesn't already know is looked up on npm before anything runs.
 
 ## What I would tell you
 

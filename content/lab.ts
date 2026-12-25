@@ -8,6 +8,6 @@ export const lab: { id: string; kind: LabKind; title: string; text: string; proj
   { id: 'search', kind: 'ranking', title: 'Two ways to search', text: 'Move the balance between words and meaning, and the best answer changes.', project: 'studyflow', post: 'searching-a-pdf-two-ways' },
   { id: 'window', kind: 'window', title: 'Throw away what can’t win', text: 'Sliding window maximum, step by step, with your own numbers.', post: 'one-thousand-problems-later' },
   { id: 'stream', kind: 'stream', title: 'Watch an app arrive', text: 'Files are saved while the model is still writing, then its packages are checked for made-up ones.', project: 'zephyr', post: 'when-the-model-stops-mid-sentence' },
-  { id: 'score', kind: 'scoring', title: 'A score with its reasons', text: 'Change what is known about a hospital and see where the points go.', project: 'careiq', post: 'never-let-the-model-do-the-money-math' },
+  { id: 'score', kind: 'scoring', title: 'A score with its reasons', text: 'Change what is known about a hospital and see where the points go.', project: 'careiq' },
   { id: 'lens', kind: 'lens', title: 'A lens that finds the colour', text: 'The wheel is drawn in code and printed in dots. The glass is one small shader. Drag it, or press to magnify.' },
 ]

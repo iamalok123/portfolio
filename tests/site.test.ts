@@ -128,10 +128,12 @@ test('demos: every step list ends in the right answer', () => {
   }
 })
 test('retry demo: waits 2, 4 and 8 minutes, and never retries a login', () => {
-  const at = (m: number) => { const s = sendAt('down', m); return [s.state, s.tries, s.next] }
+  const at = (m: number) => { const s = sendAt(['down', 'down'], m)[0]!; return [s.state, s.tries, s.next] }
   assert.deepEqual([at(0), at(2), at(6), at(13), at(14)], [['waiting', 1, 2], ['waiting', 2, 6], ['waiting', 3, 14], ['waiting', 3, 14], ['failed', 4, null]])
-  assert.equal(sendAt('login', 15).tries, 1)
-  assert.equal(sendAt('slow', 6).state, 'sent')
+  assert.equal(sendAt(['login', 'slow'], 15)[0]!.tries, 1)
+  assert.equal(sendAt(['slow'], 6)[0]!.state, 'sent')
+  // One acceptance ends the automatic tries, so nothing is posted twice.
+  assert.deepEqual(sendAt(['down', 'fine'], 15).map((s) => [s.state, s.tries]), [['failed', 1], ['sent', 1]])
 })
 test('every post and project has a cover', () => {
   const art = readFileSync('modules/covers/art.tsx', 'utf8')
