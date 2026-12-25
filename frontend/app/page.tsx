@@ -1,6 +1,5 @@
 import { BookOpen, Briefcase, ChartNoAxesColumn, FlaskConical, FolderOpen, Layers, PenLine, Sparkles, Trophy, FileText } from 'lucide-react'
 import type { Metadata } from 'next'
-import Image from 'next/image'
 import Link from 'next/link'
 import { lab } from '@/content/lab'
 import { more } from '@/content/nav'
@@ -20,6 +19,7 @@ import { Lens } from '@/modules/lens'
 import { Proof } from '@/modules/proof'
 import { Stack } from '@/modules/stack'
 import { SocialIcon } from '@/ui/brand'
+import { SureImg } from '@/ui/sure-img'
 import { Peek } from '@/ui/peek'
 import { PostRow } from '@/ui/post-row'
 import { RoleRow } from '@/ui/role-row'
@@ -48,6 +48,13 @@ function LabCard({ item }: { item: (typeof lab)[number] }) {
   )
 }
 
+const Tick = () => (
+  <svg viewBox="0 0 24 24" className="size-[0.62em] shrink-0" aria-hidden="true">
+    <path fill="#1d9bf0" d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z" />
+    <path fill="none" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" d="m8.6 12.200 2.400 2.400 4.600-4.900" />
+  </svg>
+)
+
 export default async function Home() {
   const stats = await getStats()
   const posts = getPosts().slice(0, 4)
@@ -57,20 +64,20 @@ export default async function Home() {
         <Lens className="h-[210px] sm:h-[270px]" />
         <p aria-hidden="true" className="hand absolute top-24 -right-4 hidden translate-x-full -rotate-6 text-[1.6rem] leading-none text-soft lg:block">move the glass<svg viewBox="0 0 70 40" className="mt-1 -ml-4 w-14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M64 4C58 26 34 36 8 28M18 20L7 28l11 8" /></svg></p>
       </div>
-      <div className="relative flex items-end justify-between px-1 sm:px-5">
-        <Image src="/alok.webp" width={240} height={240} preload alt="Alok Hotta" className="-mt-12 size-24 rounded-full border-4 border-page bg-black object-cover sm:-mt-14 sm:size-28" />
-        <p className="flex min-h-9 items-center gap-2 rounded-full border border-rule px-3.5 text-13 text-soft sm:text-15"><span className="size-2 rounded-full bg-live shadow-[0_0_0_3px_color-mix(in_srgb,var(--live)_22%,transparent)]" aria-hidden="true" /><span className="sm:hidden">{profile.statusShort}</span><span className="max-sm:hidden">{profile.status}</span></p>
+      <div className="relative flex items-end justify-between pl-1 sm:pl-5">
+        <SureImg src="/alok.webp" width={480} height={480} fetchPriority="high" alt="Alok Hotta" className="-mt-16 size-30 rounded-full border-4 border-page bg-[#b5b5b5] object-cover shadow-[0_0_0_1px_var(--rule)] sm:-mt-20 sm:size-36" />
+        <p className="flex min-h-9 items-center gap-2 whitespace-nowrap rounded-full border border-rule px-3.5 text-13 font-medium text-ink sm:text-15"><span className="size-2 rounded-full bg-live shadow-[0_0_0_3px_color-mix(in_srgb,var(--live)_22%,transparent)]" aria-hidden="true" /><span className="sm:hidden">{profile.statusShort}</span><span className="max-sm:hidden">{profile.status}</span></p>
       </div>
 
       <header className="mt-5">
-        <h1 className="display text-40">{profile.name}</h1>
+        <h1 className="display flex items-center gap-2.5 text-40">{profile.name}<Tick /></h1>
         <p className="mt-2 text-20 text-soft">I’m a <Roles roles={profile.roles} /></p>
-        <p className="mt-4 max-w-[58ch]">{profile.headline} {profile.now}</p>
+        <p className="mt-4 max-w-[58ch]">{profile.headline} <span className="text-soft">{profile.now}</span></p>
         <p className="mt-2 text-15 text-soft">{profile.place}<LocalTime zone={profile.timeZone} /></p>
         <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2">
           <a href={`mailto:${profile.email}`} className="btn btn-ink">Email me</a>
           <Link href="/resume" className="btn btn-line">Résumé</Link>
-          <ul className="flex sm:ml-auto">
+          <ul className="-mx-[13px] flex sm:ml-auto">
             {links.map((l) => <li key={l.id}><a href={l.href} aria-label={l.label} title={l.label} rel="me" className="grid size-11 place-items-center rounded-full text-soft transition-colors hover:bg-wash hover:text-ink"><SocialIcon id={l.id} /></a></li>)}
           </ul>
         </div>

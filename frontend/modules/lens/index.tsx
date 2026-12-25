@@ -1,6 +1,7 @@
 'use client'
 import { useEffect, useRef } from 'react'
 import { calm } from '@/lib/client'
+import { SureImg } from '@/ui/sure-img'
 import { fragment, vertex } from './shader'
 
 const FOCUS = { x: 0.72, y: 0.5 } // which part of the picture survives a narrow crop
@@ -154,7 +155,7 @@ export function Lens({ className = '' }: { className?: string }) {
       <picture>
         {/* Phones show at most 1115 of the 1440 pixels. The crop starts 234 in (72% of the rest), so it lines up with the lens. */}
         <source media="(max-width: 440px)" srcSet="/art/konark-print-phone.webp" width={1115} height={560} />
-        <img src="/art/konark-print.webp" width={1440} height={560} fetchPriority="high" draggable={false} alt="A black-and-white print of a carved stone wheel, like those at the Konark Sun Temple in Odisha, beside the sea at sunrise. A glass lens shows it in colour." className="absolute inset-0 size-full object-cover" style={{ objectPosition: `${FOCUS.x * 100}% 50%` }} />
+        <SureImg src="/art/konark-print.webp" width={1440} height={560} fetchPriority="high" draggable={false} alt="A black-and-white print of a carved stone wheel, like those at the Konark Sun Temple in Odisha, beside the sea at sunrise. A glass lens shows it in colour." className="absolute inset-0 size-full object-cover" style={{ objectPosition: `${FOCUS.x * 100}% 50%` }} />
       </picture>
       <canvas ref={canvas} aria-hidden="true" className="absolute inset-0 size-full opacity-0 transition-opacity duration-500" />
     </div>
