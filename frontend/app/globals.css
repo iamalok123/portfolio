@@ -236,6 +236,14 @@ dialog.palette[open] { animation: arrive var(--base) var(--out); }
 }
 
 /* ---- Paper copy of the résumé ---- */
+/* ---- Résumé: a white sheet in a dark frame, the same in both themes ---- */
+.resume-frame { position: relative; padding: 0 6px; overflow: hidden; border-radius: 10px; background: #1f1f1f; box-shadow: 0 0 0 1px var(--rule); }
+.resume { --page: #fff; --ink: #0a0a0a; --ink-soft: #5c5c5c; --rule: rgb(10 10 10 / 0.12); color-scheme: light; background: #fff; color: var(--ink); overflow-wrap: anywhere; }
+.resume-link { color: #1d32d6; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.resume-tool { display: grid; place-items: center; width: 44px; height: 44px; background: #3a3a3a; color: #fff; transition: background-color var(--fast); }
+.resume-tool:hover { background: #1f1f1f; }
+@media (min-width: 640px) { .resume-frame { padding-inline: 18px; } }
+
 @media print {
   @page { size: A4; margin: 13mm 15mm; }
   html, body { background: #fff !important; }
@@ -243,8 +251,8 @@ dialog.palette[open] { animation: arrive var(--base) var(--out); }
   .no-print { display: none !important; }
   .column { width: 100%; }
   .resume { font-size: 9.6pt; line-height: 1.42; padding: 0 !important; }
+  .resume-frame { padding: 0; border-radius: 0; background: none; box-shadow: none; }
   .resume section { break-inside: avoid; }
-  .resume [data-peek] { border: 0; padding: 0; }
 }
 
 /* ---- Dock ---- */

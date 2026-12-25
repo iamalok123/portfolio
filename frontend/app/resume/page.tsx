@@ -1,36 +1,33 @@
-import { Briefcase, FolderOpen, Globe, GraduationCap, Layers, Mail, MapPin, Trophy, type LucideIcon } from 'lucide-react'
+import { Download, Globe, Mail, SquareArrowOutUpRight } from 'lucide-react'
 import type { Metadata } from 'next'
-import Link from 'next/link'
 import type { ReactNode } from 'react'
-import { links, profile } from '@/content/profile'
+import { links, profile, SITE } from '@/content/profile'
 import { projects } from '@/content/projects'
 import { stack } from '@/content/stack'
 import { education, hackathons, jobs } from '@/content/work'
 import { formatNumber } from '@/lib/format'
 import { getStats } from '@/lib/stats'
-import { Sheet } from '@/modules/covers/sheet'
-import { ResumeBar } from '@/modules/resume'
-import { SocialIcon, ToolIcon, ToolRow } from '@/ui/brand'
-import { Peek } from '@/ui/peek'
+import { SocialIcon } from '@/ui/brand'
+import { PageHead } from '@/ui/section'
 
 export const revalidate = 86400
-export const metadata: Metadata = { title: 'Résumé', description: `${profile.name}: experience, projects and education on one page.`, alternates: { canonical: '/resume' } }
+export const metadata: Metadata = { title: 'Résumé', description: `${profile.name}: skills, experience, projects and education on one page.`, alternates: { canonical: '/resume' } }
 
-const parts = [{ id: 'experience', label: 'Experience' }, { id: 'projects', label: 'Projects' }, { id: 'achievements', label: 'Achievements' }, { id: 'education', label: 'Education' }, { id: 'skills', label: 'Skills' }]
+const pdf = '/alok-hotta-resume.pdf'
 
-const Block = ({ id, title, icon: Icon, children }: { id: string; title: string; icon: LucideIcon; children: ReactNode }) => (
-  <section id={id} aria-labelledby={`${id}-title`} className="mt-10 scroll-mt-24 print:mt-3.5">
-    <h2 id={`${id}-title`} className="display mb-4 flex items-center gap-2.5 border-b border-rule pb-2 text-[1.45rem] print:mb-1.5 print:pb-0.5 print:font-sans print:text-[10.5pt] print:font-semibold print:tracking-normal"><Icon size={18} strokeWidth={1.7} aria-hidden="true" className="text-soft print:hidden" />{title}</h2>
+const Block = ({ title, children }: { title: string; children: ReactNode }) => (
+  <section className="mt-6 print:mt-3">
+    <h2 className="mb-2.5 border-b border-ink pb-1 text-17 font-semibold print:mb-1.5 print:pb-0.5 print:text-[11pt]">{title}</h2>
     {children}
   </section>
 )
-const Points = ({ items }: { items: readonly string[] }) => items.length ? <ul className="mt-1.5 list-disc space-y-1 pl-4 text-soft marker:text-faint print:mt-0 print:space-y-0.5 print:text-ink">{items.map((p) => <li key={p}>{p}</li>)}</ul> : null
-/** Name and dates on one line, everything else below. */
-const Item = ({ name, note, dates, points, tools }: { name: ReactNode; note: string; dates: string; points: readonly string[]; tools?: readonly string[] }) => (
-  <div className="py-2.5 first:pt-0 last:pb-0 print:py-0.5">
-    <p className="flex items-baseline justify-between gap-4"><span><strong className="text-17 font-semibold print:text-[1em]">{name}</strong><span className="text-soft max-sm:block sm:before:content-[',_'] print:inline print:before:content-[',_']">{note}</span></span><span className="nums shrink-0 text-soft">{dates}</span></p>
+const Points = ({ items }: { items: readonly ReactNode[] }) => items.length ? <ul className="mt-1 list-disc space-y-1 pl-5 sm:pl-9 print:mt-0.5 print:space-y-0.5 print:pl-7">{items.map((p, i) => <li key={i}>{p}</li>)}</ul> : null
+/** Name on the left, dates on the right, everything else below. */
+const Item = ({ name, note, dates, points }: { name: string; note: string; dates: string; points: readonly string[] }) => (
+  <div className="not-first:mt-3.5 print:not-first:mt-2">
+    <p className="flex items-baseline justify-between gap-4 font-semibold"><span>{name}</span><span className="nums shrink-0">{dates}</span></p>
+    <p className="italic">{note}</p>
     <Points items={points} />
-    {tools && <div className="mt-2.5 print:hidden"><ToolRow names={tools} size={16} /></div>}
   </div>
 )
 
@@ -44,50 +41,50 @@ const lines: Record<string, string[]> = {
 
 export default async function Resume() {
   const { leetcode: lc, gfg } = await getStats()
-  const shown = projects.filter((p) => lines[p.slug])
-  const glance = [['Now', 'Intern at RSPL'], ['Builds', 'Full-stack AI products'], ['LeetCode', `${formatNumber(lc.rating)}, top ${Math.ceil(lc.topPercent)}%`], ['Graduates', '2027']] as const
+  const contact = [
+    { label: profile.email, href: `mailto:${profile.email}`, icon: <Mail size={14} /> },
+    ...links.filter((l) => l.id === 'linkedin' || l.id === 'github' || l.id === 'leetcode').map((l) => ({ label: l.href.replace(/^https:\/\/(www\.)?|\/$/g, ''), href: l.href, icon: <SocialIcon id={l.id} size={14} /> })),
+    { label: 'alokhotta.site', href: SITE, icon: <Globe size={14} /> },
+  ]
   return (
-    <div className="column pt-14 sm:pt-20 print:pt-0">
-      <div className="no-print">
-        <h1 className="display text-40 sm:text-[3.25rem] sm:leading-none">Résumé</h1>
-        <p className="mt-3 text-20 text-soft">The short version is right here. The full page is below.</p>
-        <dl className="my-7 grid grid-cols-2 gap-3 sm:grid-cols-4">{glance.map(([k, v]) => <div key={k} className="panel !p-4"><dt className="text-13 text-soft">{k}</dt><dd className="nums mt-0.5 text-15 leading-snug font-semibold">{v}</dd></div>)}</dl>
+    <div className="column">
+      <div className="no-print"><PageHead title="Résumé">View and download my professional résumé.</PageHead><hr className="mb-8 border-rule" /></div>
+      <div className="resume-frame">
+        <div className="no-print absolute top-3 right-3 z-10 flex sm:right-7">
+          <a href={pdf} download aria-label="Download the PDF" title="Download the PDF" className="resume-tool"><Download size={18} aria-hidden="true" /></a>
+          <a href={pdf} target="_blank" rel="noopener" aria-label="Open the PDF in a new tab" title="Open the PDF in a new tab" className="resume-tool"><SquareArrowOutUpRight size={18} aria-hidden="true" /></a>
+        </div>
+        <article className="resume px-5 pt-16 pb-8 text-15 sm:px-9 sm:pt-9 sm:pb-10">
+          <header className="text-center">
+            <p className="display text-40 print:text-[24pt]">{profile.name}</p>
+            <p className="mt-1.5 print:mt-0.5">{profile.place}</p>
+            <ul className="mt-1.5 flex flex-wrap justify-center gap-x-4 print:mt-0.5 print:gap-x-3">
+              {contact.map((c) => <li key={c.href}><a className="inline-flex min-h-8 items-center gap-1.5 print:min-h-0" href={c.href}><span aria-hidden="true">{c.icon}</span><span className="underline underline-offset-4">{c.label}</span></a></li>)}
+            </ul>
+          </header>
+          <Block title="Technical skills">
+            <ul className="space-y-0.5 sm:pl-4 print:space-y-0 print:pl-3">{stack.map((s) => <li key={s.group}><strong className="font-semibold">{s.group}:</strong> {s.items.join(', ')}</li>)}</ul>
+          </Block>
+          <Block title="Experience">{jobs.map((r) => <Item key={r.org} name={r.org} note={r.title} dates={r.dates} points={r.points} />)}</Block>
+          {/* Full addresses, because the PDF is printed from this page. */}
+          <Block title="Projects">
+            {projects.filter((p) => lines[p.slug]).map((p) => (
+              <div key={p.slug} className="not-first:mt-3.5 print:not-first:mt-2">
+                <p className="flex items-baseline justify-between gap-4"><span><a className="resume-link" href={`${SITE}/projects/${p.slug}`}>{p.name}</a><span aria-hidden="true"> | </span>{p.tools.slice(0, 6).join(', ')}</span><span className="nums shrink-0 font-semibold">{p.year}</span></p>
+                <Points items={lines[p.slug] ?? []} />
+              </div>
+            ))}
+          </Block>
+          <Block title="Achievements">
+            <Points items={[
+              <><strong className="font-semibold">LeetCode {lc.badge}</strong>: rating {formatNumber(lc.rating)}, top {Math.ceil(lc.topPercent)}%, {formatNumber(lc.solved)} problems solved.</>,
+              <><strong className="font-semibold">First in college on GeeksforGeeks</strong>: {formatNumber(gfg.solved)} problems solved.</>,
+              ...hackathons.map((h) => <><strong className="font-semibold">{h.org}</strong> ({h.dates}): {h.title.charAt(0).toLowerCase() + h.title.slice(1)}.</>),
+            ]} />
+          </Block>
+          <Block title="Education"><Item name={education.org} note={education.title} dates={education.dates} points={education.points} /></Block>
+        </article>
       </div>
-      <ResumeBar parts={parts} />
-      <article className="resume rounded-[18px] border border-rule bg-card p-6 text-15 shadow-[0_30px_60px_-40px_rgb(0_0_0/0.4)] sm:p-11 print:rounded-none print:border-0 print:shadow-none">
-        <header>
-          <p className="display text-[2.2rem] leading-tight print:text-[22pt]">{profile.name}</p>
-          <p className="mt-1 text-soft">{profile.role}<span className="mx-2 text-faint" aria-hidden="true">·</span><MapPin size={14} aria-hidden="true" className="mr-1 inline -translate-y-px print:hidden" />{profile.place}</p>
-          <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 print:mt-1">
-            <a className="link inline-flex items-center gap-1.5 py-1 print:py-0" href={`mailto:${profile.email}`}><Mail size={14} aria-hidden="true" className="print:hidden" />{profile.email}</a>
-            <a className="link inline-flex items-center gap-1.5 py-1 print:py-0" href="https://www.alokhotta.site"><Globe size={14} aria-hidden="true" className="print:hidden" />alokhotta.site</a>
-            {links.filter((l) => l.id !== 'x').map((l) => <a key={l.id} className="link inline-flex items-center gap-1.5 py-1 print:py-0" href={l.href}><span className="print:hidden"><SocialIcon id={l.id} size={14} /></span>{l.label}</a>)}
-          </p>
-        </header>
-        <Block id="experience" title="Experience" icon={Briefcase}>{jobs.map((r) => <Item key={r.org} name={r.org} note={r.title} dates={r.dates} points={r.points} tools={r.tools} />)}</Block>
-        <Block id="projects" title="Projects" icon={FolderOpen}>
-          <Peek items={Object.fromEntries(shown.map((p) => [p.slug, <Sheet key={p.slug} slug={p.slug} />]))}>
-            {shown.map((p) => <div key={p.slug} data-peek={p.slug} className="border-rule not-first:border-t not-first:pt-3 not-last:pb-3"><Item name={<Link className="link" href={`/projects/${p.slug}`}>{p.name}</Link>} note={p.line.replace(/\.$/, '')} dates={p.year} points={lines[p.slug] ?? []} tools={p.tools.slice(0, 6)} /><p className="hidden pl-4 print:block">Built with {p.tools.slice(0, 5).join(', ')}.</p></div>)}
-          </Peek>
-        </Block>
-        <Block id="achievements" title="Achievements" icon={Trophy}>
-          <ul className="list-disc space-y-1.5 pl-4 text-soft marker:text-faint print:space-y-0 print:text-ink [&_strong]:font-semibold [&_strong]:text-ink">
-            <li className="nums"><strong>LeetCode {lc.badge}</strong>: rating {formatNumber(lc.rating)}, top {Math.ceil(lc.topPercent)}%, {formatNumber(lc.solved)} problems solved.</li>
-            <li className="nums"><strong>First in college on GeeksforGeeks</strong>: {formatNumber(gfg.solved)} problems solved.</li>
-            {hackathons.map((h) => <li key={h.org}><strong>{h.org}</strong> ({h.dates}): {h.title.charAt(0).toLowerCase() + h.title.slice(1)}.</li>)}
-          </ul>
-        </Block>
-        <Block id="education" title="Education" icon={GraduationCap}><Item name={education.org} note={education.title} dates={education.dates} points={education.points} /></Block>
-        <Block id="skills" title="Skills" icon={Layers}>
-          <dl className="space-y-3 print:space-y-0">{stack.map((s) => (
-            <div key={s.group} className="grid gap-x-5 gap-y-1.5 sm:grid-cols-[6.5rem_1fr] print:flex print:gap-2">
-              <dt className="font-semibold">{s.group}</dt>
-              <dd><ul className="flex flex-wrap gap-x-4 gap-y-1.5 print:gap-x-0">{s.items.map((n, i) => <li key={n} className="inline-flex items-center gap-1.5"><span className="print:hidden"><ToolIcon name={n} size={15} /></span><span>{n}{i < s.items.length - 1 && <span className="hidden print:inline">,&nbsp;</span>}</span></li>)}</ul></dd>
-            </div>
-          ))}</dl>
-        </Block>
-      </article>
-      <p className="no-print mt-5 text-center text-15 text-soft">Hiring? <a className="link text-ink" href={`mailto:${profile.email}`}>Write to me</a> or <a className="link text-ink" href={profile.booking}>book a call</a>.</p>
     </div>
   )
 }
