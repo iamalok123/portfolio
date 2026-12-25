@@ -28,6 +28,7 @@ Before pushing: `npm run lint && npm run typecheck && npm test && npm run build`
 | Résumé PDF | it is made from `/resume`: with the site running, `npm run resume:pdf` |
 | Pets (a random one each visit) | `modules/pet/pets.ts`, pictures and credits in `public/pets/` |
 | Footer | `ui/footer.tsx`; what rises at the bottom is in `modules/world` (colours, tilt and speed), its maps are drawn by `scripts/worlds.py` |
+| Lab sliders and switches | `ui/glass-controls.tsx` (liquid glass, with plain ones where it can’t run) |
 | Contact page | `app/contact/page.tsx`; the form is in `modules/contact`, its liquid glass in `modules/contact/glass.tsx`, tints in `app/globals.css` (`--contact-tint`) |
 | Hero picture | `scripts/make-art.mjs` |
 
