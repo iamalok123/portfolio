@@ -2,7 +2,7 @@ import Lenis from '@studio-freight/lenis'
 import { AnimatePresence } from 'framer-motion'
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { Toaster } from 'react-hot-toast'
-import { Route, Routes, useLocation } from 'react-router-dom'
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { Footer } from './components/layout/Footer'
 import { Navbar } from './components/layout/Navbar'
 import { BouncingDots } from './components/ui/BouncingDots'
@@ -14,7 +14,6 @@ import { STATIC_PROJECTS } from './data/projects'
 import type { Project } from './types'
 
 const Home = lazy(() => import('./pages/Home').then((module) => ({ default: module.Home })))
-const AIHome = lazy(() => import('./pages/AIHome').then((module) => ({ default: module.AIHome })))
 const Blog = lazy(() => import('./pages/Blog').then((module) => ({ default: module.Blog })))
 const BlogPost = lazy(() =>
   import('./pages/BlogPost').then((module) => ({ default: module.BlogPost })),
@@ -140,7 +139,7 @@ function App() {
       <ScrollProgressBar />
 
       <div className="min-h-svh bg-bg text-foreground">
-        <div data-swarm-ignore="">
+        <div>
           <Toaster
             position="bottom-right"
             toastOptions={{
@@ -162,9 +161,7 @@ function App() {
           <Suspense fallback={<RouteFallback />}>
             <Routes location={location} key={location.pathname}>
               <Route path="/" element={<Home />} />
-              <Route path="/ai" element={<AIHome />} />
-              <Route path="/AI" element={<AIHome />} />
-              <Route path="/Ai" element={<AIHome />} />
+              <Route path="/ai" element={<Navigate to="/" replace />} />
               <Route path="/blog" element={<Blog />} />
               <Route path="/blogs" element={<Blog />} />
               <Route path="/blog/:slug" element={<BlogPost />} />
@@ -177,7 +174,7 @@ function App() {
           </Suspense>
         </AnimatePresence>
         <Footer />
-        <div data-swarm-ignore="">
+        <div>
           <CommandPalette
             isOpen={isCommandOpen}
             onClose={() => setIsCommandOpen(false)}
