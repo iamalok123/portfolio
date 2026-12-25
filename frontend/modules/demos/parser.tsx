@@ -1,6 +1,7 @@
 'use client'
 import { useState, type CSSProperties } from 'react'
 import { repairJson } from '@/lib/repair-json'
+import { Slider } from '@/ui/glass-controls'
 import { Frame } from './frame'
 
 const REPLY = `{"files":[
@@ -19,8 +20,8 @@ export function ParserDemo({ pop }: { pop: string }) {
   const fixed = repairJson(partial)
   return (
     <Frame label="Demo: repairing a reply that stops early">
-      <label htmlFor="cut" className="text-15 font-medium">Drag to choose where the model stops</label>
-      <input id="cut" type="range" min={1} max={REPLY.length} value={cut} onChange={(e) => setCut(Number(e.target.value))} aria-valuetext={`${cut} of ${REPLY.length} characters`} className="range mt-3 w-full" />
+      <p className="text-15 font-medium">Drag to choose where the model stops</p>
+      <Slider label="Where the model stops" min={1} max={REPLY.length} value={cut} onChange={setCut} text={`${cut} of ${REPLY.length} characters`} className="mt-3 w-full" />
       <div className="mt-5 grid gap-6 sm:grid-cols-[1.35fr_1fr]" style={{ '--pop': pop } as CSSProperties}>
         <pre className="cover min-h-52 p-4 font-mono text-13 leading-relaxed whitespace-pre-wrap [overflow-wrap:anywhere]">{fixed.text}<mark className="rounded-sm bg-[var(--pop)] px-0.5 text-black">{fixed.closed}</mark><span className="opacity-30 line-through">{partial.slice(fixed.text.length)}</span></pre>
         <div className="text-15" aria-live="polite">

@@ -1,6 +1,7 @@
 'use client'
 import { useState, type CSSProperties } from 'react'
 import { careScore, type CareInput } from '@/lib/care-score'
+import { Toggle } from '@/ui/glass-controls'
 import { Frame } from './frame'
 
 const NETWORK: { value: CareInput['network']; label: string }[] = [
@@ -25,9 +26,7 @@ export function ScoringDemo({ pop }: { pop: string }) {
             {NETWORK.map((n) => <option key={n.value} value={n.value}>{n.label}</option>)}
           </select>
           {CHECKS.map((c) => (
-            <label key={c.key} className="flex min-h-11 cursor-pointer items-center gap-3 text-15">
-              <input type="checkbox" checked={input[c.key]} onChange={(e) => setInput({ ...input, [c.key]: e.target.checked })} className="size-5 accent-[var(--ink)]" />{c.label}
-            </label>
+            <Toggle key={c.key} label={c.label} checked={input[c.key]} onChange={(on) => setInput({ ...input, [c.key]: on })} />
           ))}
         </div>
         <div>

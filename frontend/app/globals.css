@@ -343,6 +343,16 @@ dialog.palette[open] { animation: arrive var(--base) var(--out); }
 @keyframes dock-look { 25% { transform: translate(2px, -2px); } 50% { transform: translate(-2px, -1px); } 75% { transform: translate(-1px, 1.5px); } }
 @media (max-width: 379px) { .dock { gap: 4px; padding: 5px; } .dock-item { width: 38px; } .dock-rule { margin-inline: 1px; } }
 
+/* ---- Glass sliders and switches: ui/glass-controls.tsx ---- */
+.glass-slider, .glass-switch { --lg-focus-ring: 2px solid var(--ink); }
+.glass-slider { --lg-slider-height: 28px; --lg-slider-fill: var(--ink); --lg-slider-track: color-mix(in srgb, var(--ink) 18%, transparent); cursor: grab; }
+.glass-slider:active { cursor: grabbing; }
+.glass-slider > [data-lg-thumb] { box-shadow: 0 0 0 1px rgb(0 0 0 / 0.3), 0 2px 7px rgb(0 0 0 / 0.24); }
+.glass-switch { --lg-switch-height: 24px; --lg-switch-on: var(--easy); cursor: pointer; }
+/* The same switch without glass. */
+.plain-switch { appearance: none; flex: none; width: 54px; height: 24px; border-radius: 999px; background: radial-gradient(circle, #fff 9.5px, transparent 10px) -15px 0 / 100% 100% no-repeat color-mix(in srgb, var(--ink) 30%, transparent); cursor: pointer; transition: background-position var(--base) var(--out), background-color var(--base); }
+.plain-switch:checked { background-position: 15px 0; background-color: var(--easy); }
+
 /* ---- Sliders ---- */
 .range { appearance: none; height: 28px; background: transparent; cursor: grab; }
 .range:active { cursor: grabbing; }

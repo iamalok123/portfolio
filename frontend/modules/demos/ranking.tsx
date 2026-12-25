@@ -1,6 +1,7 @@
 'use client'
 import { useMemo, useState, type CSSProperties } from 'react'
 import { combine, keywordScore } from '@/lib/rank'
+import { Slider } from '@/ui/glass-controls'
 import { Frame } from './frame'
 
 const NOTES = [
@@ -38,8 +39,8 @@ export function RankingDemo({ pop }: { pop: string }) {
           ))}
         </div>
       </fieldset>
-      <label htmlFor="weight" className="nums mt-6 flex justify-between text-15 font-medium"><span>Words {Math.round((1 - weight) * 100)}%</span><span>Meaning {Math.round(weight * 100)}%</span></label>
-      <input id="weight" type="range" min={0} max={1} step={0.05} value={weight} onChange={(e) => setWeight(Number(e.target.value))} aria-label="Balance between words and meaning" aria-valuetext={`${Math.round(weight * 100)}% meaning`} className="range mt-2 w-full" />
+      <p className="nums mt-6 flex justify-between text-15 font-medium"><span>Words {Math.round((1 - weight) * 100)}%</span><span>Meaning {Math.round(weight * 100)}%</span></p>
+      <Slider label="Balance between words and meaning" max={1} step={0.05} value={weight} onChange={setWeight} text={`${Math.round(weight * 100)}% meaning`} className="mt-2 w-full" />
       <ol className="mt-5" style={{ '--pop': pop } as CSSProperties}>
         {ranked.map((r, i) => (
           <li key={r.page} className="grid grid-cols-[1fr_auto] gap-x-5 border-t border-rule py-3.5 text-15">
