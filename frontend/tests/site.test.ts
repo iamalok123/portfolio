@@ -83,7 +83,7 @@ test('posts: valid front matter, one language per code block, unpublished post s
   }
 })
 test('files the pages depend on exist', () => {
-  for (const f of ['public/art/konark-print.png', 'public/art/konark-print.webp', 'public/art/konark-print-phone.webp', 'public/art/konark-colour.webp', 'public/alok.webp', 'public/alok-hotta-resume.pdf', 'app/apple-icon.png']) assert.ok(existsSync(f), f)
+  for (const f of ['public/art/konark-print.png', 'public/art/konark-print.webp', 'public/art/konark-print-phone.webp', 'public/art/konark-colour.webp', 'public/art/konark-soft.webp', 'public/alok.webp', 'public/alok-hotta-resume.pdf', 'app/apple-icon.png']) assert.ok(existsSync(f), f)
 })
 test('demos: every step list ends in the right answer', () => {
   for (const n of [4, 5, 6, 8]) {
