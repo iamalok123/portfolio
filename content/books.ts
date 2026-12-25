@@ -1,6 +1,21 @@
-// A reading list, tied to what is on this site. Swap in your own; "for" explains why each is here.
+// The first two shelves are Alok's own. The rest is tied to what is on this site; "for" says why each is here.
 export type Book = { title: string; by: string; why: string; for?: { label: string; href: string }; href?: string; cover: { bg: string; ink: string; mark: 'waves' | 'rings' | 'grid' | 'tree' | 'bars' | 'dots' | 'slash' | 'sun' } }
 export const shelves: { name: string; note: string; books: Book[] }[] = [
+  {
+    name: 'Read', note: 'Mostly self-help, business and novels.',
+    books: [
+      { title: 'Reverend Insanity', by: 'Gu Zhen Ren', why: 'A Chinese web novel whose hero is really the villain.', cover: { bg: '#7a1220', ink: '#ffd9a0', mark: 'rings' } },
+      { title: 'The Almanack of Naval Ravikant', by: 'Eric Jorgenson', why: 'Naval’s thoughts on wealth and happiness, collected.', cover: { bg: '#f1efe8', ink: '#14304f', mark: 'waves' } },
+      { title: 'The 48 Laws of Power', by: 'Robert Greene', why: 'Power, told through people who won and lost it.', cover: { bg: '#d9481c', ink: '#fff', mark: 'grid' } },
+    ],
+  },
+  {
+    name: 'Next', note: 'On my list, not read yet.',
+    books: [
+      { title: 'Psycho-Cybernetics', by: 'Maxwell Maltz', why: 'On how the picture you have of yourself steers what you do.', cover: { bg: '#12324a', ink: '#8fe3ff', mark: 'dots' } },
+      { title: 'Fear Not, Be Strong', by: 'Swami Tathagatananda', why: 'Vivekananda’s message of strength and fearlessness.', cover: { bg: '#f08a1d', ink: '#2a1200', mark: 'sun' } },
+    ],
+  },
   {
     name: 'Papers I have written about', note: 'Read, and explained in my own words.',
     books: [

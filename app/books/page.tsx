@@ -3,7 +3,7 @@ import { shelves } from '@/content/books'
 import { BookItem } from '@/modules/shelf'
 import { PageHead } from '@/ui/section'
 
-const about = 'A reading list, matched to the things I build.'
+const about = 'What I have read, what is next, and books matched to the things I build.'
 export const metadata: Metadata = { title: 'Books', description: about, alternates: { canonical: '/books' } }
 
 export default function Books() {

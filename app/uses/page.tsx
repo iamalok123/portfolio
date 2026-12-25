@@ -5,7 +5,7 @@ import { Tabs } from '@/modules/uses'
 import { Prose } from '@/ui/prose'
 import { PageHead } from '@/ui/section'
 
-const about = 'The laptop, editor and terminal behind everything here.'
+const about = 'The laptop, phone, editor and terminal behind everything here.'
 export const metadata: Metadata = { title: 'Uses', description: about, alternates: { canonical: '/uses' } }
 
 const List = ({ items }: { items: Tool[] }) => (

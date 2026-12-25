@@ -15,8 +15,11 @@ export const jobs: Role[] = [
     title: 'Software Engineer Intern',
     dates: 'Dec 2026 – Present',
     current: true,
-    // Add points once you know what can be said publicly.
-    points: [],
+    tools: ['MongoDB', 'Express', 'React', 'Node.js', 'FastAPI', 'Docker', 'Redis', 'Nginx'],
+    points: [
+      'Worked on an internal OCR tool that reads text out of documents.',
+      'Worked on a web crawler that collects government and private tenders, in India and abroad, and filters them by country and Indian state.',
+    ],
   },
   {
     org: 'Freelance',

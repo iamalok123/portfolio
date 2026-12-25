@@ -1,4 +1,4 @@
-// Everything on /uses. Read from my laptop on 25 December 2026.
+// Everything on /uses. The laptop's parts were read from it on 25 December 2026.
 export type Tool = { name: string; text: string }
 export const desk: Tool[] = [
   { name: 'Lenovo IdeaPad Gaming 3', text: 'The one laptop everything on this site was built on.' },
@@ -6,6 +6,8 @@ export const desk: Tool[] = [
   { name: '8 GB of memory', text: 'Enough for an editor, a dev server and a browser, if you close tabs.' },
   { name: 'NVIDIA GTX 1650', text: 'Runs the small shaders in the lab.' },
   { name: '512 GB solid-state drive', text: 'Most of it is node_modules.' },
+  { name: 'Nothing Phone (3a) Lite', text: 'My phone.' },
+  { name: 'OnePlus Buds 3', text: 'My earbuds.' },
 ]
 export const editor: Tool[] = [
   { name: 'Visual Studio Code', text: 'For everything, from C++ to TypeScript.' },
