@@ -44,9 +44,9 @@
   --live: #0a7a3d;
   --cell-0: #ebedf0; --cell-1: #9be9a8; --cell-2: #40c463; --cell-3: #30a14e; --cell-4: #216e39;
   --card: #fff; --easy: #16a34a; --medium: #f59e0b; --hard: #ef4444;
-  --fast: 140ms;
-  --base: 240ms;
-  --slow: 420ms;
+  --fast: 90ms;
+  --base: 160ms;
+  --slow: 280ms;
   --out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 .dark {
@@ -318,7 +318,7 @@ dialog.palette[open] { animation: arrive var(--base) var(--out); }
 
 /* ---- Moving between pages ---- */
 ::view-transition-group(.morph) { animation-duration: var(--slow); animation-timing-function: var(--out); }
-::view-transition-old(root), ::view-transition-new(root) { animation-duration: 180ms; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 80ms; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }

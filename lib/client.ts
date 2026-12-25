@@ -4,6 +4,14 @@ export const openSearch = () => window.dispatchEvent(new Event('search:open'))
 export const openFile = (href: string) => window.open(href, '_self')
 export const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
+/** Runs something once, when an element is on screen or about to be. Returns a way to stop waiting. */
+export function whenNear(el: Element | null, run: () => void) {
+  if (!el) return () => {}
+  const watch = new IntersectionObserver((seen) => { if (seen.some((e) => e.isIntersecting)) { watch.disconnect(); run() } }, { rootMargin: '300px' })
+  watch.observe(el)
+  return () => watch.disconnect()
+}
+
 export function toggleTheme(from?: { x: number; y: number }) {
   const root = document.documentElement
   const swap = () => {

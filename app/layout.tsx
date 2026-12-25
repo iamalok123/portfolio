@@ -7,6 +7,7 @@ import { Dock } from '@/modules/dock'
 import { PaletteHost } from '@/modules/palette'
 import { Pet } from '@/modules/pet'
 import { Quote } from '@/modules/quote'
+import { Warm } from '@/modules/warm'
 import { Footer } from '@/ui/footer'
 import './globals.css'
 
@@ -49,6 +50,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <Dock />
         <Pet />
         <PaletteHost />
+        <Warm />
         {process.env.VERCEL_ENV === 'production' && (
           <>
             <Script src={`https://www.googletagmanager.com/gtag/js?id=${profile.analytics}`} strategy="lazyOnload" />

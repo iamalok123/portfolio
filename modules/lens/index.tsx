@@ -1,6 +1,6 @@
 'use client'
 import { useEffect, useRef } from 'react'
-import { calm } from '@/lib/client'
+import { calm, whenNear } from '@/lib/client'
 import { SureImg } from '@/ui/sure-img'
 import { fragment, vertex } from './shader'
 
@@ -121,7 +121,8 @@ export function Lens({ className = '' }: { className?: string }) {
         wake()
       }).catch(() => { /* the print stays as it is */ })
     }
-    const idle = typeof requestIdleCallback === 'function' ? requestIdleCallback(load, { timeout: 1500 }) : window.setTimeout(load, 400)
+    let idle = 0
+    const unwatch = whenNear(box, () => { idle = typeof requestIdleCallback === 'function' ? requestIdleCallback(load, { timeout: 1500 }) : window.setTimeout(load, 400) })
 
     const seen = new IntersectionObserver(([entry]) => { visible = Boolean(entry?.isIntersecting); if (visible) wake() })
     const sized = new ResizeObserver(wake)
@@ -136,7 +137,8 @@ export function Lens({ className = '' }: { className?: string }) {
     addEventListener('pointercancel', up)
     return () => {
       cancelled = true
-      if (typeof cancelIdleCallback === 'function') cancelIdleCallback(idle as number); else clearTimeout(idle)
+      unwatch()
+      if (typeof cancelIdleCallback === 'function') cancelIdleCallback(idle); else clearTimeout(idle)
       cancelAnimationFrame(raf)
       seen.disconnect()
       sized.disconnect()
