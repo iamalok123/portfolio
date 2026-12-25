@@ -7,7 +7,6 @@ import { fileURLToPath } from 'node:url'
 import { connectDB, isDBConnected } from './config/db.js'
 import blogRoutes from './routes/blog.js'
 import projectRoutes from './routes/project.js'
-import contactRoutes from './routes/contact.js'
 import { errorHandler } from './middleware/errorHandler.js'
 
 const app = express()
@@ -24,14 +23,12 @@ const allowedOrigins = (process.env.CLIENT_URL ?? 'http://localhost:5173')
   .filter(Boolean)
 
 const localhostPattern = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i
-const vercelPortfolioPreviewPattern = /^https:\/\/portfolio-[a-z0-9-]+\.vercel\.app$/i
 
 function isAllowedOrigin(origin: string): boolean {
   const normalizedOrigin = origin.replace(/\/$/, '')
   return (
     allowedOrigins.includes(normalizedOrigin) ||
-    localhostPattern.test(normalizedOrigin) ||
-    vercelPortfolioPreviewPattern.test(normalizedOrigin)
+    (!process.env.VERCEL && localhostPattern.test(normalizedOrigin))
   )
 }
 
@@ -41,18 +38,12 @@ app.use(
       if (!origin || isAllowedOrigin(origin)) {
         callback(null, true)
       } else {
-        callback(new Error(`CORS: Origin ${origin} not allowed`))
+        callback(null, false) // no CORS headers, so the browser keeps the answer from that page
       }
     },
-    methods: ['GET', 'POST', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'Authorization'],
-    credentials: true,
+    methods: ['GET'],
   }),
 )
-
-// ─── Body parsing ─────────────────────────────────────────────────────────────
-app.use(express.json({ limit: '1mb' }))
-app.use(express.urlencoded({ extended: true, limit: '1mb' }))
 
 // ─── Seeded media assets ─────────────────────────────────────────────────────
 app.use(
@@ -76,7 +67,6 @@ app.get('/', (_req, res) => {
       health: '/health',
       blogs: '/api/blogs',
       projects: '/api/projects',
-      contact: '/api/contact',
     },
   })
 })
@@ -92,7 +82,12 @@ app.get(['/favicon.ico', '/favicon.png'], (_req, res) => {
 // ─── API Routes ───────────────────────────────────────────────────────────────
 app.use('/api/blogs', blogRoutes)
 app.use('/api/projects', projectRoutes)
-app.use('/api/contact', contactRoutes)
+
+// This API only reads now. Messages and read counts moved to the site itself, which limits them.
+// Left open here, they were a second way to the same inbox and database without those limits.
+app.post(['/api/contact', '/api/blogs/:slug/view'], (_req, res) => {
+  res.status(410).json({ success: false, message: 'This moved to https://www.alokhotta.site/contact' })
+})
 
 // ─── 404 Handler ─────────────────────────────────────────────────────────────
 app.use((_req, res) => {
