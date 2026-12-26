@@ -18,6 +18,7 @@ import { checkPost, parsePost } from '../lib/post-format.ts'
 import { frames, H, W, COLOURS } from '../modules/pet/sprites.ts'
 import { pets, pickPet } from '../modules/pet/pets.ts'
 import { posterFrom, posterUrl } from '../lib/posters.ts'
+import { lab, pieceFor, pieces } from '../content/lab.ts'
 import { pickWorld, worlds } from '../modules/world/worlds.ts'
 
 const REPLY = '{"files":[{"path":"a.jsx","code":"return \\"hi\\""},{"path":"b.jsx","code":"x [1] {"}]}'
@@ -245,4 +246,10 @@ test('a poster is used only when it belongs to the right film', () => {
   const answer = { title: 'Inception', release_date: '2010-07-15', poster_path: '/abc123.jpg' }
   assert.equal(posterUrl(posterFrom(film, answer)!), 'https://image.tmdb.org/t/p/w780/abc123.jpg')
   for (const wrong of [{ ...answer, title: 'Another film' }, { ...answer, release_date: '1999-01-01' }, { ...answer, poster_path: null }, { ...answer, poster_path: '/../x.jpg' }, {}, null]) assert.equal(posterFrom(film, wrong), undefined)
+})
+
+test('lab: every address is used once, and every project shows a component that exists', () => {
+  const ids = [...lab.map((x) => x.id), ...pieces.map((x) => x.kind)]
+  assert.equal(new Set(ids).size, ids.length)
+  for (const kind of Object.values(pieceFor)) assert.ok(pieces.some((x) => x.kind === kind))
 })
