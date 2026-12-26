@@ -29,7 +29,7 @@ export function PostList({ posts, covers }: { posts: PostItem[]; covers: Record<
           <button key={t} type="button" aria-pressed={t === tag} onClick={() => pick(t)} className={`chip ${t === tag ? 'chip-on' : ''}`}>{t || 'All'}<span className="chip-count nums">{n}</span></button>
         ))}
       </div>
-      <Peek items={covers}><ul className="step-back">{shown.map((p) => <PostRow key={p.slug} post={p} />)}</ul></Peek>
+      <Peek items={covers}><ul className="step-back ruled ruled-rows">{shown.map((p) => <PostRow key={p.slug} post={p} />)}</ul></Peek>
       <p role="status" className="sr-only">{shown.length} posts</p>
     </>
   )
