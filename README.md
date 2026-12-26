@@ -29,7 +29,7 @@ Before pushing: `npm run lint && npm run typecheck && npm test && npm run build`
 | Quotes (a new random one every 10 hours, by itself) | `content/quotes.ts` |
 | Lab demos | `content/lab.ts` lists them, `modules/demos/` holds them |
 | Explained solutions | `content/solutions.ts`, then `npm run test:solutions` (needs `g++`) |
-| Résumé PDF | it is made from `/resume`: with the site running, `npm run resume:pdf` |
+| Résumé | replace `public/alok-hotta-resume.pdf`, then `npm run resume` to redraw the picture on `/resume` |
 | Pets (a random one each visit) | `modules/pet/pets.ts`, pictures and credits in `public/pets/` |
 | Footer | `ui/footer.tsx`; what rises at the bottom is in `modules/world` (colours, tilt and speed), its maps are drawn by `scripts/worlds.py` |
 | Lab sliders and switches | `ui/glass-controls.tsx` (liquid glass, with plain ones where it can’t run) |

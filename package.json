@@ -13,7 +13,7 @@
     "post:check": "node scripts/check-posts.ts",
     "stats": "node scripts/refresh-stats.ts",
     "posters": "node --env-file=.env scripts/refresh-posters.ts",
-    "resume:pdf": "node scripts/resume-pdf.mjs",
+    "resume": "node scripts/resume-picture.mjs",
     "test:solutions": "node scripts/check-solutions.mjs"
   },
   "dependencies": {
