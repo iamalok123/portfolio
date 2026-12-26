@@ -4,7 +4,7 @@ import type { CSSProperties } from 'react'
 import { repairJson } from '@/lib/repair-json'
 import { Controls } from './controls'
 import { Frame } from './frame'
-import { usePlayer } from './player'
+import { usePlayer } from '@/lib/player'
 
 const REPLY = `{"files":[
   {"path":"src/App.jsx",

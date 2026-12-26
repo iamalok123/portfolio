@@ -2,6 +2,8 @@
 import { useState, type CSSProperties } from 'react'
 import { careScore, type CareInput } from '@/lib/care-score'
 import { Toggle } from '@/ui/glass-controls'
+import { Ring } from '@/ui/ring'
+import { Roll } from '@/ui/roll'
 import { Frame } from './frame'
 
 const NETWORK: { value: CareInput['network']; label: string }[] = [
@@ -30,7 +32,7 @@ export function ScoringDemo({ pop }: { pop: string }) {
           ))}
         </div>
         <div>
-          <p className="nums display text-40" aria-live="polite">{total}<span className="text-20 text-soft"> of 100</span></p>
+          <div className="flex items-center gap-4"><Ring part={total / 100} size={64}><span aria-hidden="true" className="nums text-15 font-semibold">{total}</span></Ring><p className="display text-40" role="status"><Roll value={total} /><span className="text-20 text-soft"> of 100</span></p></div>
           <ul className="mt-3 space-y-3">
             {parts.map((p) => (
               <li key={p.label} className="text-13">

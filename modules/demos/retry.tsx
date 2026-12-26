@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { sendAt, type Send, type Weather } from '@/lib/steps'
 import { Controls } from './controls'
 import { Frame } from './frame'
-import { usePlayer } from './player'
+import { usePlayer } from '@/lib/player'
 
 const NAMES = ['X', 'LinkedIn', 'Instagram', 'Facebook', 'YouTube']
 const START: Weather[] = ['slow', 'slow', 'down', 'slow', 'login']
@@ -14,16 +14,6 @@ const look: Record<Send['state'], { tone: string; icon: typeof Check }> = {
 }
 const say = (s: Send) => ({ sent: s.tries > 1 ? `Sent on try ${s.tries}` : 'Sent', waiting: `Try ${s.tries} failed. Next at minute ${s.next}`, failed: s.tries > 3 ? `Gave up after ${s.tries} tries` : 'Failed. Waits for you to press Retry', login: 'Disconnected. Needs a new sign-in' })[s.state]
 const Dot = ({ s }: { s: Send }) => { const { tone, icon: Icon } = look[s.state]; return <span className={`grid size-7 shrink-0 place-items-center rounded-full transition-colors duration-300 ${tone}`}><Icon size={15} strokeWidth={2.4} aria-hidden="true" /></span> }
-
-export function RetryMini() {
-  const { box, ...p } = usePlayer(16, { ms: 420, auto: true, loop: true })
-  return (
-    <div ref={box} className="w-full rounded-xl border border-rule bg-page p-4 text-15">
-      <p className="nums mb-2.5 flex justify-between text-13 text-soft"><span>Scheduled post</span><span>02:{String(p.at).padStart(2, '0')}</span></p>
-      <ul className="space-y-1.5">{sendAt(START, p.at).slice(0, 4).map((s, i) => <li key={NAMES[i]} className="flex items-center gap-2.5"><Dot s={s} /><span>{NAMES[i]}</span></li>)}</ul>
-    </div>
-  )
-}
 
 export function RetryDemo() {
   const [weather, setWeather] = useState(START)

@@ -1,36 +1,13 @@
 'use client'
 import { Shuffle } from 'lucide-react'
 import { useMemo, useState } from 'react'
-import { windowSteps, type WindowStep } from '@/lib/steps'
+import { windowSteps } from '@/lib/steps'
+import { Bars } from '@/ui/bars'
 import { Controls } from './controls'
 import { Frame } from './frame'
-import { usePlayer } from './player'
+import { usePlayer } from '@/lib/player'
 
 const START = [4, 2, 7, 1, 3, 9, 5, 6, 2, 8]
-
-function Bars({ a, k, step, small }: { a: number[]; k: number; step: WindowStep; small?: boolean }) {
-  const top = step.queue[0]
-  return (
-    <div aria-hidden="true" className={`flex items-end gap-1.5 ${small ? 'h-32' : 'h-44'}`}>
-      {a.map((v, i) => {
-        const inside = i <= step.i && i > step.i - k
-        const tone = i === top && step.i >= k - 1 ? 'bg-easy' : step.dropped.includes(i) ? 'bg-hard' : step.queue.includes(i) ? 'bg-[#3d7bff]' : 'bg-ink/15'
-        return (
-          <span key={i} className={`flex h-full flex-1 flex-col justify-end rounded-lg p-1 transition-colors duration-200 ${inside ? 'bg-wash' : ''}`}>
-            {!small && <span className="nums mb-1 text-center text-13">{v}</span>}
-            <span className={`block rounded-[5px] transition-colors duration-200 ${tone}`} style={{ height: `${v * (small ? 9.5 : 8.4)}%` }} />
-          </span>
-        )
-      })}
-    </div>
-  )
-}
-
-export function WindowMini() {
-  const steps = useMemo(() => windowSteps(START, 3), [])
-  const { box, ...p } = usePlayer(steps.length, { ms: 850, auto: true, loop: true })
-  return <div ref={box} className="w-full"><Bars a={START} k={3} step={steps[p.at]!} small /></div>
-}
 
 export function WindowDemo() {
   const [a, setA] = useState(START)

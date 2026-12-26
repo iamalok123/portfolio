@@ -5,7 +5,7 @@ import { batchAt, DAILY, GAP, type Inbox, type Mail } from '@/lib/steps'
 import { Slider } from '@/ui/glass-controls'
 import { Controls } from './controls'
 import { Frame } from './frame'
-import { usePlayer } from './player'
+import { usePlayer } from '@/lib/player'
 
 const TO = ['asha@example.com', 'ben@example.com', 'chen@example.com', 'devi@example.com', 'eli@example.com', 'fatima@example.com']
 const START: Inbox[] = ['works', 'works', 'wrong', 'works', 'works', 'works']
