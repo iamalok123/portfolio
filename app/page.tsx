@@ -1,7 +1,7 @@
 import { BookOpen, Briefcase, ChartColumn, ChartNoAxesColumn, FileText, Film, FlaskConical, FolderOpen, Laptop, Layers, PenLine, Sparkles, Trophy } from 'lucide-react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { lab } from '@/content/lab'
+import { pieces } from '@/content/lab'
 import { more } from '@/content/nav'
 import { links, profile } from '@/content/profile'
 import { projects } from '@/content/projects'
@@ -10,41 +10,33 @@ import { getPosts } from '@/lib/posts'
 import { getStats } from '@/lib/stats'
 import { Activity } from '@/modules/activity'
 import { Carousel } from '@/modules/carousel'
-import { Cover } from '@/modules/covers'
 import { ProjectCard } from '@/modules/covers/card'
 import { Sheet } from '@/modules/covers/sheet'
-import { minis } from '@/modules/demos'
 import { LocalTime, Roles } from '@/modules/intro'
 import { Lens } from '@/modules/lens'
+import { Live, type LiveData } from '@/modules/live'
 import { Proof } from '@/modules/proof'
 import { Stack } from '@/modules/stack'
 import { SocialIcon } from '@/ui/brand'
+import { PauseButton } from '@/ui/pause-button'
 import { SureImg } from '@/ui/sure-img'
 import { Peek } from '@/ui/peek'
 import { PostRow } from '@/ui/post-row'
 import { RoleRow } from '@/ui/role-row'
 import { Section } from '@/ui/section'
 import { A } from '@/ui/a'
+import { liveData } from './live-data'
 
 export const revalidate = 86400
 export const metadata: Metadata = { alternates: { canonical: '/' } }
 
 const icons = { '/lab': FlaskConical, '/dsa': Trophy, '/numbers': ChartColumn, '/books': BookOpen, '/uses': Laptop, '/life': Film, '/resume': FileText }
 
-function LabCard({ item }: { item: (typeof lab)[number] }) {
-  const Mini = item.kind in minis ? minis[item.kind as keyof typeof minis] : null
-  const project = projects.find((p) => p.slug === item.project)
+function LabCard({ item, data }: { item: (typeof pieces)[number]; data: LiveData }) {
   return (
     <li>
-      <Link href={`/lab#${item.id}`} className="group block">
-        <span className="stage">
-          {Mini ? <Mini /> : project ? <span className="is-live block w-full"><Cover slug={project.slug} pop={project.pop} /></span> : (
-            // eslint-disable-next-line @next/next/no-img-element
-            <span className="relative block size-44 overflow-hidden rounded-full shadow-xl"><img src="/art/konark-colour.webp" alt="" loading="lazy" className="absolute top-1/2 left-1/2 h-56 max-w-none -translate-x-[70%] -translate-y-1/2" /></span>
-          )}
-        </span>
-        <span className="mt-3 block font-semibold">{item.title}</span><span className="block text-15 text-soft">{item.text}</span>
-      </Link>
+      <Live kind={item.kind} data={data} />
+      <Link href={`/lab#${item.kind}`} className="mt-3 block"><span className="block font-semibold">{item.title}</span><span className="block text-15 text-soft">{item.text}</span></Link>
     </li>
   )
 }
@@ -59,6 +51,7 @@ const Tick = () => (
 export default async function Home() {
   const stats = await getStats()
   const posts = getPosts().slice(0, 4)
+  const data = await liveData({ cards: false })
   return (
     <div className="column pt-3 sm:pt-5">
       <div className="relative">
@@ -98,8 +91,8 @@ export default async function Home() {
         <Peek items={Object.fromEntries(posts.map((p) => [p.slug, <Sheet key={p.slug} slug={p.slug} />]))}><ul className="step-back -my-2">{posts.map((p) => <PostRow key={p.slug} post={p} tags={false} />)}</ul></Peek>
       </Section>
       <Section title="Lab" icon={FlaskConical}>
-        <p className="-mt-2 mb-5 text-soft">Small working pieces of my projects. These are really running.</p>
-        <Carousel label="Lab demos" foot={<Link href="/lab" className="btn btn-line">Open the lab</Link>}>{lab.map((x) => <LabCard key={x.id} item={x} />)}</Carousel>
+        <p className="-mt-2 mb-5 text-soft">Small working pieces of my projects. These are really running, so touch them.</p>
+        <Carousel tall label="Lab components" foot={<><PauseButton /><Link href="/lab" className="btn btn-line">Open the lab</Link></>}>{pieces.filter((x) => x.home).map((x) => <LabCard key={x.kind} item={x} data={data} />)}</Carousel>
       </Section>
       <Section title="More to explore" icon={Sparkles}>
         <ul className="grid gap-3 sm:grid-cols-2">

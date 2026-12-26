@@ -2,11 +2,13 @@ import { ArrowUpRight, CalendarDays } from 'lucide-react'
 import type { Metadata } from 'next'
 import { links, profile } from '@/content/profile'
 import { ContactForm } from '@/modules/contact'
+import { Clock } from '@/modules/live/clock'
 import { GlassCard, GlassTile } from '@/modules/contact/glass'
 import { SocialIcon } from '@/ui/brand'
 import { PageHead } from '@/ui/section'
 import { SureImg } from '@/ui/sure-img'
 import { A } from '@/ui/a'
+import { zone } from '../live-data'
 
 export const metadata: Metadata = { title: 'Contact', description: `Write to ${profile.name}, or book a call.`, alternates: { canonical: '/contact' } }
 
@@ -31,6 +33,10 @@ export default function Contact() {
           {links.map((l) => <li key={l.id} className="flex-1 sm:flex-none"><GlassTile><A href={l.href} rel="me" aria-label={l.label} title={l.label} className="contact-tile justify-center sm:w-12"><SocialIcon id={l.id} size={18} /></A></GlassTile></li>)}
         </ul>
       </div>
+      <section className="mt-14 grid items-center gap-7 sm:grid-cols-[1fr_340px]">
+        <div><h2 className="display text-28">What time is it for me?</h2><p className="mt-2 text-soft">My sky, right now. Drag the line to see what hour it will be here when you write or call.</p></div>
+        <Clock {...zone} />
+      </section>
     </div>
   )
 }

@@ -4,10 +4,13 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import type { ReactNode } from 'react'
 import { profile, SITE } from '@/content/profile'
+import { pieceFor } from '@/content/lab'
 import { getProject, projects } from '@/content/projects'
 import { Cover } from '@/modules/covers'
 import { Sheet } from '@/modules/covers/sheet'
 import { Demo } from '@/modules/demos'
+import { Live } from '@/modules/live'
+import { PauseButton } from '@/ui/pause-button'
 import { ReadingPill } from '@/modules/pill'
 import { ToolRow } from '@/ui/brand'
 import { A } from '@/ui/a'
@@ -30,6 +33,7 @@ const Text = ({ items }: { items: string[] }) => <div className="max-w-[66ch] sp
 export default async function CaseStudy({ params }: Props) {
   const p = getProject((await params).slug)
   if (!p) notFound()
+  const piece = pieceFor[p.slug]
   const next = projects[(projects.indexOf(p) + 1) % projects.length]!
   const parts = [
     { id: 'problem', text: 'The problem' },
@@ -71,6 +75,7 @@ export default async function CaseStudy({ params }: Props) {
               </li>
             ))}
           </ol>
+          {piece && <figure className="mt-8"><Live kind={piece} /><figcaption className="mt-3 flex min-h-11 items-center justify-between gap-4 text-13 text-soft">The same steps, acted out with made-up data.<PauseButton /></figcaption></figure>}
         </Part>
         {p.demo && <Part id="demo" title="Try it"><Demo kind={p.demo} pop={p.pop} /></Part>}
         {p.decisions.length > 0 && (
