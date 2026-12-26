@@ -103,7 +103,7 @@ export default async function Home() {
       </Section>
       <Section title="More to explore" icon={Sparkles}>
         <ul className="grid gap-3 sm:grid-cols-2">
-          {more.map((m) => { const Icon = icons[m.href]; return <li key={m.href}><Link href={m.href} className="card flex h-full items-start gap-4 !p-5"><Icon size={20} strokeWidth={1.7} aria-hidden="true" className="mt-0.5 shrink-0" /><span><span className="block font-semibold">{m.label}</span><span className="block text-15 text-soft">{m.note}</span></span></Link></li> })}
+          {more.filter((m) => m.href !== '/lab').map((m) => { const Icon = icons[m.href]; return <li key={m.href}><Link href={m.href} className="card flex h-full items-start gap-4 !p-5"><Icon size={20} strokeWidth={1.7} aria-hidden="true" className="mt-0.5 shrink-0" /><span><span className="block font-semibold">{m.label}</span><span className="block text-15 text-soft">{m.note}</span></span></Link></li> })}
         </ul>
       </Section>
     </div>
