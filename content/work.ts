@@ -54,5 +54,5 @@ export const education = {
   org: 'Gandhi Engineering College, Bhubaneswar',
   title: 'B.Tech, Computer Science and Engineering',
   dates: '2023 – 2027',
-  points: ['CGPA 8.9 out of 10.'],
+  points: ['CGPA 9.1 out of 10.'],
 }

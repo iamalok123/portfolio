@@ -431,7 +431,7 @@ Six main cards in two columns, then "Smaller things" as an accordion: Dev Events
 
 ### Work `/work`
 
-Company, role, dates, place, tools, and two or three lines that each end in a result. Then hackathons, then education with CGPA 8.9.
+Company, role, dates, place, tools, and two or three lines that each end in a result. Then hackathons, then education with CGPA 9.1.
 
 ### Résumé `/resume`
 
@@ -466,7 +466,7 @@ One line, a search field and three links, returning a real 404 status.
 | GitHub | 37 public repos, 802 contributions in the last year, 180 active days, longest streak 33 | GitHub |
 | Job | Software Engineer Intern, RSPL, Dec 2026 – Present | GeeksforGeeks profile, **Alok to confirm** |
 | Hackathon | First of 50+ teams in the college's internal SIH 2025 round, leading six people | Résumé |
-| Degree | B.Tech CSE, Gandhi Engineering College, 2023–2027, CGPA 8.9 | Résumé |
+| Degree | B.Tech CSE, Gandhi Engineering College, 2023–2027, CGPA 9.1 | Résumé |
 
 ### Statements to correct
 
